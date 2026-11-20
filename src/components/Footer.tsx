@@ -9,11 +9,13 @@ const kelasJudul = "text-sm font-semibold text-on-navy mb-4";
 export default function Footer() {
   const { footer, kontak } = site;
   const navigasi = [...site.navigasi, ...site.navigasiFooterTambahan];
+  // Tautan "#" (halaman belum ada) tidak ditampilkan agar tidak jadi link mati
+  const tautanLegal = footer.tautanLegal.filter((item) => item.href !== "#");
 
   return (
     <footer className="bg-navy-gelap text-on-navy-2">
-      <div className="kontainer pt-16 pb-10 md:pt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-        <div className="sm:col-span-2 lg:col-span-5 lg:pr-10">
+      <div className="kontainer pt-16 pb-10 md:pt-20 grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-8">
+        <div className="col-span-2 lg:col-span-5 lg:pr-10">
           <div className="flex items-center gap-3">
             <Image src="/logo.svg" alt="" width={36} height={36} className="size-9 rounded-[7px] ring-1 ring-on-navy/20" />
             <p className="text-base font-bold tracking-tight text-on-navy">{site.namaPerusahaan}</p>
@@ -50,7 +52,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <address className="lg:col-span-3 not-italic">
+        <address className="col-span-2 lg:col-span-3 not-italic">
           <p className={kelasJudul}>{footer.judulKontak}</p>
           <ul className="flex flex-col gap-3">
             <li>
@@ -77,15 +79,17 @@ export default function Footer() {
           <p>
             © <TahunBerjalan /> {site.namaPerusahaan}. {footer.hakCipta}
           </p>
-          <ul className="flex gap-5">
-            {footer.tautanLegal.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} className="hover:text-on-navy transition-colors duration-150">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {tautanLegal.length > 0 && (
+            <ul className="flex gap-5">
+              {tautanLegal.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className="hover:text-on-navy transition-colors duration-150">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>

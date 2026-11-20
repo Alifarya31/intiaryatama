@@ -19,8 +19,10 @@ function useSectionAktif() {
   const [aktif, setAktif] = useState<string | null>(null);
 
   useEffect(() => {
-    const sections = site.navigasi
-      .map((item) => document.querySelector<HTMLElement>(item.href))
+    // #kontak ikut diamati: tidak punya tautan di menu, jadi saat terlihat
+    // tidak ada yang disorot (sebelumnya "FAQ" tetap menyala).
+    const sections = [...site.navigasi.map((item) => item.href), "#kontak"]
+      .map((href) => document.querySelector<HTMLElement>(href))
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(

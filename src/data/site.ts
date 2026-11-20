@@ -123,9 +123,18 @@ export const site = {
       "Kami membangun website, aplikasi, dan sistem bisnis yang dirancang sesuai kebutuhan operasional perusahaan Anda.",
     tombolUtama: "Konsultasi Gratis",
     tombolKedua: "Lihat Portofolio",
-    poin: ["Konsultasi gratis", "Harga disepakati tertulis", "Bergaransi sesuai paket"],
+    /**
+     * Tiga value proposition di bawah CTA. Bersumber dari section Proses &
+     * Kenapa Kami (bukan klaim baru). Harga & garansi sengaja ada di trust strip.
+     */
+    nilai: [
+      { ikon: "target", judul: "Solusi Sesuai Kebutuhan Bisnis" },
+      { ikon: "struktur", judul: "Pengembangan Terstruktur" },
+      { ikon: "dukungan", judul: "Dukungan Teknis" },
+    ] as const,
     /** Keterangan untuk pembaca layar: mockup di kanan hero adalah ilustrasi. */
-    altMockup: "Ilustrasi tampilan dashboard sistem bisnis dan aplikasi mobile yang dapat kami bangun.",
+    altMockup:
+      "Ilustrasi produk digital yang dapat kami bangun: dashboard manajemen proyek dan analitik, aplikasi mobile, serta notifikasi sistem.",
   },
 
   /** Trust indicators: hanya fakta yang sudah tercantum di data lain halaman ini. */
@@ -133,22 +142,22 @@ export const site = {
     {
       ikon: "legal",
       judul: "Badan Usaha Resmi",
-      teks: "Berbadan hukum Perseroan Terbatas (PT), dengan kesepakatan kerja tertulis.",
+      teks: "Perusahaan berbadan hukum Perseroan Terbatas (PT).",
     },
     {
       ikon: "harga",
       judul: "Harga Transparan",
-      teks: "Harga akhir disepakati tertulis sebelum pengerjaan dimulai.",
+      teks: "Biaya disepakati tertulis sebelum pengerjaan.",
     },
     {
       ikon: "garansi",
       judul: "Garansi Purnajual",
-      teks: "Masa garansi 30 hari hingga 6 bulan, sesuai paket yang dipilih.",
+      teks: "30 hari hingga 6 bulan, sesuai paket.",
     },
     {
-      ikon: "respons",
-      judul: "Respons Hari yang Sama",
-      teks: "Pendampingan via WhatsApp, Senin – Sabtu.",
+      ikon: "komunikasi",
+      judul: "Komunikasi Responsif",
+      teks: "Pesan dibalas di hari yang sama, Senin – Sabtu.",
     },
   ] as const,
 
@@ -235,12 +244,11 @@ export const site = {
      * keterangan "studi kasus sedang disiapkan" (tanpa proyek fiktif).
      */
     proyek: [] as Proyek[],
+    /** Tampilan selama `proyek` masih kosong: panel ringkas, tanpa proyek fiktif. */
     kosong: {
-      judul: "Studi kasus sedang kami siapkan",
-      teks: "Kami sedang merapikan dokumentasi proyek untuk ditampilkan di sini. Sementara itu, kami dengan senang hati menunjukkan contoh hasil kerja yang relevan dengan usaha Anda melalui WhatsApp.",
+      judul: "Ingin melihat contoh hasil kerja kami?",
+      teks: "Studi kasus proyek sedang kami siapkan untuk ditampilkan di halaman ini. Sementara itu, tanyakan contoh yang relevan dengan jenis usaha Anda melalui WhatsApp.",
       tombol: "Minta contoh hasil kerja",
-      kategori: ["Website", "Aplikasi Mobile", "Sistem Bisnis"],
-      labelSlot: "Segera hadir",
     },
   },
 
@@ -269,12 +277,12 @@ export const site = {
       {
         ikon: "komunikasi",
         judul: "Komunikasi & transparansi",
-        teks: "Anda dilibatkan di setiap tahap penting, dan harga disepakati tertulis sebelum pengerjaan.",
+        teks: "Anda dilibatkan di setiap tahap penting, dari persetujuan rancangan hingga pengujian bersama tim Anda.",
       },
       {
         ikon: "dukungan",
         judul: "Dukungan setelah serah terima",
-        teks: "Garansi perbaikan dan pendampingan sesuai ketentuan paket yang Anda pilih.",
+        teks: "Pelatihan penggunaan untuk tim Anda, serah terima akses penuh, dan perbaikan teknis selama masa dukungan paket.",
       },
     ] as const,
   },
@@ -283,10 +291,11 @@ export const site = {
     badge: "Harga",
     judul: "Paket harga jelas, tanpa biaya tersembunyi",
     deskripsi:
-      "Harga awal untuk paket website dan sistem. Harga akhir mengikuti fitur yang Anda pilih dan selalu disepakati tertulis sebelum pengerjaan.",
+      "Harga awal untuk paket website dan sistem. Harga akhir menyesuaikan fitur yang Anda pilih.",
     labelCocokUntuk: "Cocok untuk",
     labelMulai: "Mulai dari",
     labelUnggulan: "Paket Unggulan",
+    petunjukGeser: "Geser untuk membandingkan paket",
     paket: [
       {
         jenis: "Website",
@@ -401,7 +410,7 @@ export const site = {
         ikon: "deployment",
         judul: "Deployment",
         deskripsi:
-          "Sistem dipasang dan siap dipakai, disertai pelatihan, serah terima akses, dan garansi sesuai paket.",
+          "Sistem dipasang dan siap dipakai, disertai pelatihan penggunaan dan serah terima akses penuh.",
       },
     ] satisfies Langkah[],
   },

@@ -10,6 +10,7 @@ import CtaBanner from "@/components/CtaBanner";
 import Faq from "@/components/Faq";
 import Kontak from "@/components/Kontak";
 import Footer from "@/components/Footer";
+import WaMengambang from "@/components/WaMengambang";
 
 export default function Home() {
   return (
@@ -34,6 +35,7 @@ export default function Home() {
         <Kontak />
       </main>
       <Footer />
+      <WaMengambang />
     </>
   );
 }

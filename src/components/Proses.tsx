@@ -27,7 +27,7 @@ export default function Proses() {
   return (
     <section id="proses" aria-labelledby="judul-proses" className="seksi bg-permukaan">
       <div className="kontainer">
-        <SectionHeader id="judul-proses" badge={proses.badge} judul={proses.judul} deskripsi={proses.deskripsi} />
+        <SectionHeader id="judul-proses" rata="split" badge={proses.badge} judul={proses.judul} deskripsi={proses.deskripsi} />
 
         <Stagger as="ol" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 lg:gap-y-14">
           {proses.langkah.map((langkah, i) => {

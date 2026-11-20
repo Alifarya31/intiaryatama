@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Globe, LayoutDashboard, Smartphone } from "lucide-react";
+import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { site, waLink, type Proyek } from "@/data/site";
 import SectionHeader from "./SectionHeader";
 import Tombol from "./Tombol";
@@ -7,29 +7,27 @@ import { Reveal, Stagger, StaggerItem } from "./motion";
 
 export default function Portofolio() {
   const { portofolio } = site;
-  const ada = portofolio.proyek.length > 0;
+
+  // Belum ada proyek asli → panel ajakan yang ringkas (bukan grid kosong)
+  if (portofolio.proyek.length === 0) return <PortofolioKosong />;
 
   return (
     <section id="portofolio" aria-labelledby="judul-portofolio" className="seksi bg-permukaan">
       <div className="kontainer">
         <SectionHeader
           id="judul-portofolio"
+          rata="split"
           badge={portofolio.badge}
           judul={portofolio.judul}
           deskripsi={portofolio.deskripsi}
         />
-
-        {ada ? (
-          <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {portofolio.proyek.map((proyek) => (
-              <StaggerItem as="li" key={proyek.nama} className="flex">
-                <KartuProyek proyek={proyek} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        ) : (
-          <PortofolioKosong />
-        )}
+        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {portofolio.proyek.map((proyek) => (
+            <StaggerItem as="li" key={proyek.nama} className="flex">
+              <KartuProyek proyek={proyek} />
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );
@@ -77,44 +75,34 @@ function KartuProyek({ proyek }: { proyek: Proyek }) {
   );
 }
 
-const ikonKategori = [Globe, Smartphone, LayoutDashboard];
-
 /** Ditampilkan selama belum ada proyek asli di data. Tidak memuat proyek fiktif. */
 function PortofolioKosong() {
-  const { kosong } = site.portofolio;
+  const { badge, kosong } = site.portofolio;
   return (
-    <Reveal className="rounded-kartu border border-garis bg-latar p-6 sm:p-10 lg:p-12">
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-2">
-          <h3 className="text-h3 sm:text-[1.375rem] text-teks">{kosong.judul}</h3>
-          <p className="mt-3 text-kecil sm:text-isi text-teks-2">{kosong.teks}</p>
+    <section id="portofolio" aria-labelledby="judul-portofolio" className="bg-permukaan py-16 md:py-20">
+      <div className="kontainer">
+        <Reveal className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 rounded-kartu border border-garis bg-latar p-6 sm:p-8 lg:px-12 lg:py-10">
+          <span className="hidden md:grid place-items-center size-14 shrink-0 rounded-kartu bg-navy text-white">
+            <FolderOpen size={26} strokeWidth={1.75} aria-hidden />
+          </span>
+          <div className="flex-1">
+            <p className="text-label uppercase tracking-[0.12em] text-tautan">{badge}</p>
+            <h2 id="judul-portofolio" className="mt-2 text-h3 sm:text-[1.5rem] sm:leading-tight text-teks text-balance">
+              {kosong.judul}
+            </h2>
+            <p className="mt-2 text-kecil sm:text-isi text-teks-2 max-w-2xl">{kosong.teks}</p>
+          </div>
           <Tombol
             href={waLink(site.pesanWa.portofolio)}
             eksternal
             ikonKiri="wa"
-            varian="sekunder"
-            className="mt-7 w-full sm:w-auto"
+            ukuran="lg"
+            className="w-full md:w-auto shrink-0"
           >
             {kosong.tombol}
           </Tombol>
-        </div>
-
-        {/* Slot kartu proyek (kerangka, bukan proyek nyata) */}
-        <ul className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {kosong.kategori.map((k, i) => {
-            const Ikon = ikonKategori[i % ikonKategori.length];
-            return (
-              <li key={k} className="rounded-kartu border border-dashed border-garis-kuat bg-permukaan p-3">
-                <div aria-hidden className="aspect-[16/10] rounded-kecil bg-permukaan-2 grid place-items-center text-teks-3">
-                  <Ikon size={26} strokeWidth={1.5} />
-                </div>
-                <p className="mt-3 text-kecil font-semibold text-teks">{k}</p>
-                <p className="text-xs text-teks-3">{kosong.labelSlot}</p>
-              </li>
-            );
-          })}
-        </ul>
+        </Reveal>
       </div>
-    </Reveal>
+    </section>
   );
 }

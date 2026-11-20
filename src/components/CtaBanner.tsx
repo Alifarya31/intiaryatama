@@ -9,15 +9,7 @@ export default function CtaBanner() {
   return (
     <section aria-labelledby="judul-cta" className="bg-permukaan pb-18 md:pb-24 lg:pb-28">
       <div className="kontainer">
-        <Reveal className="relative isolate overflow-hidden rounded-kartu bg-navy px-6 py-12 sm:px-10 md:py-14 lg:px-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -z-10 -right-24 -top-24 size-80 rounded-pil border border-on-navy/10"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -z-10 -right-8 -top-8 size-48 rounded-pil border border-on-navy/10"
-          />
+        <Reveal className="rounded-kartu bg-navy px-6 py-12 sm:px-10 md:py-14 lg:px-14">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
               <h2 id="judul-cta" className="text-h2 text-on-navy text-balance">

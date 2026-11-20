@@ -1,4 +1,4 @@
-import { Check, Info, Smartphone } from "lucide-react";
+import { ArrowRight, Check, Info, Smartphone } from "lucide-react";
 import { site, waLink } from "@/data/site";
 import SectionHeader from "./SectionHeader";
 import Tombol from "./Tombol";
@@ -13,14 +13,22 @@ export default function Harga() {
       <div className="kontainer">
         <SectionHeader id="judul-harga" badge={harga.badge} judul={harga.judul} deskripsi={harga.deskripsi} />
 
-        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+        <p className="md:hidden -mt-6 mb-2 flex items-center justify-center gap-1.5 text-sm text-teks-3">
+          {harga.petunjukGeser}
+          <ArrowRight size={14} aria-hidden />
+        </p>
+        {/* HP: baris geser (scroll-snap) agar paket bisa dibandingkan; tablet+: grid */}
+        <Stagger
+          as="ul"
+          className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 -mx-5 px-5 md:mx-0 md:px-0 pt-5 pb-3 md:pt-0 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {harga.paket.map((paket) => {
             const unggulan = paket.unggulan === true;
             return (
               <StaggerItem
                 as="li"
                 key={paket.nama}
-                className={`relative flex flex-col rounded-kartu p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 ${
+                className={`relative flex flex-col w-[84%] max-w-80 shrink-0 snap-start md:w-auto md:max-w-none rounded-kartu p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 ${
                   unggulan
                     ? "bg-permukaan border-2 border-biru shadow-angkat"
                     : "bg-permukaan border border-garis shadow-kartu hover:border-garis-kuat"
