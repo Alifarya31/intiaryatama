@@ -14,7 +14,7 @@ export default function Hero() {
   const { hero } = site;
 
   return (
-    <section aria-labelledby="judul-hero" className="relative isolate overflow-hidden bg-latar pt-28 pb-14 md:pt-32 md:pb-20 lg:pb-20">
+    <section id="beranda" aria-labelledby="judul-hero" className="relative isolate overflow-hidden bg-latar pt-28 pb-14 md:pt-32 md:pb-20 lg:pb-20">
       {/* Grid tipis bernuansa blueprint (dekoratif, memudar ke bawah) */}
       <div
         aria-hidden

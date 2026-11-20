@@ -24,8 +24,11 @@ const padding = [
 /** Trust indicators tepat di bawah hero. Hanya berisi fakta dari data perusahaan. */
 export default function Keunggulan() {
   return (
-    <section aria-label="Keunggulan kami" className="bg-permukaan border-y border-garis">
+    <section aria-labelledby="judul-keunggulan" className="bg-permukaan border-y border-garis">
       <div className="kontainer">
+        <h2 id="judul-keunggulan" className="sr-only">
+          Keunggulan kami
+        </h2>
         {/* gap-px di atas latar garis = garis pemisah antar-item di semua ukuran layar */}
         <Reveal as="ul" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-garis">
         {site.keunggulan.map((item, i) => {

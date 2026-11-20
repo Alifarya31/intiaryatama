@@ -99,7 +99,7 @@ export default function Navbar() {
         }`}
       />
       <div className="kontainer h-16 md:h-[4.5rem] flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center gap-2.5 min-w-0" onClick={tutupMenu} aria-label={`${site.namaPerusahaan} — ke atas`}>
+        <a href="#beranda" className="flex items-center gap-2.5 min-w-0" onClick={tutupMenu} aria-label={`${site.namaPerusahaan} — kembali ke atas`}>
           <Image
             src="/logo.svg"
             alt=""

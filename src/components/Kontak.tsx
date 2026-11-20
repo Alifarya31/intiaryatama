@@ -118,11 +118,11 @@ export default function Kontak() {
 
               <form className="mt-8 flex-1 flex flex-col gap-5" onSubmit={kirimKeWhatsapp}>
                 <div>
-                  <label className={kelasLabel} htmlFor="nama">
+                  <label className={kelasLabel} htmlFor="form-nama">
                     {formulir.labelNama}
                   </label>
                   <input
-                    id="nama"
+                    id="form-nama"
                     name="nama"
                     type="text"
                     required
@@ -134,10 +134,10 @@ export default function Kontak() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 [&>div]:min-w-0">
                   <div>
-                    <label className={kelasLabel} htmlFor="jenisUsaha">
+                    <label className={kelasLabel} htmlFor="form-jenisUsaha">
                       {formulir.labelJenisUsaha}
                     </label>
-                    <select id="jenisUsaha" name="jenisUsaha" required defaultValue="" className={`${kelasInput} h-12 px-3.5`}>
+                    <select id="form-jenisUsaha" name="jenisUsaha" required defaultValue="" className={`${kelasInput} h-12 px-3.5`}>
                       <option value="" disabled>
                         {formulir.placeholderJenisUsaha}
                       </option>
@@ -149,10 +149,10 @@ export default function Kontak() {
                     </select>
                   </div>
                   <div>
-                    <label className={kelasLabel} htmlFor="layanan">
+                    <label className={kelasLabel} htmlFor="form-layanan">
                       {formulir.labelLayanan}
                     </label>
-                    <select id="layanan" name="layanan" required defaultValue="" className={`${kelasInput} h-12 px-3.5`}>
+                    <select id="form-layanan" name="layanan" required defaultValue="" className={`${kelasInput} h-12 px-3.5`}>
                       <option value="" disabled>
                         {formulir.placeholderLayanan}
                       </option>
@@ -166,11 +166,11 @@ export default function Kontak() {
                 </div>
 
                 <div className="flex-1 flex flex-col">
-                  <label className={kelasLabel} htmlFor="cerita">
+                  <label className={kelasLabel} htmlFor="form-cerita">
                     {formulir.labelCerita}
                   </label>
                   <textarea
-                    id="cerita"
+                    id="form-cerita"
                     name="cerita"
                     required
                     rows={5}

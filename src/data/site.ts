@@ -59,9 +59,10 @@ export const site = {
   url: "https://intiaryatama.vercel.app",
 
   seo: {
-    title: "PT Inti Aryatama Mandiri — Jasa Pembuatan Website, Aplikasi & Software Bisnis",
+    // Judul ≤ 65 karakter & deskripsi ≤ 160 karakter agar tidak terpotong di hasil Google.
+    title: "PT Inti Aryatama Mandiri — Website, Aplikasi & Software Bisnis",
     description:
-      "Jasa pembuatan website, aplikasi mobile, software custom, dan sistem manajemen bisnis untuk UMKM dan perusahaan di Indonesia. Harga transparan, disepakati tertulis, dan bergaransi.",
+      "Jasa pembuatan website, aplikasi mobile, software custom, dan sistem manajemen bisnis untuk UMKM dan perusahaan di Indonesia. Konsultasi gratis via WhatsApp.",
     keywords: [
       "jasa pembuatan website",
       "jasa pembuatan aplikasi",
@@ -70,7 +71,7 @@ export const site = {
       "sistem kasir",
       "sistem manajemen bisnis",
       "digitalisasi UMKM",
-      "software house Bekasi",
+      "software house Indonesia",
     ],
   },
 
@@ -433,7 +434,7 @@ export const site = {
         tanya: "Berapa lama proses pembuatan website?",
         // PERLU KONFIRMASI: tambahkan estimasi durasi per paket bila sudah ada standar.
         jawab:
-          "Durasi pengerjaan bergantung pada jumlah halaman dan fitur yang dibutuhkan. Estimasi waktu akan kami sampaikan secara tertulis setelah tahap analisis kebutuhan, bersama dengan penawaran harga.",
+          "Durasi pengerjaan bergantung pada jumlah halaman dan fitur yang dibutuhkan. Ceritakan kebutuhan Anda melalui WhatsApp untuk mendiskusikan perkiraan waktunya.",
       },
       {
         tanya: "Apakah bisa request desain khusus?",
@@ -444,19 +445,19 @@ export const site = {
         tanya: "Apakah tersedia maintenance?",
         // PERLU KONFIRMASI: ketentuan maintenance setelah masa garansi berakhir.
         jawab:
-          "Setiap paket sudah termasuk masa garansi atau pendampingan, mulai dari 30 hari (Mulai Usaha), 60 hari (Profil Usaha), 3 bulan (Toko Online), hingga 6 bulan (Sistem Usaha). Kebutuhan maintenance setelah masa tersebut dapat didiskusikan terpisah.",
+          "Setiap paket sudah termasuk masa garansi atau pendampingan: 30 hari (Mulai Usaha), 60 hari (Profil Usaha), 3 bulan (Toko Online), dan 6 bulan (Sistem Usaha). Untuk kebutuhan setelah masa tersebut, silakan konsultasikan melalui WhatsApp.",
       },
       {
         tanya: "Apakah harga sudah termasuk domain dan hosting?",
         // PERLU KONFIRMASI: rincian domain & hosting untuk paket selain Mulai Usaha.
         jawab:
-          "Paket Mulai Usaha sudah termasuk domain dan hosting untuk 1 tahun. Untuk paket lainnya, rincian domain, hosting, dan biaya perpanjangannya dicantumkan dalam penawaran tertulis sebelum pengerjaan.",
+          "Paket Mulai Usaha sudah termasuk domain dan hosting untuk 1 tahun. Untuk paket lainnya, rincian domain dan hosting dapat ditanyakan saat konsultasi.",
       },
       {
         tanya: "Bagaimana proses pembayaran?",
         // PERLU KONFIRMASI: termin pembayaran (misal DP & pelunasan) dan metode yang diterima.
         jawab:
-          "Skema dan termin pembayaran disepakati secara tertulis sebelum pengerjaan dimulai, sehingga Anda mengetahui seluruh biaya sejak awal tanpa biaya tersembunyi.",
+          "Harga akhir disepakati secara tertulis sebelum pengerjaan dimulai. Untuk skema dan metode pembayaran, silakan konsultasikan langsung melalui WhatsApp.",
       },
     ] satisfies Faq[],
   },
