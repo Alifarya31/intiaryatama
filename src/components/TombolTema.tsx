@@ -33,7 +33,7 @@ export default function TombolTema({ className = "inline-flex" }: { className?: 
       onClick={() => simpanTema(berikutnya)}
       aria-label={label}
       title={label}
-      className={`${className} items-center justify-center w-10 h-10 rounded-tombol border border-outline-variant bg-kartu text-on-surface hover:bg-surface-container-low transition-colors duration-150 ease-out shrink-0`}
+      className={`${className} items-center justify-center w-11 h-11 rounded-tombol text-teks-2 hover:text-teks hover:bg-permukaan-2 transition-colors duration-150 ease-out shrink-0`}
     >
       <SunMoon size={19} className="hidden in-data-[tema-pilihan=sistem]:block" />
       <Sun size={19} className="hidden in-data-[tema-pilihan=terang]:block" />

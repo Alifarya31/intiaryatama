@@ -1,6 +1,7 @@
-import { ArrowRight, Check, Smartphone } from "lucide-react";
-import { site } from "@/data/site";
+import { Check, Info, Smartphone } from "lucide-react";
+import { site, waLink } from "@/data/site";
 import SectionHeader from "./SectionHeader";
+import Tombol from "./Tombol";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 
 export default function Harga() {
@@ -8,68 +9,66 @@ export default function Harga() {
   const { aplikasiMobile } = harga;
 
   return (
-    <section id="harga" className="w-full bg-surface-container-low py-14 md:py-24 lg:py-28 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin">
-        <SectionHeader badge={harga.badge} judul={harga.judul} deskripsi={harga.deskripsi} />
+    <section id="harga" aria-labelledby="judul-harga" className="seksi bg-latar">
+      <div className="kontainer">
+        <SectionHeader id="judul-harga" badge={harga.badge} judul={harga.judul} deskripsi={harga.deskripsi} />
 
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
           {harga.paket.map((paket) => {
             const unggulan = paket.unggulan === true;
             return (
               <StaggerItem
+                as="li"
                 key={paket.nama}
-                className={`bg-kartu rounded-kartu p-5 sm:p-6 lg:p-7 flex flex-col justify-between transition-colors duration-150 ease-out ${
+                className={`relative flex flex-col rounded-kartu p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 ${
                   unggulan
-                    ? "border-2 border-primary-container shadow-kartu-unggulan hover:border-primary"
-                    : "border border-outline-variant/50 shadow-kartu hover:border-primary/50"
+                    ? "bg-permukaan border-2 border-biru shadow-angkat"
+                    : "bg-permukaan border border-garis shadow-kartu hover:border-garis-kuat"
                 }`}
               >
-                <div>
-                  <span
-                    className={`inline-block px-2.5 py-0.5 rounded-pil font-label-md text-[12px] leading-5 mb-3 ${
-                      paket.jenis === "Website"
-                        ? "bg-surface-container text-primary"
-                        : "bg-secondary-fixed text-on-secondary-fixed"
-                    }`}
-                  >
-                    {paket.jenis}
-                  </span>
-                  <h3 className="font-headline-sm text-headline-sm text-on-surface">{paket.nama}</h3>
-                  <p className="font-caption text-[13px] leading-5 text-on-surface-variant mt-1 mb-3 md:mb-4 xl:min-h-10">
-                    {harga.labelCocokUntuk}{" "}
-                    <span className={unggulan ? "text-primary font-semibold" : "text-on-surface font-semibold"}>
-                      {paket.cocokUntuk}
-                    </span>
+                {unggulan && (
+                  <p className="absolute -top-3.5 left-6 sm:left-7 rounded-pil bg-biru px-3 py-1 text-xs font-semibold text-on-biru">
+                    {harga.labelUnggulan}
                   </p>
-                  <div className="mb-5">
-                    {/* Satu baris; ukuran turun bertahap agar "mulai Rp 15.000.000" muat di grid 4 kolom */}
-                    <div className="font-headline-md text-headline-md xl:text-[22px] xl:leading-[30px] text-primary font-bold whitespace-nowrap">
-                      mulai {paket.harga}
-                    </div>
-                    <span className="font-caption text-[13px] leading-5 text-on-surface-variant">
-                      {paket.keterangan}
-                    </span>
-                  </div>
-                  <ul className="border-t border-outline-variant/50 pt-4 md:pt-5 flex flex-col gap-2 md:gap-2.5 font-body-isi text-body-isi text-on-surface">
-                    {paket.fitur.map((fitur) => (
-                      <li key={fitur} className="flex items-start gap-2">
-                        <Check size={16} className="text-primary mt-1 shrink-0" />
-                        <span>{fitur}</span>
-                      </li>
-                    ))}
-                  </ul>
+                )}
+
+                <span className="self-start rounded-pil bg-permukaan-2 px-2.5 py-1 text-xs font-medium text-teks-2">
+                  {paket.jenis}
+                </span>
+                <h3 className="mt-4 text-h3 text-teks">{paket.nama}</h3>
+                <p className="mt-1.5 text-sm text-teks-3 xl:min-h-10">
+                  {harga.labelCocokUntuk}: <span className="font-medium text-teks-2">{paket.cocokUntuk}</span>
+                </p>
+
+                <div className="mt-6">
+                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-teks-3">{harga.labelMulai}</p>
+                  <p className="mt-1 text-[1.75rem] xl:text-[1.625rem] leading-tight font-extrabold tracking-tight text-teks whitespace-nowrap">
+                    {paket.harga}
+                  </p>
+                  <p className="mt-1 text-sm text-teks-3">{paket.keterangan}</p>
                 </div>
-                <div className="pt-6 md:pt-7">
-                  <a
-                    href="#kontak"
-                    className={
-                      unggulan
-                        ? "w-full inline-flex items-center justify-center h-12 bg-primary-container text-on-primary font-label-md text-[14px] rounded-tombol hover:bg-tombol-hover transition-[color,background-color,border-color,translate] duration-150 ease-out motion-safe:hover:-translate-y-0.5 font-semibold"
-                        : "w-full inline-flex items-center justify-center h-12 bg-kartu border border-outline-variant text-on-surface font-label-md text-[14px] rounded-tombol hover:bg-surface-container-low transition-colors duration-150 ease-out"
-                    }
+
+                <ul className="mt-6 pt-6 border-t border-garis flex flex-col gap-3 text-kecil text-teks">
+                  {paket.fitur.map((fitur) => (
+                    <li key={fitur} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 grid place-items-center size-5 shrink-0 rounded-pil bg-biru-lembut text-tautan">
+                        <Check size={12} strokeWidth={3} aria-hidden />
+                      </span>
+                      <span>{fitur}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto pt-8">
+                  <Tombol
+                    href={waLink(site.pesanWa.paket.replace("{paket}", paket.nama))}
+                    eksternal
+                    varian={unggulan ? "utama" : "sekunder"}
+                    className="w-full"
+                    aria-label={`${paket.tombol}: ${paket.nama} (WhatsApp)`}
                   >
                     {paket.tombol}
-                  </a>
+                  </Tombol>
                 </div>
               </StaggerItem>
             );
@@ -77,24 +76,22 @@ export default function Harga() {
         </Stagger>
 
         {/* Aplikasi mobile tidak punya paket tetap: dihitung setelah konsultasi */}
-        <Reveal className="mt-5 lg:mt-6 bg-kartu border border-outline-variant/50 rounded-kartu shadow-kartu p-5 sm:p-6 lg:px-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-          <div className="w-12 h-12 rounded-2xl bg-surface-container text-primary flex items-center justify-center shrink-0">
-            <Smartphone size={24} />
-          </div>
+        <Reveal className="mt-5 flex flex-col md:flex-row md:items-center gap-5 md:gap-6 rounded-kartu border border-garis bg-permukaan p-6 sm:p-7 shadow-kartu">
+          <span className="grid place-items-center size-12 shrink-0 rounded-tombol bg-navy text-white">
+            <Smartphone size={22} strokeWidth={1.75} aria-hidden />
+          </span>
           <div className="flex-1">
-            <h3 className="font-headline-sm text-headline-sm text-on-surface mb-1">{aplikasiMobile.judul}</h3>
-            <p className="font-body-isi text-body-isi text-on-surface-variant max-w-3xl">{aplikasiMobile.teks}</p>
+            <h3 className="text-h3 text-teks">{aplikasiMobile.judul}</h3>
+            <p className="mt-1 text-kecil text-teks-2 max-w-3xl">{aplikasiMobile.teks}</p>
           </div>
-          <a
-            href={aplikasiMobile.tombol.href}
-            className="group inline-flex items-center justify-center gap-2 h-12 px-6 shrink-0 border border-primary-container text-primary font-label-md text-[14px] font-semibold rounded-tombol hover:bg-surface-container transition-colors duration-150 ease-out"
-          >
-            <span>{aplikasiMobile.tombol.label}</span>
-            <ArrowRight
-              size={16}
-              className="transition-[color,background-color,border-color,translate] duration-150 ease-out motion-safe:group-hover:translate-x-1"
-            />
-          </a>
+          <Tombol href={aplikasiMobile.tombol.href} varian="sekunder" panah className="shrink-0 w-full md:w-auto">
+            {aplikasiMobile.tombol.label}
+          </Tombol>
+        </Reveal>
+
+        <Reveal as="p" className="mt-6 flex items-start justify-center gap-2 text-sm text-teks-3 text-center max-w-3xl mx-auto">
+          <Info size={16} aria-hidden className="mt-0.5 shrink-0" />
+          <span>{harga.catatan}</span>
         </Reveal>
       </div>
     </section>

@@ -1,13 +1,19 @@
 /**
  * Semua teks yang bisa berubah ada di file ini.
  * Edit nilai di sini tanpa perlu menyentuh komponen di src/components.
+ *
+ * Penanda "PERLU KONFIRMASI" = teks yang disusun dari informasi yang tersedia,
+ * tetapi sebaiknya dicek ulang oleh pemilik perusahaan sebelum tayang.
  */
 
+export type IkonLayanan = "website" | "mobile" | "software" | "sistem" | "desain";
+
 export type Layanan = {
-  ikon: "website" | "mobile" | "sistem";
+  ikon: IkonLayanan;
   judul: string;
   deskripsi: string;
-  fitur: string[];
+  /** Manfaat yang dirasakan pelanggan (ditampilkan sebagai daftar centang). */
+  manfaat: string[];
   tautan: { label: string; href: string };
 };
 
@@ -27,30 +33,44 @@ export type Paket = {
 };
 
 export type Langkah = {
-  nomor: string;
-  tag: string;
+  ikon: "konsultasi" | "analisis" | "desain" | "development" | "testing" | "deployment";
   judul: string;
   deskripsi: string;
-  /** Tag berwarna kuning (dipakai di langkah terakhir). */
-  tagMenonjol?: boolean;
 };
+
+export type Proyek = {
+  nama: string;
+  /** Contoh: "Website", "Aplikasi Mobile", "Sistem Bisnis". */
+  kategori: string;
+  deskripsi: string;
+  /** Path gambar di folder /public, contoh "/portofolio/nama-proyek.webp" (rasio 16:10). */
+  gambar: string;
+  teknologi: string[];
+  /** Tautan ke proyek live atau studi kasus. Kosongkan bila tidak bisa dibuka publik. */
+  tautan?: string;
+};
+
+export type Faq = { tanya: string; jawab: string };
 
 export const site = {
   namaPerusahaan: "PT Inti Aryatama Mandiri",
-  tagline: "Software Agency & Solusi IT UMKM",
+  namaPendek: "Inti Aryatama",
+  tagline: "Software Development & Solusi Digital Bisnis",
+  url: "https://intiaryatama.vercel.app",
 
   seo: {
-    title:
-      "PT Inti Aryatama Mandiri - Software Agency & Mitra Digitalisasi UMKM",
+    title: "PT Inti Aryatama Mandiri — Jasa Pembuatan Website, Aplikasi & Software Bisnis",
     description:
-      "Jasa pembuatan website, aplikasi mobile, dan software custom untuk UMKM dan perusahaan di Indonesia. Harga transparan, bergaransi, dan didampingi hingga siap pakai.",
+      "Jasa pembuatan website, aplikasi mobile, software custom, dan sistem manajemen bisnis untuk UMKM dan perusahaan di Indonesia. Harga transparan, disepakati tertulis, dan bergaransi.",
     keywords: [
       "jasa pembuatan website",
+      "jasa pembuatan aplikasi",
       "aplikasi mobile",
       "software custom",
       "sistem kasir",
+      "sistem manajemen bisnis",
       "digitalisasi UMKM",
-      "software agency Indonesia",
+      "software house Bekasi",
     ],
   },
 
@@ -69,12 +89,23 @@ export const site = {
       "Tersedia pertemuan tatap muka di kantor Anda (area Jabodetabek) atau konsultasi virtual via Google Meet / Zoom.",
   },
 
+  /** Pesan awal yang terisi otomatis saat tombol WhatsApp diklik. */
+  pesanWa: {
+    umum: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi gratis tentang kebutuhan digital usaha saya.",
+    portofolio: "Halo PT Inti Aryatama Mandiri, boleh saya melihat contoh hasil pekerjaan yang relevan dengan usaha saya?",
+    /** {paket} diganti nama paket. */
+    paket: "Halo PT Inti Aryatama Mandiri, saya tertarik dengan paket {paket}. Boleh saya konsultasikan kebutuhannya?",
+  },
+
   navigasi: [
     { label: "Layanan", href: "#layanan" },
+    { label: "Portofolio", href: "#portofolio" },
     { label: "Harga", href: "#harga" },
-    { label: "Cara Kerja", href: "#cara-kerja" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Proses", href: "#proses" },
+    { label: "FAQ", href: "#faq" },
   ],
+  /** Tautan tambahan yang hanya muncul di footer. */
+  navigasiFooterTambahan: [{ label: "Kontak", href: "#kontak" }],
   tombolNavbar: "Konsultasi Gratis",
 
   /** Label tombol tema di navbar (sistem → terang → gelap). */
@@ -85,73 +116,177 @@ export const site = {
   },
 
   hero: {
-    badge: "Mitra Digital UMKM & Perusahaan Indonesia",
-    judul: "Website, aplikasi, dan sistem yang mengikuti",
-    judulSorotan: "cara kerja usaha Anda",
+    badge: "Software Development untuk UMKM & Perusahaan",
+    judul: "Solusi Digital untuk Membantu Bisnis",
+    judulSorotan: "Tumbuh Lebih Cepat.",
     deskripsi:
-      "Kami membantu pemilik usaha di Indonesia beralih ke sistem digital tanpa ribet, tanpa istilah teknis yang membingungkan, dan bergaransi penuh hingga siap pakai.",
-    tombolUtama: "Konsultasi Gratis Sekarang",
-    tombolKedua: "Lihat Estimasi Biaya",
-    keunggulan: [
-      "Transparan Tanpa Biaya Tersembunyi",
-      "Pendampingan via WhatsApp",
-    ],
+      "Kami membangun website, aplikasi, dan sistem bisnis yang dirancang sesuai kebutuhan operasional perusahaan Anda.",
+    tombolUtama: "Konsultasi Gratis",
+    tombolKedua: "Lihat Portofolio",
+    poin: ["Konsultasi gratis", "Harga disepakati tertulis", "Bergaransi sesuai paket"],
+    /** Keterangan untuk pembaca layar: mockup di kanan hero adalah ilustrasi. */
+    altMockup: "Ilustrasi tampilan dashboard sistem bisnis dan aplikasi mobile yang dapat kami bangun.",
   },
 
+  /** Trust indicators: hanya fakta yang sudah tercantum di data lain halaman ini. */
+  keunggulan: [
+    {
+      ikon: "legal",
+      judul: "Badan Usaha Resmi",
+      teks: "Berbadan hukum Perseroan Terbatas (PT), dengan kesepakatan kerja tertulis.",
+    },
+    {
+      ikon: "harga",
+      judul: "Harga Transparan",
+      teks: "Harga akhir disepakati tertulis sebelum pengerjaan dimulai.",
+    },
+    {
+      ikon: "garansi",
+      judul: "Garansi Purnajual",
+      teks: "Masa garansi 30 hari hingga 6 bulan, sesuai paket yang dipilih.",
+    },
+    {
+      ikon: "respons",
+      judul: "Respons Hari yang Sama",
+      teks: "Pendampingan via WhatsApp, Senin – Sabtu.",
+    },
+  ] as const,
+
   layanan: {
-    badge: "Solusi Terintegrasi",
-    judul: "Layanan Teknologi yang Memajukan Bisnis Anda",
+    badge: "Layanan",
+    judul: "Layanan pengembangan yang menyesuaikan cara kerja bisnis Anda",
     deskripsi:
-      "Solusi digital tepat guna dirancang khusus agar mudah digunakan oleh tim Anda sehari-hari tanpa kerumitan teknis.",
+      "Dari kehadiran online pertama hingga sistem operasional internal, setiap solusi dirancang agar mudah dipakai tim Anda sehari-hari.",
+    labelManfaat: "Manfaat untuk Anda",
     daftar: [
       {
         ikon: "website",
-        judul: "Pembuatan Website",
+        judul: "Website Development",
         deskripsi:
-          "Website profesional yang cepat, ramah Google (SEO), dan meyakinkan calon pelanggan untuk membeli atau menghubungi Anda.",
-        fitur: [
-          "Website profil perusahaan berwibawa & meyakinkan",
-          "Kecepatan akses tinggi & 100% mobile-friendly",
-          "Integrasi langsung tombol WhatsApp & Google Maps",
-          "Termasuk domain resmi .id/.com & email bisnis usaha",
+          "Website profesional yang cepat, ramah Google (SEO), dan meyakinkan calon pelanggan untuk menghubungi Anda.",
+        manfaat: [
+          "Tampil kredibel di mata calon pelanggan",
+          "Cepat diakses & 100% mobile-friendly",
+          "Terhubung langsung ke WhatsApp & Google Maps",
         ],
-        tautan: { label: "Pilihan paket website", href: "#harga" },
+        tautan: { label: "Lihat paket website", href: "#harga" },
       },
       {
         ikon: "mobile",
-        judul: "Aplikasi Mobile (Android & iOS)",
+        judul: "Mobile App Development",
         deskripsi:
-          "Aplikasi ponsel praktis untuk mempermudah pelanggan berbelanja, memesan jasa, dan memantau pesanan secara real-time.",
-        fitur: [
-          "Aplikasi katalog produk & pemesanan mandiri praktis",
-          "Notifikasi promo & update status pengiriman instan",
-          "Dukungan pembayaran QRIS, Virtual Account, & E-Wallet",
-          "Panel admin sederhana untuk update produk tanpa koding",
+          "Aplikasi Android & iOS untuk mempermudah pelanggan berbelanja, memesan jasa, dan memantau pesanan secara real-time.",
+        manfaat: [
+          "Katalog & pemesanan mandiri oleh pelanggan",
+          "Notifikasi promo & status pesanan instan",
+          "Pembayaran QRIS, Virtual Account, & E-Wallet",
         ],
         tautan: { label: "Konsultasi aplikasi", href: "#kontak" },
       },
       {
-        ikon: "sistem",
-        judul: "Software Custom & Sistem Internal",
+        ikon: "software",
+        judul: "Custom Software Development",
         deskripsi:
-          "Sistem operasional otomatis untuk mencatat stok barang, kas masuk-keluar, dan laporan kinerja tanpa tercecer di kertas.",
-        fitur: [
-          "Sistem pencatatan kasir (POS) & inventori stok gudang",
-          "Multi-cabang & pemantauan operasional dari mana saja",
-          "Laporan keuangan otomatis siap cetak dan rapi",
-          "Akses hak pengguna aman berjenjang dari kasir ke owner",
+          "Software yang dibangun mengikuti SOP dan alur kerja bisnis Anda, bukan sebaliknya.",
+        manfaat: [
+          "Proses kerja otomatis, tidak lagi manual",
+          "Hak akses bertingkat dari staf hingga owner",
+          "Database khusus dengan backup otomatis",
         ],
-        tautan: { label: "Konsultasi sistem khusus", href: "#kontak" },
+        tautan: { label: "Diskusikan kebutuhan", href: "#kontak" },
+      },
+      {
+        ikon: "sistem",
+        judul: "Business Management System",
+        deskripsi:
+          "Sistem kasir, inventori, dan laporan keuangan terpadu agar data usaha tidak lagi tercecer di kertas.",
+        manfaat: [
+          "Kasir (POS) & stok gudang dalam satu sistem",
+          "Pantau banyak cabang dari mana saja",
+          "Laporan keuangan otomatis, rapi, siap cetak",
+        ],
+        tautan: { label: "Lihat paket sistem", href: "#harga" },
+      },
+      {
+        ikon: "desain",
+        judul: "UI/UX Design",
+        // PERLU KONFIRMASI: apakah UI/UX Design juga ditawarkan sebagai layanan terpisah.
+        deskripsi:
+          "Rancangan tampilan dan alur penggunaan yang disusun bersama Anda sebelum pengembangan dimulai.",
+        manfaat: [
+          "Tampilan & alur disetujui sebelum koding",
+          "Mudah dipahami tim maupun pelanggan",
+          "Konsisten di desktop, tablet, dan ponsel",
+        ],
+        tautan: { label: "Konsultasi desain", href: "#kontak" },
       },
     ] satisfies Layanan[],
   },
 
+  portofolio: {
+    badge: "Portofolio",
+    judul: "Hasil kerja kami",
+    deskripsi:
+      "Kumpulan proyek website, aplikasi, dan sistem bisnis yang telah kami kerjakan.",
+    labelTeknologi: "Teknologi",
+    labelLihat: "Lihat proyek",
+    /**
+     * Isi dengan proyek asli. Selama daftar ini kosong, section menampilkan
+     * keterangan "studi kasus sedang disiapkan" (tanpa proyek fiktif).
+     */
+    proyek: [] as Proyek[],
+    kosong: {
+      judul: "Studi kasus sedang kami siapkan",
+      teks: "Kami sedang merapikan dokumentasi proyek untuk ditampilkan di sini. Sementara itu, kami dengan senang hati menunjukkan contoh hasil kerja yang relevan dengan usaha Anda melalui WhatsApp.",
+      tombol: "Minta contoh hasil kerja",
+      kategori: ["Website", "Aplikasi Mobile", "Sistem Bisnis"],
+      labelSlot: "Segera hadir",
+    },
+  },
+
+  kenapaKami: {
+    badge: "Kenapa Inti Aryatama",
+    judul: "Mitra pengembangan yang memahami bisnis, bukan hanya teknologi",
+    deskripsi:
+      "Kami membantu pemilik usaha beralih ke sistem digital tanpa istilah teknis yang membingungkan, dengan proses yang jelas dari awal hingga siap pakai.",
+    tombol: "Diskusikan kebutuhan Anda",
+    poin: [
+      {
+        ikon: "target",
+        judul: "Sesuai kebutuhan bisnis",
+        teks: "Solusi disusun dari alur kerja dan kendala nyata usaha Anda, bukan template seragam.",
+      },
+      {
+        ikon: "pengguna",
+        judul: "Desain yang mudah dipakai",
+        teks: "Tampilan dirancang agar staf dan pelanggan bisa langsung menggunakannya tanpa pelatihan panjang.",
+      },
+      {
+        ikon: "struktur",
+        judul: "Pengembangan terstruktur",
+        teks: "Setiap proyek melewati tahapan analisis, desain, pengembangan, dan pengujian yang jelas.",
+      },
+      {
+        ikon: "komunikasi",
+        judul: "Komunikasi & transparansi",
+        teks: "Anda dilibatkan di setiap tahap penting, dan harga disepakati tertulis sebelum pengerjaan.",
+      },
+      {
+        ikon: "dukungan",
+        judul: "Dukungan setelah serah terima",
+        teks: "Garansi perbaikan dan pendampingan sesuai ketentuan paket yang Anda pilih.",
+      },
+    ] as const,
+  },
+
   harga: {
-    badge: "Investasi Transparan",
-    judul: "Paket Harga Jelas, Tanpa Biaya Tersembunyi",
+    badge: "Harga",
+    judul: "Paket harga jelas, tanpa biaya tersembunyi",
     deskripsi:
       "Harga awal untuk paket website dan sistem. Harga akhir mengikuti fitur yang Anda pilih dan selalu disepakati tertulis sebelum pengerjaan.",
-    labelCocokUntuk: "Cocok untuk:",
+    labelCocokUntuk: "Cocok untuk",
+    labelMulai: "Mulai dari",
+    labelUnggulan: "Paket Unggulan",
     paket: [
       {
         jenis: "Website",
@@ -222,67 +357,112 @@ export const site = {
       teks: "Harga aplikasi mobile menyesuaikan fitur yang dibutuhkan, jadi kami hitung setelah mendengar kebutuhan Anda. Konsultasinya gratis.",
       tombol: { label: "Konsultasi aplikasi", href: "#kontak" },
     },
+    catatan:
+      "Harga yang tercantum adalah harga awal. Fitur di luar paket dihitung terpisah dan dicantumkan dalam penawaran tertulis sebelum pengerjaan dimulai.",
   },
 
-  caraKerja: {
-    badge: "Tahapan Mudah",
-    judul: "5 Langkah Praktis Menuju Transformasi Digital",
+  proses: {
+    badge: "Proses Kerja",
+    judul: "Alur pengerjaan yang jelas dari awal hingga siap pakai",
     deskripsi:
-      "Kami memandu Anda dari awal hingga sistem siap pakai tanpa istilah teknologi yang rumit.",
+      "Anda tahu apa yang sedang dikerjakan di setiap tahap, tanpa istilah teknologi yang rumit.",
     langkah: [
       {
-        nomor: "01",
-        tag: "Awal",
+        ikon: "konsultasi",
         judul: "Konsultasi",
         deskripsi:
-          "Diskusi santai mengenai alur kerja bisnis Anda saat ini dan kendala yang ingin diselesaikan, tanpa biaya komitmen.",
+          "Diskusi santai mengenai alur kerja bisnis Anda saat ini dan kendala yang ingin diselesaikan, tanpa biaya.",
       },
       {
-        nomor: "02",
-        tag: "Desain",
-        judul: "Rancangan",
+        ikon: "analisis",
+        judul: "Analisis Kebutuhan",
         deskripsi:
-          "Kami buatkan contoh tampilan visual dan alur aplikasi dalam bahasa sederhana untuk disetujui bersama sebelum koding.",
+          "Kami petakan fitur, ruang lingkup, dan prioritas, lalu menyusun penawaran tertulis untuk disepakati.",
       },
       {
-        nomor: "03",
-        tag: "Produksi",
-        judul: "Pengembangan",
+        ikon: "desain",
+        judul: "UI/UX Design",
         deskripsi:
-          "Tim programmer profesional kami membangun sistem secara teliti dengan standar keamanan data teruji.",
+          "Rancangan tampilan dan alur aplikasi disajikan dalam bahasa sederhana untuk disetujui sebelum koding.",
       },
       {
-        nomor: "04",
-        tag: "Kualitas",
-        judul: "Uji Coba",
+        ikon: "development",
+        judul: "Development",
         deskripsi:
-          "Sistem dites bersama pemilik usaha dan staf untuk memastikan semua fungsi berjalan sesuai kebutuhan nyata.",
+          "Sistem dibangun secara teliti mengikuti rancangan yang telah disetujui, dengan memperhatikan keamanan data.",
       },
       {
-        nomor: "05",
-        tag: "Go Live",
-        judul: "Serah Terima",
+        ikon: "testing",
+        judul: "Testing",
         deskripsi:
-          "Pelatihan penggunaan sampai staf mahir, serahan akses penuh, dan garansi perbaikan berkelanjutan.",
-        tagMenonjol: true,
+          "Sistem diuji bersama Anda dan staf untuk memastikan semua fungsi berjalan sesuai kebutuhan nyata.",
+      },
+      {
+        ikon: "deployment",
+        judul: "Deployment",
+        deskripsi:
+          "Sistem dipasang dan siap dipakai, disertai pelatihan, serah terima akses, dan garansi sesuai paket.",
       },
     ] satisfies Langkah[],
   },
 
+  ctaBanner: {
+    judul: "Siap membawa bisnis Anda ke tahap berikutnya?",
+    deskripsi:
+      "Ceritakan kebutuhan Anda. Konsultasi gratis, tanpa kewajiban, dan kami bantu memetakan solusi yang paling masuk akal untuk usaha Anda.",
+    tombolUtama: "Chat via WhatsApp",
+    tombolKedua: "Isi formulir konsultasi",
+  },
+
+  faq: {
+    badge: "FAQ",
+    judul: "Pertanyaan yang sering diajukan",
+    deskripsi: "Belum menemukan jawaban yang Anda cari? Tanyakan langsung melalui WhatsApp.",
+    tombol: "Tanya via WhatsApp",
+    daftar: [
+      {
+        tanya: "Berapa lama proses pembuatan website?",
+        // PERLU KONFIRMASI: tambahkan estimasi durasi per paket bila sudah ada standar.
+        jawab:
+          "Durasi pengerjaan bergantung pada jumlah halaman dan fitur yang dibutuhkan. Estimasi waktu akan kami sampaikan secara tertulis setelah tahap analisis kebutuhan, bersama dengan penawaran harga.",
+      },
+      {
+        tanya: "Apakah bisa request desain khusus?",
+        jawab:
+          "Bisa. Setiap proyek melewati tahap UI/UX Design, di mana rancangan tampilan dan alur disusun sesuai identitas usaha Anda dan disetujui bersama sebelum pengembangan dimulai.",
+      },
+      {
+        tanya: "Apakah tersedia maintenance?",
+        // PERLU KONFIRMASI: ketentuan maintenance setelah masa garansi berakhir.
+        jawab:
+          "Setiap paket sudah termasuk masa garansi atau pendampingan, mulai dari 30 hari (Mulai Usaha), 60 hari (Profil Usaha), 3 bulan (Toko Online), hingga 6 bulan (Sistem Usaha). Kebutuhan maintenance setelah masa tersebut dapat didiskusikan terpisah.",
+      },
+      {
+        tanya: "Apakah harga sudah termasuk domain dan hosting?",
+        // PERLU KONFIRMASI: rincian domain & hosting untuk paket selain Mulai Usaha.
+        jawab:
+          "Paket Mulai Usaha sudah termasuk domain dan hosting untuk 1 tahun. Untuk paket lainnya, rincian domain, hosting, dan biaya perpanjangannya dicantumkan dalam penawaran tertulis sebelum pengerjaan.",
+      },
+      {
+        tanya: "Bagaimana proses pembayaran?",
+        // PERLU KONFIRMASI: termin pembayaran (misal DP & pelunasan) dan metode yang diterima.
+        jawab:
+          "Skema dan termin pembayaran disepakati secara tertulis sebelum pengerjaan dimulai, sehingga Anda mengetahui seluruh biaya sejak awal tanpa biaya tersembunyi.",
+      },
+    ] satisfies Faq[],
+  },
+
   kontakSection: {
-    badge: "Hubungi Kami",
-    judul: "Konsultasikan Rencana Digital Usaha Anda Hari Ini",
+    badge: "Kontak",
+    judul: "Konsultasikan rencana digital usaha Anda",
     deskripsi:
       "Ceritakan kebutuhan usaha Anda. Konsultasinya gratis dan tanpa kewajiban.",
     kartuWhatsapp: {
       judul: "Chat langsung di WhatsApp",
-      /** Ilustrasi percakapan (hiasan, tidak dibacakan pembaca layar). */
-      gelembung: {
-        pengunjung: "Halo, saya mau tanya soal pembuatan website.",
-        balasan: "Halo! Boleh ceritakan usahanya?",
-      },
+      teks: "Jalur tercepat untuk konsultasi. Ceritakan kebutuhan Anda, kami bantu petakan solusinya.",
       tombol: "Chat WhatsApp sekarang",
     },
+    labelWhatsapp: "WhatsApp",
     labelEmail: "Email",
     labelKantor: "Kantor Operasional",
     labelPertemuan: "Opsi Pertemuan",
@@ -317,7 +497,9 @@ export const site = {
       layanan: [
         "Pembuatan Website",
         "Aplikasi Mobile Android / iOS",
-        "Software Custom / Sistem ERP",
+        "Software Custom",
+        "Sistem Manajemen Bisnis (Kasir, Stok, Laporan)",
+        "Desain UI/UX",
         "Masih Bingung / Ingin Konsultasi",
       ],
       tombol: "Kirim Permintaan Konsultasi",
@@ -327,12 +509,12 @@ export const site = {
 
   footer: {
     deskripsi:
-      "Mitra transformasi teknologi terpercaya bagi pelaku usaha dan UMKM di seluruh Indonesia. Rekayasa sistem informasi terpadu, aplikasi pergudangan, kasir POS, dan platform operasional handal.",
-    // Tautan navigasi footer memakai `navigasi` di atas (sama dengan menu atas).
-    judulNavigasi: "Navigasi Cepat",
-    judulLegal: "Legal & Kredibilitas",
+      "Software development untuk UMKM dan perusahaan di Indonesia: website, aplikasi mobile, software custom, dan sistem manajemen bisnis yang dirancang sesuai cara kerja usaha Anda.",
+    judulNavigasi: "Navigasi",
+    judulLayanan: "Layanan",
+    judulKontak: "Kontak",
     labelNib: "NIB:",
-    hakCipta: "Hak Cipta Dilindungi Undang-Undang.",
+    hakCipta: "Hak cipta dilindungi undang-undang.",
     tautanLegal: [
       // TODO: ganti "#" dengan halaman Syarat Layanan & Kebijakan Privasi bila sudah ada.
       { label: "Syarat Layanan", href: "#" },

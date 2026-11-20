@@ -1,40 +1,56 @@
+import type { ReactNode } from "react";
 import { Reveal } from "./motion";
 
 type Props = {
   badge: string;
   judul: string;
-  deskripsi: string;
-  /** "gelap" untuk section berlatar biru tua. */
+  deskripsi?: string;
+  /** "gelap" untuk section berlatar navy. */
   tone?: "terang" | "gelap";
+  /** "tengah" (default) atau "kiri" untuk tata letak dua kolom. */
+  rata?: "tengah" | "kiri";
+  /** id untuk aria-labelledby pada <section>. */
+  id?: string;
+  /** Elemen tambahan di bawah deskripsi (misal tombol). */
+  children?: ReactNode;
+  className?: string;
 };
 
-export default function SectionHeader({ badge, judul, deskripsi, tone = "terang" }: Props) {
+/** Judul section: eyebrow kecil, heading h2, dan deskripsi. */
+export default function SectionHeader({
+  badge,
+  judul,
+  deskripsi,
+  tone = "terang",
+  rata = "tengah",
+  id,
+  children,
+  className = "",
+}: Props) {
   const gelap = tone === "gelap";
+  const tengah = rata === "tengah";
 
   return (
-    <Reveal className="flex flex-col items-center text-center max-w-3xl mx-auto mb-8 md:mb-14">
-      <span
-        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pil font-label-md text-label-md mb-4 ${
-          gelap ? "bg-on-biru-tua/10 text-on-biru-tua" : "bg-surface-container-high text-primary"
+    <Reveal
+      className={`flex flex-col ${tengah ? "items-center text-center mx-auto max-w-2xl" : "items-start max-w-xl"} ${
+        className || "mb-12 md:mb-16"
+      }`}
+    >
+      <p
+        className={`inline-flex items-center gap-2 text-label uppercase tracking-[0.12em] mb-4 ${
+          gelap ? "text-aksen" : "text-tautan"
         }`}
       >
-        <span className="w-1.5 h-1.5 rounded-pil bg-secondary-container shrink-0" />
+        <span aria-hidden className={`h-px w-6 ${gelap ? "bg-aksen" : "bg-tautan"}`} />
         {badge}
-      </span>
-      <h2
-        className={`font-headline-lg text-headline-lg-mobile md:text-headline-lg lg:text-headline-xl tracking-tight mb-4 ${
-          gelap ? "text-on-biru-tua" : "text-on-surface"
-        }`}
-      >
+      </p>
+      <h2 id={id} className={`text-h2 text-balance ${gelap ? "text-on-navy" : "text-teks"}`}>
         {judul}
       </h2>
-      <p
-        className={`font-body-lg text-body-lg md:text-[17px] md:leading-7 max-w-2xl ${
-          gelap ? "text-on-biru-tua-variant" : "text-on-surface-variant"
-        }`}
-      >
-        {deskripsi}
-      </p>
+      {deskripsi && (
+        <p className={`mt-4 text-lead text-pretty ${gelap ? "text-on-navy-2" : "text-teks-2"}`}>{deskripsi}</p>
+      )}
+      {children}
     </Reveal>
   );
 }

@@ -17,12 +17,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   );
 }
 
-const DURASI = 0.5;
+const DURASI = 0.45;
 const JEDA_STAGGER = 0.08;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const munculNaik: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: DURASI, ease: EASE } },
 };
 
@@ -33,7 +33,7 @@ const wadahStagger: Variants = {
 
 const viewportSekali = { once: true, amount: 0.15 } as const;
 
-const elemen = { div: m.div, h1: m.h1, p: m.p, ol: m.ol, li: m.li };
+const elemen = { div: m.div, h1: m.h1, p: m.p, ol: m.ol, ul: m.ul, li: m.li, article: m.article };
 type Tag = keyof typeof elemen;
 
 type Props = {
@@ -42,7 +42,7 @@ type Props = {
   as?: Tag;
 };
 
-/** Fade-in + naik 16px saat pertama kali masuk layar (sekali saja). */
+/** Fade-in + naik 12px saat pertama kali masuk layar (sekali saja). */
 export function Reveal({ children, className, as = "div" }: Props) {
   const Komponen = elemen[as];
   return (

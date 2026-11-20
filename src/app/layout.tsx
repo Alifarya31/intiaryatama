@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion";
 import { site } from "@/data/site";
@@ -13,14 +13,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.seo.title,
   description: site.seo.description,
   applicationName: site.namaPerusahaan,
   keywords: site.seo.keywords,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: site.seo.title,
     description: site.seo.description,
     siteName: site.namaPerusahaan,
+    url: "/",
     locale: "id_ID",
     type: "website",
   },
@@ -29,6 +33,36 @@ export const metadata: Metadata = {
     title: site.seo.title,
     description: site.seo.description,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
+};
+
+/** Data terstruktur (schema.org) agar mesin pencari mengenali identitas perusahaan. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.namaPerusahaan,
+  url: site.url,
+  logo: `${site.url}/logo.svg`,
+  description: site.seo.description,
+  telephone: `+${site.kontak.whatsappNomor}`,
+  email: site.kontak.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.kontak.alamat,
+    addressLocality: site.kontak.kota,
+    addressCountry: "ID",
+  },
+  areaServed: "ID",
+  makesOffer: site.layanan.daftar.map((l) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: l.judul, description: l.deskripsi },
+  })),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,8 +76,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Terapkan tema sebelum render pertama agar tidak ada kedipan warna */}
         <script dangerouslySetInnerHTML={{ __html: skripTema }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
-      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased">
+      <body className="bg-latar font-sans text-isi text-teks antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

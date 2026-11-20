@@ -1,89 +1,91 @@
 import Image from "next/image";
 import { site, waLink } from "@/data/site";
 import TahunBerjalan from "./TahunBerjalan";
+import Tombol from "./Tombol";
+
+const kelasTautan = "text-kecil text-on-navy-2 hover:text-on-navy transition-colors duration-150";
+const kelasJudul = "text-sm font-semibold text-on-navy mb-4";
 
 export default function Footer() {
   const { footer, kontak } = site;
+  const navigasi = [...site.navigasi, ...site.navigasiFooterTambahan];
 
   return (
-    <footer className="w-full bg-biru-tua text-on-biru-tua-variant pt-14 pb-8 md:pt-16">
-      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter">
-        <div className="sm:col-span-2 flex flex-col gap-3">
-          <div className="flex items-center gap-space-sm">
-            <Image
-              src="/logo.svg"
-              alt={`${site.namaPerusahaan} Logo`}
-              width={28}
-              height={28}
-              className="h-7 w-auto object-contain rounded-md ring-1 ring-on-biru-tua/25"
-            />
-            <span className="font-title-lg text-title-lg text-on-biru-tua tracking-tight uppercase">
-              {site.namaPerusahaan}
-            </span>
+    <footer className="bg-navy-gelap text-on-navy-2">
+      <div className="kontainer pt-16 pb-10 md:pt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="sm:col-span-2 lg:col-span-5 lg:pr-10">
+          <div className="flex items-center gap-3">
+            <Image src="/logo.svg" alt="" width={36} height={36} className="size-9 rounded-[7px] ring-1 ring-on-navy/20" />
+            <p className="text-base font-bold tracking-tight text-on-navy">{site.namaPerusahaan}</p>
           </div>
-          <p className="font-body-isi text-body-isi text-on-biru-tua-variant max-w-md">
-            {footer.deskripsi}
-          </p>
+          <p className="mt-5 text-kecil text-on-navy-2 max-w-md">{footer.deskripsi}</p>
+          <Tombol href={waLink(site.pesanWa.umum)} eksternal varian="wa" ikonKiri="wa" className="mt-7">
+            {site.tombolNavbar}
+          </Tombol>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <span className="font-label-md text-label-md text-on-biru-tua mb-1">
-            {footer.judulNavigasi}
-          </span>
-          {site.navigasi.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="font-body-isi text-body-isi text-on-biru-tua-variant hover:text-on-biru-tua transition-colors duration-150 ease-out"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav aria-label="Navigasi footer" className="lg:col-span-2">
+          <p className={kelasJudul}>{footer.judulNavigasi}</p>
+          <ul className="flex flex-col gap-3">
+            {navigasi.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className={kelasTautan}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-2">
+          <p className={kelasJudul}>{footer.judulLayanan}</p>
+          <ul className="flex flex-col gap-3">
+            {site.layanan.daftar.map((l) => (
+              <li key={l.judul}>
+                <a href="#layanan" className={kelasTautan}>
+                  {l.judul}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <span className="font-label-md text-label-md text-on-biru-tua mb-1">
-            {footer.judulLegal}
-          </span>
-          {/* <span className="font-body-isi text-body-isi text-on-biru-tua-variant">
-            {footer.labelNib} {kontak.nib}
-          </span> */}
-          <span className="font-body-isi text-body-isi text-on-biru-tua-variant">
-            {kontak.kota}
-          </span>
-          <a
-            href={`mailto:${kontak.email}`}
-            className="font-body-isi text-body-isi text-on-biru-tua-variant hover:text-on-biru-tua transition-colors duration-150 ease-out break-words"
-          >
-            {kontak.email}
-          </a>
-          <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-body-isi text-body-isi text-on-biru-tua-variant hover:text-on-biru-tua transition-colors duration-150 ease-out"
-          >
-            {kontak.whatsappTampil}
-          </a>
-        </div>
+        <address className="lg:col-span-3 not-italic">
+          <p className={kelasJudul}>{footer.judulKontak}</p>
+          <ul className="flex flex-col gap-3">
+            <li>
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className={kelasTautan}>
+                WhatsApp: {kontak.whatsappTampil}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${kontak.email}`} className={`${kelasTautan} break-words`}>
+                {kontak.email}
+              </a>
+            </li>
+            <li className="text-kecil text-on-navy-2">
+              {kontak.alamat}
+              <br />
+              {kontak.kota}
+            </li>
+          </ul>
+        </address>
       </div>
 
-      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin mt-10">
-        <div className="pt-6 border-t border-on-biru-tua/15 flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-biru-tua-redup font-caption text-[13px] leading-5 text-center sm:text-left">
-          <span>
+      <div className="kontainer">
+        <div className="py-6 border-t border-on-navy/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-on-navy-3 text-center sm:text-left">
+          <p>
             © <TahunBerjalan /> {site.namaPerusahaan}. {footer.hakCipta}
-          </span>
-          <div className="flex gap-space-md">
+          </p>
+          <ul className="flex gap-5">
             {footer.tautanLegal.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="hover:text-on-biru-tua transition-colors duration-150 ease-out"
-              >
-                {item.label}
-              </a>
+              <li key={item.label}>
+                <a href={item.href} className="hover:text-on-navy transition-colors duration-150">
+                  {item.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </footer>

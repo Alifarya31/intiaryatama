@@ -1,184 +1,95 @@
 @import "tailwindcss";
 
 /*
- * Token desain dipindahkan dari `tailwind.config` di code.html.
- * Tailwind v4 memakai konfigurasi berbasis CSS (@theme), bukan tailwind.config.js.
+ * ── Token desain ───────────────────────────────────────────────────────────
+ * Clean corporate: navy sebagai warna identitas, biru untuk aksi, sky sebagai aksen.
+ * Komponen hanya memakai token di bawah ini, jadi mode gelap cukup menimpa nilainya.
+ *
+ * Kontras (WCAG AA, terhadap #FFFFFF / #F8FAFC):
+ *   teks #172033 15.9:1 · teks-2 #475569 7.6:1 · teks-3 #64748B 4.8:1
+ *   tautan #2563EB 5.2:1 · putih di atas biru #2563EB 5.2:1
+ * Terhadap navy #142B4A: putih 13.6:1 · on-navy-2 #BAC6D8 8.4:1 · on-navy-3 #93A3BC 5.5:1
  */
 @theme {
-  /* colors */
-  --color-on-tertiary-container: #cdd5ef;
-  --color-on-secondary: #ffffff;
-  --color-on-secondary-fixed: #2a1700;
-  --color-surface-bright: #f8f9ff;
-  --color-on-tertiary: #ffffff;
-  --color-surface-container-high: #dce9ff;
-  --color-surface-container: #e5eeff;
-  --color-secondary: #855300;
-  --color-on-primary-fixed: #001551;
-  --color-secondary-container: #fea619;
-  --color-error: #ba1a1a;
-  --color-on-error-container: #93000a;
-  --color-tertiary-fixed: #dae2fd;
-  --color-on-tertiary-fixed-variant: #3f465c;
-  --color-secondary-fixed-dim: #ffb95f;
-  --color-surface-variant: #d3e4fe;
-  --color-outline: #747686;
-  --color-primary-container: #1d4ed8;
-  --color-inverse-on-surface: #eaf1ff;
-  --color-primary-fixed: #dce1ff;
-  --color-on-error: #ffffff;
-  --color-on-tertiary-fixed: #131b2e;
-  --color-secondary-fixed: #ffddb8;
-  --color-primary-fixed-dim: #b7c4ff;
-  --color-surface-dim: #cbdbf5;
-  --color-surface-container-highest: #d3e4fe;
-  --color-on-secondary-container: #684000;
-  --color-background: #f8f9ff;
-  --color-outline-variant: #c4c5d7;
-  --color-error-container: #ffdad6;
-  --color-on-primary-fixed-variant: #0039b5;
-  --color-surface-container-lowest: #ffffff;
-  --color-inverse-surface: #213145;
-  --color-surface-tint: #2151da;
-  --color-on-primary-container: #cad3ff;
-  --color-tertiary-fixed-dim: #bec6e0;
-  --color-surface: #f8f9ff;
-  --color-inverse-primary: #b7c4ff;
-  --color-tertiary: #3d445a;
-  --color-tertiary-container: #545c72;
-  --color-on-primary: #ffffff;
-  --color-on-background: #0b1c30;
-  --color-on-surface: #0b1c30;
-  --color-primary: #0037b0;
-  --color-on-surface-variant: #434655;
-  --color-surface-container-low: #eff4ff;
-  --color-on-secondary-fixed-variant: #653e00;
+  /* Identitas */
+  --color-navy: #142b4a;
+  --color-navy-gelap: #0e1f36;
+  --color-biru: #2563eb;
+  --color-biru-hover: #1d4ed8;
+  --color-aksen: #38bdf8;
 
-  /* borderRadius */
-  --radius: 0.125rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.5rem;
-  --radius-full: 0.75rem;
+  /* Permukaan */
+  --color-latar: #f8fafc;
+  --color-permukaan: #ffffff;
+  --color-permukaan-2: #f1f5f9;
+  --color-biru-lembut: #eff6ff;
+  --color-garis: #e2e8f0;
+  --color-garis-kuat: #cbd5e1;
 
-  /* spacing */
-  --spacing-margin-mobile: 1rem;
-  --spacing-gutter-mobile: 1rem;
-  --spacing-margin: 2rem;
-  --spacing-space-xl: 2.5rem;
-  --spacing-space-xs: 0.25rem;
-  --spacing-space-sm: 0.5rem;
-  --spacing-gutter: 1.5rem;
-  --spacing-space-md: 1rem;
-  --spacing-space-lg: 1.5rem;
+  /* Teks */
+  --color-teks: #172033;
+  --color-teks-2: #475569;
+  --color-teks-3: #64748b;
+  --color-tautan: #2563eb;
+  --color-on-biru: #ffffff;
 
-  /* fontSize */
-  --text-label-sm: 11px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.04em;
-  --text-label-sm--font-weight: 700;
-  --text-headline-lg-mobile: 26px;
-  --text-headline-lg-mobile--line-height: 34px;
-  --text-headline-lg-mobile--letter-spacing: -0.015em;
-  --text-headline-lg-mobile--font-weight: 700;
-  --text-headline-lg: 36px;
-  --text-headline-lg--line-height: 44px;
-  --text-headline-lg--letter-spacing: -0.025em;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
-  --text-headline-md--letter-spacing: -0.02em;
-  --text-headline-md--font-weight: 700;
-  --text-display-hero: 48px;
-  --text-display-hero--line-height: 56px;
-  --text-display-hero--letter-spacing: -0.03em;
-  --text-display-hero--font-weight: 800;
-  --text-title-lg: 18px;
-  --text-title-lg--line-height: 26px;
-  --text-title-lg--letter-spacing: -0.01em;
-  --text-title-lg--font-weight: 600;
-  --text-display-hero-mobile: 32px;
-  --text-display-hero-mobile--line-height: 40px;
-  --text-display-hero-mobile--letter-spacing: -0.02em;
-  --text-display-hero-mobile--font-weight: 800;
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 26px;
-  --text-body-lg--font-weight: 400;
-  --text-body-md: 14px;
-  --text-body-md--line-height: 22px;
-  --text-body-md--font-weight: 400;
-  --text-headline-sm: 20px;
-  --text-headline-sm--line-height: 28px;
-  --text-headline-sm--letter-spacing: -0.01em;
-  --text-headline-sm--font-weight: 600;
-  --text-label-md: 13px;
-  --text-label-md--line-height: 18px;
-  --text-label-md--letter-spacing: 0.01em;
-  --text-label-md--font-weight: 600;
-  --text-caption: 12px;
-  --text-caption--line-height: 16px;
-  --text-caption--font-weight: 500;
+  /* Di atas navy */
+  --color-on-navy: #ffffff;
+  --color-on-navy-2: #bac6d8;
+  --color-on-navy-3: #93a3bc;
 
-  /*
-   * ── Token tambahan (bukan dari code.html) ──────────────────────────────
-   * Untuk tampilan yang lebih lapang: radius besar, bayangan lembut,
-   * section biru tua, dan skala tipografi yang lebih tegas.
-   */
+  /* WhatsApp */
+  --color-wa: #25d366;
+  --color-wa-hover: #1fbe5a;
+  --color-on-wa: #052e1c;
+  --color-sukses: #15803d;
 
-  /* Biru tua untuk Cara Kerja & footer. Kontras (WCAG):
-     putih 16.1:1, on-biru-tua-variant 10.2:1, on-biru-tua-redup 8.0:1 */
-  --color-biru-tua: #0b1d4f;
-  --color-on-biru-tua: #ffffff;
-  --color-on-biru-tua-variant: #c3cdee;
-  --color-on-biru-tua-redup: #a9b6de;
+  /* Navbar */
+  --color-navbar: rgb(255 255 255 / 0.9);
 
-  --radius-kartu: 1.25rem;
-  --radius-tombol: 0.75rem;
-  --radius-input: 0.625rem;
+  /* Bayangan memakai token warna agar mode gelap bisa menimpanya */
+  --color-bayangan: rgb(15 23 42 / 0.05);
+  --color-bayangan-kuat: rgb(20 43 74 / 0.16);
+  --shadow-kartu: 0 1px 2px var(--color-bayangan), 0 4px 16px -6px var(--color-bayangan);
+  --shadow-angkat: 0 1px 2px var(--color-bayangan), 0 18px 40px -18px var(--color-bayangan-kuat);
+  --shadow-mockup: 0 2px 6px var(--color-bayangan), 0 40px 80px -32px var(--color-bayangan-kuat);
+
+  /* Radius — tiga ukuran saja agar konsisten */
+  --radius-kecil: 0.5rem;
+  --radius-tombol: 0.625rem;
+  --radius-kartu: 1rem;
   --radius-pil: 9999px;
 
-  /* Bayangan merujuk token warna, karena Tailwind menyalin nilai shadow ke utilitas;
-     mode gelap cukup menimpa warna bayangannya (jadi transparan). */
-  --shadow-kartu: 0 1px 2px var(--color-bayangan-halus), 0 8px 24px -10px var(--color-bayangan-biru);
-  --shadow-kartu-unggulan: 0 2px 4px var(--color-bayangan-halus-kuat), 0 20px 44px -16px var(--color-bayangan-biru-kuat);
-  --shadow-wa: 0 2px 4px var(--color-bayangan-wa-halus), 0 20px 44px -16px var(--color-bayangan-wa);
+  /* Tipografi (skala responsif lewat clamp) */
+  --text-display: clamp(2.125rem, 1.45rem + 2.9vw, 3.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
 
-  /* ── Token semantik (nilai terang = nilai lama, mode terang tidak berubah) ── */
-  --color-kartu: #ffffff;
-  --color-tombol-hover: #0037b0;
-  --color-on-aksen: #2a1700;
-  --color-aksen-pada-biru-tua: #ffddb8;
-  --color-navbar: #f8fafc;
-  --color-navbar-garis: #e2e8f0;
-  --color-pola-titik: rgb(255 255 255 / 0.08);
-  --color-placeholder: #9ca3af;
-  --color-bayangan-halus: rgb(11 28 48 / 0.04);
-  --color-bayangan-biru: rgb(0 55 176 / 0.12);
-  --color-bayangan-halus-kuat: rgb(11 28 48 / 0.05);
-  --color-bayangan-biru-kuat: rgb(0 55 176 / 0.28);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.028em;
+  --text-h2--font-weight: 700;
 
-  /* Kartu WhatsApp (section Kontak) */
-  --color-wa-latar: #0b3d2e;
-  --color-wa-hijau: #25d366;
-  --color-on-wa: #ffffff;
-  --color-wa-gelap: #0b3d2e;
-  --color-wa-tombol: #ffffff;
-  --color-wa-tombol-hover: #dcfce7;
-  --color-bayangan-wa-halus: rgb(11 61 46 / 0.12);
-  --color-bayangan-wa: rgb(11 61 46 / 0.55);
+  --text-h3: 1.1875rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 700;
 
-  --text-display-hero-lg: 60px;
-  --text-display-hero-lg--line-height: 66px;
-  --text-display-hero-lg--letter-spacing: -0.035em;
-  --text-display-hero-lg--font-weight: 800;
-  --text-headline-xl: 44px;
-  --text-headline-xl--line-height: 52px;
-  --text-headline-xl--letter-spacing: -0.03em;
-  --text-headline-xl--font-weight: 700;
-  --text-body-isi: 15px;
-  --text-body-isi--line-height: 24px;
-  --text-body-isi--font-weight: 400;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
 
-  /* Denyut pelan untuk titik status (hanya transform & opacity) */
+  --text-isi: 1rem;
+  --text-isi--line-height: 1.65;
+
+  --text-kecil: 0.9375rem;
+  --text-kecil--line-height: 1.6;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 600;
+
   --animate-denyut: denyut 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes denyut {
@@ -190,130 +101,137 @@
   }
 }
 
-/* fontFamily — semuanya Plus Jakarta Sans (dimuat lewat next/font di layout.tsx) */
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-label-sm: var(--font-plus-jakarta-sans);
-  --font-headline-lg-mobile: var(--font-plus-jakarta-sans);
-  --font-headline-lg: var(--font-plus-jakarta-sans);
-  --font-headline-md: var(--font-plus-jakarta-sans);
-  --font-display-hero: var(--font-plus-jakarta-sans);
-  --font-title-lg: var(--font-plus-jakarta-sans);
-  --font-display-hero-mobile: var(--font-plus-jakarta-sans);
-  --font-body-lg: var(--font-plus-jakarta-sans);
-  --font-body-md: var(--font-plus-jakarta-sans);
-  --font-headline-sm: var(--font-plus-jakarta-sans);
-  --font-label-md: var(--font-plus-jakarta-sans);
-  --font-caption: var(--font-plus-jakarta-sans);
-  --font-display-hero-lg: var(--font-plus-jakarta-sans);
-  --font-headline-xl: var(--font-plus-jakarta-sans);
-  --font-body-isi: var(--font-plus-jakarta-sans);
+}
+
+/* Lebar kontainer & jarak section yang sama di seluruh halaman */
+@utility kontainer {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility seksi {
+  padding-block: 4.5rem;
+
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 7rem;
+  }
 }
 
 @layer base {
-  html,
+  html {
+    /* Jangkar section tidak tertutup navbar */
+    scroll-padding-top: 5rem;
+    interpolate-size: allow-keywords;
+  }
   body {
     margin: 0;
-    padding: 0;
-  }
-  body {
-    overscroll-behavior: none;
-  }
-  main > :first-child {
-    margin-top: 0 !important;
-  }
-  main > :last-child {
-    margin-bottom: 0 !important;
+    overscroll-behavior-y: none;
   }
 
-  /* Samakan beberapa default Tailwind v3 (dipakai code.html via CDN) */
+  ::selection {
+    background: color-mix(in srgb, var(--color-aksen) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-biru);
+    outline-offset: 2px;
+  }
+
   input::placeholder,
   textarea::placeholder {
-    color: var(--color-placeholder);
+    color: var(--color-teks-3);
   }
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role="button"]:not(:disabled),
+  summary {
     cursor: pointer;
   }
-}
-
-::-webkit-scrollbar {
-  display: none;
 }
 
 /*
  * ── Mode gelap ─────────────────────────────────────────────────────────────
  * Atribut data-theme di <html> dipasang skrip inline (layout.tsx) sebelum render
  * pertama: mengikuti prefers-color-scheme, atau pilihan di localStorage.
- * Hanya nilai token yang ditimpa; komponen tidak menulis warna langsung.
- * Kontras (WCAG AA) diperiksa: teks terendah ≥ 4.5:1.
+ * Kontras teks terendah (teks-3 di permukaan) ≥ 4.5:1.
  */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-background: #0a1226;
-  --color-surface: #0a1226;
-  --color-surface-bright: #0a1226;
-  --color-surface-dim: #070e1e;
-  --color-surface-container-lowest: #070e1e;
-  --color-surface-container-low: #0e1831;
-  --color-surface-container: #17244a;
-  --color-surface-container-high: #1d2c57;
-  --color-surface-container-highest: #24345f;
-  --color-surface-variant: #24345f;
-  --color-kartu: #111b35;
+  --color-navy: #10213b;
+  --color-navy-gelap: #0a1628;
 
-  --color-on-background: #e3e9ff;
-  --color-on-surface: #e3e9ff;
-  --color-on-surface-variant: #a8b3d1;
-  --color-outline: #74809f;
-  --color-outline-variant: #3a4a75;
+  --color-latar: #0b1220;
+  --color-permukaan: #111a2c;
+  --color-permukaan-2: #172238;
+  --color-biru-lembut: #15284a;
+  --color-garis: #223049;
+  --color-garis-kuat: #30405f;
 
-  /* Biru lebih terang untuk teks, harga, tautan; tombol tetap biru solid */
-  --color-primary: #93b2ff;
-  --color-tombol-hover: #2f5fe6;
+  --color-teks: #e7edf6;
+  --color-teks-2: #aab6c9;
+  --color-teks-3: #8b98ae;
+  --color-tautan: #7aa7ff;
+  --color-sukses: #4ade80;
 
-  /* Aksen kuning: sorotan diredupkan agar tidak menyilaukan */
-  --color-secondary-fixed: #4a3209;
-  --color-on-secondary-fixed: #ffdcae;
+  --color-navbar: rgb(11 18 32 / 0.88);
 
-  /* Section biru tua (Cara Kerja & footer) dibuat lebih terang & jenuh
-     agar tetap terbedakan dari latar gelap di sekitarnya */
-  --color-biru-tua: #142f73;
-
-  --color-navbar: #0c1530;
-  --color-navbar-garis: #1f2b4d;
-  --color-placeholder: #8591b0;
-
-  /* Kartu memakai border tipis sebagai pengganti bayangan */
-  --color-bayangan-halus: transparent;
-  --color-bayangan-biru: transparent;
-  --color-bayangan-halus-kuat: transparent;
-  --color-bayangan-biru-kuat: transparent;
-  --color-bayangan-wa-halus: transparent;
-  --color-bayangan-wa: transparent;
+  --color-bayangan: rgb(0 0 0 / 0.25);
+  --color-bayangan-kuat: rgb(0 0 0 / 0.5);
 }
 
-/*
- * Kartu "Notifikasi Faktur" yang mengambang.
- * CSS @keyframes murni (berjalan di compositor), alternate tanpa jeda di ujung.
- * Elemen ini tidak boleh memakai transform lain; fade-in ada di pembungkus luar.
- */
+/* ── FAQ: animasi buka-tutup <details> (progressive enhancement) ─────────── */
+.faq-item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.28s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Kartu ponsel di hero yang mengambang pelan */
 @keyframes mengambang {
   from {
     transform: translateY(0);
   }
   to {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
 @utility animasi-mengambang {
-  animation: mengambang 3.5s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: mengambang 4s ease-in-out infinite alternate;
+}
 
-  @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animasi-mengambang {
     animation: none;
-    will-change: auto;
+  }
+  .faq-item::details-content {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

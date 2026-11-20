@@ -1,298 +1,243 @@
 import {
-  ArrowRight,
-  CircleCheck,
-  Code2,
-  Globe2,
+  BarChart3,
+  Bell,
+  Check,
+  Home,
   LayoutDashboard,
-  Smartphone,
-  Workflow,
+  Package,
+  Search,
+  ShoppingBag,
+  Users,
 } from "lucide-react";
 
-import { site } from "@/data/site";
+import { site, waLink } from "@/data/site";
 import { Stagger, StaggerGroup, StaggerItem } from "./motion";
-
-const solusi = [
-  {
-    icon: Globe2,
-    title: "Website Development",
-    description: "Website profesional untuk bisnis",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Applications",
-    description: "Aplikasi untuk kebutuhan bisnis",
-  },
-  {
-    icon: LayoutDashboard,
-    title: "Business Systems",
-    description: "Sistem digital terintegrasi",
-  },
-];
+import Tombol from "./Tombol";
 
 export default function Hero() {
   const { hero } = site;
 
   return (
-    <section className="relative w-full bg-surface py-16 md:py-24 lg:py-28 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-10 right-0 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary-fixed/5 rounded-full blur-3xl pointer-events-none" />
+    <section aria-labelledby="judul-hero" className="relative isolate overflow-hidden bg-latar pt-28 pb-16 md:pt-36 md:pb-24 lg:pb-28">
+      {/* Grid tipis bernuansa blueprint (dekoratif, memudar ke bawah) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-garis)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-garis)_1px,transparent_1px)] bg-size-[56px_56px] opacity-60 mask-[radial-gradient(ellipse_80%_60%_at_70%_0%,black,transparent_75%)]"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-margin-mobile md:px-margin">
-        <Stagger
-          pemicu="load"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center"
-        >
-          {/* LEFT CONTENT */}
-          <StaggerGroup className="lg:col-span-7 flex flex-col items-start">
-            <StaggerItem className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary" />
-              <span className="font-label-md text-label-md tracking-tight font-semibold">
-                {hero.badge}
+      <div className="kontainer">
+        <Stagger pemicu="load" className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 xl:gap-14 items-center">
+          {/* Teks */}
+          <StaggerGroup className="lg:col-span-6 flex flex-col items-start">
+            <StaggerItem className="inline-flex items-center gap-2 rounded-pil border border-garis bg-permukaan py-1.5 pl-2 pr-3.5 text-xs sm:text-label font-semibold text-teks-2 mb-6 shadow-kartu">
+              <span className="grid place-items-center size-5 rounded-pil bg-biru-lembut">
+                <span className="size-1.5 rounded-pil bg-biru" />
+              </span>
+              {hero.badge}
+            </StaggerItem>
+
+            <StaggerItem as="h1" className="text-display text-teks text-balance">
+              <span id="judul-hero">
+                {hero.judul} <span className="text-biru">{hero.judulSorotan}</span>
               </span>
             </StaggerItem>
 
-            <StaggerItem
-              as="h1"
-              className="font-display-hero text-display-hero-mobile sm:text-display-hero xl:text-display-hero-lg text-on-surface tracking-tight mb-6"
-            >
-              {hero.judul}{" "}
-              <span className="relative inline-block px-2 py-0.5 mt-1 bg-secondary-fixed text-on-secondary-fixed rounded-xl">
-                {hero.judulSorotan}
-              </span>
-            </StaggerItem>
-
-            <StaggerItem
-              as="p"
-              className="font-body-lg text-body-lg md:text-[18px] md:leading-[30px] text-on-surface-variant max-w-2xl mb-8"
-            >
+            <StaggerItem as="p" className="mt-6 text-lead text-teks-2 max-w-xl text-pretty">
               {hero.deskripsi}
             </StaggerItem>
 
-            {/* CTA */}
-            <StaggerItem className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
-              <a
-                href="#kontak"
-                className="inline-flex items-center justify-center gap-2 px-6 h-13 bg-primary-container text-on-primary font-label-md text-[14px] rounded-tombol hover:bg-tombol-hover transition-all duration-200 hover:-translate-y-0.5 shadow-kartu group"
-              >
-                <span>{hero.tombolUtama}</span>
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </a>
-
-              <a
-                href="#layanan"
-                className="inline-flex items-center justify-center px-6 h-13 bg-kartu text-on-surface border border-outline-variant font-label-md text-[14px] rounded-tombol hover:bg-surface-container-low transition-colors duration-200"
-              >
-                Lihat Layanan
-              </a>
+            <StaggerItem className="mt-9 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <Tombol href={waLink(site.pesanWa.umum)} eksternal ukuran="lg" ikonKiri="wa" className="w-full sm:w-auto">
+                {hero.tombolUtama}
+              </Tombol>
+              <Tombol href="#portofolio" varian="sekunder" ukuran="lg" panah className="w-full sm:w-auto">
+                {hero.tombolKedua}
+              </Tombol>
             </StaggerItem>
 
-            {/* TRUST POINTS */}
-            <StaggerItem className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full pt-6 border-t border-surface-container">
-              {hero.keunggulan.map((teks) => (
-                <div
-                  key={teks}
-                  className="flex items-center gap-2 text-on-surface font-label-md text-[14px] leading-5"
-                >
-                  <CircleCheck size={18} className="text-primary shrink-0" />
-                  <span>{teks}</span>
-                </div>
+            <StaggerItem as="ul" className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
+              {hero.poin.map((teks) => (
+                <li key={teks} className="flex items-center gap-2 text-kecil font-medium text-teks-2">
+                  <span className="grid place-items-center size-5 rounded-pil bg-biru-lembut text-tautan">
+                    <Check size={13} strokeWidth={3} aria-hidden />
+                  </span>
+                  {teks}
+                </li>
               ))}
             </StaggerItem>
           </StaggerGroup>
 
-          {/* RIGHT: DIGITAL PRODUCT SHOWCASE */}
-          <StaggerItem className="lg:col-span-5 relative flex items-center justify-center lg:pl-2 sm:mb-8 lg:mb-0">
-            <div className="relative w-full max-w-[520px]">
-              {/* Main browser mockup */}
-              <div className="relative z-10 bg-kartu border border-outline-variant rounded-2xl shadow-2xl overflow-hidden">
-                {/* Browser bar */}
-                <div className="h-11 bg-surface-container-low border-b border-outline-variant px-4 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-outline-variant" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-outline-variant" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-outline-variant" />
-                  </div>
-
-                  <div className="px-3 py-1 rounded-md bg-surface border border-outline-variant text-[10px] text-on-surface-variant flex items-center gap-1.5">
-                    <Globe2 size={11} />
-                    intiaryatama.id
-                  </div>
-
-                  <div className="w-8" />
-                </div>
-
-                {/* Website preview */}
-                <div className="p-4 sm:p-5">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
-                        <span className="text-on-primary text-xs font-bold">
-                          IA
-                        </span>
-                      </div>
-
-                      <div>
-                        <p className="text-xs font-bold text-on-surface">
-                          Business Website
-                        </p>
-                        <p className="text-[9px] text-on-surface-variant">
-                          Professional digital presence
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-2">
-                      <span className="w-8 h-1.5 rounded-full bg-outline-variant" />
-                      <span className="w-8 h-1.5 rounded-full bg-outline-variant" />
-                      <span className="w-8 h-1.5 rounded-full bg-primary" />
-                    </div>
-                  </div>
-
-                  {/* Website hero preview */}
-                  <div className="relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant p-5 sm:p-7">
-                    <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-primary-container/10 blur-2xl" />
-
-                    <div className="relative max-w-[260px]">
-                      <span className="text-[9px] font-semibold tracking-widest text-primary uppercase">
-                        Digital Experience
-                      </span>
-
-                      <h3 className="text-xl sm:text-2xl font-bold text-on-surface leading-tight mt-3 mb-3">
-                        Build Your
-                        <span className="block text-primary">
-                          Digital Future.
-                        </span>
-                      </h3>
-
-                      <p className="text-[10px] sm:text-xs text-on-surface-variant leading-relaxed max-w-[230px]">
-                        Creating modern digital solutions to help businesses
-                        grow and move forward.
-                      </p>
-
-                      <div className="flex items-center gap-2 mt-5">
-                        <div className="px-3 py-2 rounded-md bg-primary-container text-on-primary text-[9px] font-semibold">
-                          Explore Solutions
-                        </div>
-                        <div className="w-7 h-7 rounded-md border border-outline-variant flex items-center justify-center">
-                          <ArrowRight size={12} className="text-primary" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Abstract visual */}
-                    <div className="absolute right-3 bottom-3 sm:right-5 sm:bottom-5 w-24 h-28 sm:w-32 sm:h-36">
-                      <div className="absolute right-0 top-0 w-20 h-24 sm:w-28 sm:h-28 rounded-xl bg-primary-container/20 rotate-12" />
-                      <div className="absolute right-3 top-3 w-20 h-24 sm:w-28 sm:h-28 rounded-xl bg-primary/20 -rotate-6 border border-primary/20" />
-                      <div className="absolute right-5 top-6 w-20 h-24 sm:w-28 sm:h-28 rounded-xl bg-primary flex items-center justify-center shadow-lg">
-                        <Code2 size={34} className="text-on-primary" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Solution cards */}
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <p className="text-xs font-bold text-on-surface">
-                        Our Digital Solutions
-                      </p>
-                      <span className="text-[9px] text-primary font-semibold">
-                        Explore All →
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2">
-                      {solusi.map((item) => {
-                        const Icon = item.icon;
-
-                        return (
-                          <div
-                            key={item.title}
-                            className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-low p-2.5 sm:p-3"
-                          >
-                            <div className="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
-                              <Icon size={16} className="text-primary" />
-                            </div>
-
-                            <p className="text-[10px] font-bold text-on-surface leading-tight mb-1">
-                              {item.title}
-                            </p>
-
-                            <p className="hidden sm:block text-[9px] text-on-surface-variant leading-relaxed">
-                              {item.description}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Footer */}
-                  <div className="mt-4 pt-3 border-t border-outline-variant flex items-center justify-between">
-                    <span className="text-[9px] text-on-surface-variant">
-                      Designed for your business
-                    </span>
-
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      <span className="text-[9px] font-semibold text-primary">
-                        Digital Solutions
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating mobile app mockup */}
-              <div className="animasi-mengambang absolute -bottom-8 -left-5 sm:-left-9 z-20 w-[115px] sm:w-[135px] bg-kartu border border-outline-variant rounded-2xl shadow-xl p-2.5">
-                <div className="flex justify-center mb-2">
-                  <div className="w-8 h-1 rounded-full bg-outline-variant" />
-                </div>
-
-                <div className="rounded-xl bg-surface-container-low border border-outline-variant p-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center mb-3">
-                    <Smartphone size={14} className="text-on-primary" />
-                  </div>
-
-                  <div className="w-12 h-1.5 rounded-full bg-on-surface/70 mb-2" />
-                  <div className="w-full h-1 rounded-full bg-outline-variant mb-1" />
-                  <div className="w-3/4 h-1 rounded-full bg-outline-variant mb-3" />
-
-                  <div className="h-10 rounded-lg bg-primary/10 border border-primary/10 flex items-center justify-center">
-                    <Workflow size={17} className="text-primary" />
-                  </div>
-
-                  <div className="w-full h-1 rounded-full bg-outline-variant mt-3" />
-                  <div className="w-2/3 h-1 rounded-full bg-outline-variant mt-1" />
-                </div>
-
-                <p className="text-[9px] font-bold text-on-surface text-center mt-2">
-                  Mobile App
-                </p>
-              </div>
-
-              {/* Floating badge */}
-              <div className="absolute -top-4 -right-2 sm:-right-5 z-20 px-3 py-2.5 bg-kartu border border-outline-variant rounded-xl shadow-lg hidden sm:flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-primary-container/10 flex items-center justify-center">
-                  <LayoutDashboard size={16} className="text-primary" />
-                </div>
-
-                <div>
-                  <p className="text-[9px] text-on-surface-variant">
-                    Integrated
-                  </p>
-                  <p className="text-[11px] font-bold text-on-surface">
-                    Business Systems
-                  </p>
-                </div>
-              </div>
-            </div>
+          {/* Visual: mockup dashboard + aplikasi mobile */}
+          <StaggerItem className="lg:col-span-6 relative">
+            <MockupProduk label={hero.altMockup} />
           </StaggerItem>
         </Stagger>
       </div>
     </section>
+  );
+}
+
+/* ── Mockup (ilustrasi, bukan data nyata) ───────────────────────────────── */
+
+const batang = [38, 52, 44, 66, 58, 80, 72];
+const hari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+
+const kpi = [
+  { label: "Penjualan", nilai: "Rp 24,8 jt", ikon: BarChart3 },
+  { label: "Pesanan", nilai: "186", ikon: ShoppingBag },
+  { label: "Produk", nilai: "1.240", ikon: Package },
+];
+
+const pesanan = [
+  { kode: "INV-1042", nama: "Toko Makmur", status: "Lunas" },
+  { kode: "INV-1041", nama: "CV Sinar Jaya", status: "Proses" },
+  { kode: "INV-1040", nama: "Kopi Senja", status: "Lunas" },
+];
+
+function MockupProduk({ label }: { label: string }) {
+  return (
+    <div role="img" aria-label={label} className="relative mx-auto max-w-[36rem] lg:max-w-none sm:pb-28 sm:pl-14">
+      {/* Jendela browser: dashboard */}
+      <div aria-hidden className="relative rounded-kartu border border-garis bg-permukaan shadow-mockup overflow-hidden">
+        <div className="flex items-center gap-3 h-9 px-3.5 border-b border-garis bg-permukaan-2">
+          <div className="flex gap-1.5">
+            <span className="size-2.5 rounded-pil bg-garis-kuat" />
+            <span className="size-2.5 rounded-pil bg-garis-kuat" />
+            <span className="size-2.5 rounded-pil bg-garis-kuat" />
+          </div>
+          <div className="flex-1 max-w-56 mx-auto h-5 rounded-kecil bg-permukaan border border-garis flex items-center gap-1.5 px-2">
+            <Search size={10} className="text-teks-3" />
+            <span className="h-1 w-20 rounded-pil bg-garis-kuat" />
+          </div>
+        </div>
+
+        <div className="flex">
+          {/* Sidebar */}
+          <div className="hidden sm:flex flex-col items-center gap-2 w-12 py-3 border-r border-garis bg-permukaan">
+            <span className="size-7 rounded-kecil bg-navy grid place-items-center text-[10px] font-extrabold text-white">IA</span>
+            <span className="mt-2 size-7 rounded-kecil bg-biru-lembut text-tautan grid place-items-center">
+              <LayoutDashboard size={14} />
+            </span>
+            {[ShoppingBag, Package, Users, BarChart3].map((Ikon, i) => (
+              <span key={i} className="size-7 rounded-kecil text-teks-3 grid place-items-center">
+                <Ikon size={14} />
+              </span>
+            ))}
+          </div>
+
+          {/* Konten dashboard */}
+          <div className="flex-1 min-w-0 p-3.5 sm:p-4">
+            <div className="flex items-center justify-between mb-3.5">
+              <div>
+                <p className="text-[11px] text-teks-3 leading-none">Selamat pagi,</p>
+                <p className="text-[13px] font-bold text-teks mt-1 leading-none">Ringkasan Bisnis</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="size-7 rounded-kecil border border-garis grid place-items-center text-teks-3">
+                  <Bell size={13} />
+                </span>
+                <span className="size-7 rounded-pil bg-aksen/30" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+              {kpi.map(({ label: l, nilai, ikon: Ikon }) => (
+                <div key={l} className="rounded-kecil border border-garis p-2 sm:p-2.5 min-w-0">
+                  <div className="flex items-center gap-1.5 text-teks-3">
+                    <Ikon size={11} className="shrink-0" />
+                    <span className="text-[9px] sm:text-[10px] truncate">{l}</span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] sm:text-[13px] font-bold text-teks truncate">{nilai}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              {/* Grafik batang */}
+              <div className="sm:col-span-3 rounded-kecil border border-garis p-2.5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-semibold text-teks">Penjualan Mingguan</p>
+                  <span className="text-[9px] font-semibold text-tautan bg-biru-lembut rounded-pil px-1.5 py-0.5">7 hari</span>
+                </div>
+                <div className="mt-2.5 flex items-end gap-1.5 h-20 sm:h-24">
+                  {batang.map((t, i) => (
+                    <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div
+                        className={`w-full rounded-t-[3px] ${i === 5 ? "bg-biru" : "bg-biru/20"}`}
+                        style={{ height: `${t}%` }}
+                      />
+                      <span className="text-[8px] text-teks-3 leading-none">{hari[i]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Pesanan terbaru */}
+              <div className="hidden sm:block sm:col-span-2 rounded-kecil border border-garis p-2.5">
+                <p className="text-[10px] font-semibold text-teks">Pesanan Terbaru</p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {pesanan.map((p) => (
+                    <li key={p.kode} className="flex items-center justify-between gap-1.5">
+                      <div className="min-w-0">
+                        <p className="text-[9px] font-semibold text-teks truncate">{p.nama}</p>
+                        <p className="text-[8px] text-teks-3">{p.kode}</p>
+                      </div>
+                      <span
+                        className={`text-[8px] font-semibold rounded-pil px-1.5 py-0.5 ${
+                          p.status === "Lunas" ? "bg-wa/15 text-sukses" : "bg-aksen/20 text-tautan"
+                        }`}
+                      >
+                        {p.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Aplikasi mobile */}
+      <div
+        aria-hidden
+        className="hidden sm:block absolute left-0 bottom-0 w-[9rem] lg:w-[9.5rem] animasi-mengambang"
+      >
+        <div className="rounded-[1.6rem] border-[5px] border-navy bg-permukaan shadow-mockup overflow-hidden">
+          <div className="flex justify-center pt-1.5">
+            <span className="h-1 w-10 rounded-pil bg-garis-kuat" />
+          </div>
+          <div className="px-2.5 pt-2 pb-3">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-bold text-teks">Pesanan Saya</p>
+              <Bell size={10} className="text-teks-3" />
+            </div>
+            <div className="mt-2 rounded-kecil bg-navy p-2 text-white">
+              <p className="text-[8px] text-on-navy-2">Status pesanan</p>
+              <p className="text-[10px] font-bold mt-0.5">Sedang dikirim</p>
+              <div className="mt-1.5 h-1 rounded-pil bg-white/20">
+                <div className="h-1 w-2/3 rounded-pil bg-aksen" />
+              </div>
+            </div>
+            <div className="mt-2 flex flex-col gap-1.5">
+              {["Paket Hemat", "Menu Spesial"].map((n, i) => (
+                <div key={n} className="flex items-center gap-1.5 rounded-kecil border border-garis p-1.5">
+                  <span className={`size-6 rounded-[5px] ${i === 0 ? "bg-biru-lembut" : "bg-aksen/25"}`} />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[8px] font-semibold text-teks truncate">{n}</p>
+                    <span className="block mt-1 h-1 w-8 rounded-pil bg-garis-kuat" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-2.5 flex justify-around text-teks-3 border-t border-garis pt-2">
+              <Home size={11} className="text-tautan" />
+              <ShoppingBag size={11} />
+              <Users size={11} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
