@@ -44,7 +44,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-3">
             {site.layanan.daftar.map((l) => (
               <li key={l.judul}>
-                <a href="#layanan" className={kelasTautan}>
+                <a href={l.detail ?? "#layanan"} className={kelasTautan}>
                   {l.judul}
                 </a>
               </li>

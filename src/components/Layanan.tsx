@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Blocks,
   Check,
   Code2,
   Globe,
@@ -17,21 +18,11 @@ const ikonLayanan: Record<IkonLayanan, LucideIcon> = {
   mobile: Smartphone,
   software: Code2,
   sistem: LayoutDashboard,
+  erp: Blocks,
   desain: PenTool,
 };
 
-/*
- * Lima kartu dalam grid 6 kolom (desktop): 2 kartu lebar di baris pertama,
- * 3 kartu di baris kedua. Tablet: 2 kolom, kartu terakhir melebar penuh.
- */
-const span = [
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "md:col-span-2 lg:col-span-2",
-];
-
+/** Enam kartu: 1 kolom (HP), 2 kolom (tablet), 3 kolom (desktop). */
 export default function Layanan() {
   const { layanan } = site;
 
@@ -40,14 +31,14 @@ export default function Layanan() {
       <div className="kontainer">
         <SectionHeader id="judul-layanan" rata="split" badge={layanan.badge} judul={layanan.judul} deskripsi={layanan.deskripsi} />
 
-        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6">
-          {layanan.daftar.map((item, i) => {
+        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {layanan.daftar.map((item) => {
             const Ikon = ikonLayanan[item.ikon];
             return (
               <StaggerItem
                 as="li"
                 key={item.judul}
-                className={`group relative flex flex-col rounded-kartu border border-garis bg-permukaan p-5 sm:p-7 shadow-kartu transition-[border-color,box-shadow,translate] duration-200 hover:border-garis-kuat hover:shadow-angkat motion-safe:hover:-translate-y-0.5 ${span[i]}`}
+                className="group relative flex flex-col rounded-kartu border border-garis bg-permukaan p-5 sm:p-7 shadow-kartu transition-[border-color,box-shadow,translate] duration-200 hover:border-garis-kuat hover:shadow-angkat motion-safe:hover:-translate-y-0.5"
               >
                 {/* HP: ikon sebaris dengan judul agar kartu lebih ringkas */}
                 <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5">

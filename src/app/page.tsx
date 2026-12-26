@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Keunggulan from "@/components/Keunggulan";
 import Layanan from "@/components/Layanan";
+import Erp from "@/components/Erp";
 import Portofolio from "@/components/Portofolio";
 import KenapaKami from "@/components/KenapaKami";
 import Harga from "@/components/Harga";
@@ -26,6 +27,7 @@ export default function Home() {
         <Hero />
         <Keunggulan />
         <Layanan />
+        <Erp />
         <Portofolio />
         <KenapaKami />
         <Harga />

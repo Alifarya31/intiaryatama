@@ -6,7 +6,7 @@
  * tetapi sebaiknya dicek ulang oleh pemilik perusahaan sebelum tayang.
  */
 
-export type IkonLayanan = "website" | "mobile" | "software" | "sistem" | "desain";
+export type IkonLayanan = "website" | "mobile" | "software" | "sistem" | "erp" | "desain";
 
 export type Layanan = {
   ikon: IkonLayanan;
@@ -15,6 +15,8 @@ export type Layanan = {
   /** Manfaat yang dirasakan pelanggan (ditampilkan sebagai daftar centang). */
   manfaat: string[];
   tautan: { label: string; href: string };
+  /** Section detail layanan (dipakai tautan footer). Kosong = "#layanan". */
+  detail?: string;
 };
 
 export type Paket = {
@@ -36,6 +38,17 @@ export type Langkah = {
   ikon: "konsultasi" | "analisis" | "desain" | "development" | "testing" | "deployment";
   judul: string;
   deskripsi: string;
+};
+
+export type ModulErp = {
+  ikon: "stok" | "penjualan" | "pembelian" | "keuangan" | "sdm" | "dashboard";
+  judul: string;
+  deskripsi: string;
+};
+
+export type LangkahErp = {
+  ikon: "konsultasi" | "analisis" | "development" | "pelatihan" | "pendampingan";
+  judul: string;
 };
 
 export type Proyek = {
@@ -60,14 +73,16 @@ export const site = {
 
   seo: {
     // Judul ≤ 65 karakter & deskripsi ≤ 160 karakter agar tidak terpotong di hasil Google.
-    title: "PT Inti Aryatama Mandiri — Website, Aplikasi & Software Bisnis",
+    title: "PT Inti Aryatama Mandiri — Website, Aplikasi & ERP Custom",
     description:
-      "Jasa pembuatan website, aplikasi mobile, software custom, dan sistem manajemen bisnis untuk UMKM dan perusahaan di Indonesia. Konsultasi gratis via WhatsApp.",
+      "Jasa pembuatan website, aplikasi mobile, software, dan ERP custom. Tersedia sistem ERP untuk UMKM dan perusahaan di Indonesia. Konsultasi gratis via WhatsApp.",
     keywords: [
       "jasa pembuatan website",
       "jasa pembuatan aplikasi",
       "aplikasi mobile",
       "software custom",
+      "ERP custom",
+      "sistem ERP untuk UMKM",
       "sistem kasir",
       "sistem manajemen bisnis",
       "digitalisasi UMKM",
@@ -94,6 +109,7 @@ export const site = {
   pesanWa: {
     umum: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi gratis tentang kebutuhan digital usaha saya.",
     portofolio: "Halo PT Inti Aryatama Mandiri, boleh saya melihat contoh hasil pekerjaan yang relevan dengan usaha saya?",
+    erp: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi tentang ERP Custom untuk usaha saya.",
     /** {paket} diganti nama paket. */
     paket: "Halo PT Inti Aryatama Mandiri, saya tertarik dengan paket {paket}. Boleh saya konsultasikan kebutuhannya?",
   },
@@ -218,6 +234,19 @@ export const site = {
         tautan: { label: "Lihat paket sistem", href: "#harga" },
       },
       {
+        ikon: "erp",
+        judul: "ERP Custom",
+        deskripsi:
+          "Sistem terintegrasi untuk mengelola stok, penjualan, pembelian, keuangan, dan karyawan dalam satu aplikasi, dibuat sesuai alur kerja bisnis Anda.",
+        manfaat: [
+          "Bisa diakses dari HP & laptop",
+          "Hak akses per jabatan & multi-cabang",
+          "Dikembangkan bertahap per modul",
+        ],
+        tautan: { label: "Lihat detail ERP", href: "#erp" },
+        detail: "#erp",
+      },
+      {
         ikon: "desain",
         judul: "UI/UX Design",
         // PERLU KONFIRMASI: apakah UI/UX Design juga ditawarkan sebagai layanan terpisah.
@@ -231,6 +260,44 @@ export const site = {
         tautan: { label: "Konsultasi desain", href: "#kontak" },
       },
     ] satisfies Layanan[],
+  },
+
+  /** Section detail layanan ERP Custom (#erp). */
+  erp: {
+    badge: "ERP Custom",
+    judul: "ERP Custom sesuai alur bisnis Anda",
+    deskripsi:
+      "Tidak perlu menyesuaikan bisnis dengan software. Kami membangun sistem yang mengikuti cara kerja tim Anda.",
+    judulModul: "Modul yang tersedia",
+    modul: [
+      { ikon: "stok", judul: "Stok & Gudang", deskripsi: "Stok real-time, mutasi barang, stok minimum" },
+      { ikon: "penjualan", judul: "Penjualan & Kasir", deskripsi: "Order, invoice, POS, retur" },
+      { ikon: "pembelian", judul: "Pembelian", deskripsi: "PO ke supplier, penerimaan barang, hutang" },
+      { ikon: "keuangan", judul: "Keuangan", deskripsi: "Kas & bank, piutang, laporan laba rugi sederhana" },
+      { ikon: "sdm", judul: "SDM", deskripsi: "Data karyawan, absensi, penggajian" },
+      { ikon: "dashboard", judul: "Dashboard Pemilik", deskripsi: "Omzet, stok, dan performa dalam satu layar" },
+    ] satisfies ModulErp[],
+    judulKeunggulan: "Keunggulan",
+    keunggulan: [
+      "Bisa diakses dari HP & laptop",
+      "Hak akses per jabatan",
+      "Multi-cabang",
+      "Data tersimpan aman di cloud",
+      "Dikembangkan bertahap per modul",
+    ],
+    judulAlur: "Alur kerja",
+    alur: [
+      { ikon: "konsultasi", judul: "Konsultasi kebutuhan" },
+      { ikon: "analisis", judul: "Analisis alur bisnis" },
+      { ikon: "development", judul: "Pengembangan per modul" },
+      { ikon: "pelatihan", judul: "Pelatihan tim" },
+      { ikon: "pendampingan", judul: "Pendampingan" },
+    ] satisfies LangkahErp[],
+    harga: {
+      judul: "Biaya ERP Custom",
+      teks: "Biaya menyesuaikan jumlah modul dan kebutuhan. Bisa dimulai dari modul yang paling penting dulu.",
+      tombol: "Konsultasi ERP",
+    },
   },
 
   portofolio: {
@@ -509,6 +576,7 @@ export const site = {
         "Aplikasi Mobile Android / iOS",
         "Software Custom",
         "Sistem Manajemen Bisnis (Kasir, Stok, Laporan)",
+        "ERP Custom",
         "Desain UI/UX",
         "Masih Bingung / Ingin Konsultasi",
       ],
