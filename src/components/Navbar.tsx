@@ -81,7 +81,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
     // Hanya kapsulnya yang menerima klik; sisi kiri-kanan header tembus ke halaman
     <header
       ref={header}
-      className="pointer-events-none fixed inset-x-0 top-3 lg:top-4 z-50 px-3 md:px-8 [view-transition-name:navbar]"
+      className="pointer-events-none fixed inset-x-0 top-3 lg:top-4 z-50 px-3 md:px-8"
     >
       <div className="relative mx-auto max-w-[75rem]">
         <div
@@ -99,7 +99,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
             />
             <span aria-hidden className="flex flex-col whitespace-nowrap text-teks">
               <span className="text-isi leading-tight font-bold tracking-tight">{site.namaPendek}</span>
-              <span className="text-caption leading-tight font-medium text-teks-2">{site.namaLanjutan}</span>
+              <span className="text-kecil leading-tight font-medium text-teks-2">{site.namaLanjutan}</span>
             </span>
           </a>
 

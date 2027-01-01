@@ -41,9 +41,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 980 }}>
-          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.15, letterSpacing: -2 }}>
-            {`${hero.judul} ${hero.judulAksen}`}
-          </div>
+          <div style={{ fontSize: 58, fontWeight: 700, lineHeight: 1.15, letterSpacing: -2 }}>{hero.judul}</div>
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>

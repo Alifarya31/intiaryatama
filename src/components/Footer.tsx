@@ -6,7 +6,7 @@ import TahunBerjalan from "./TahunBerjalan";
 
 const kelasTautan =
   "inline-block py-1 text-kecil decoration-white/40 underline-offset-4 transition-colors duration-150 hover:text-on-navy hover:underline";
-const kelasJudul = "mb-2 text-caption font-semibold uppercase tracking-[0.08em] text-on-navy";
+const kelasJudul = "mb-2 text-kecil font-semibold uppercase tracking-[0.08em] text-on-navy";
 
 /** `dasar="/"` untuk halaman selain beranda, lihat Navbar. */
 export default function Footer({ dasar = "" }: { dasar?: "" | "/" }) {
@@ -66,7 +66,7 @@ export default function Footer({ dasar = "" }: { dasar?: "" | "/" }) {
       </div>
 
       <div className="kontainer">
-        <div className="flex flex-col items-start gap-3 border-t border-garis-navy py-5 text-caption lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col items-start gap-3 border-t border-garis-navy py-5 text-kecil lg:flex-row lg:items-center lg:justify-between">
           <p>
             {site.namaPerusahaan} · {footer.labelNib} {kontak.nib} · {footer.statusPajak}
           </p>

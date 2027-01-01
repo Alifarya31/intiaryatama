@@ -8,13 +8,13 @@ const kelasInput =
   "w-full min-w-0 rounded-kartu border border-garis-kuat bg-putih text-isi text-teks transition-colors duration-150 hover:border-teks-2 focus:border-biru";
 const kelasLabel = "block mb-2 text-kecil font-semibold text-teks";
 
-function Isian({ id, label, opsional, ...props }: ComponentProps<"input"> & { id: string; label: string; opsional?: string }) {
+function Isian({ id, label, ...props }: ComponentProps<"input"> & { id: string; label: string }) {
   return (
     <div className="min-w-0">
       <label className={kelasLabel} htmlFor={`form-${id}`}>
-        {label} {opsional && <span className="font-normal text-teks-3">{opsional}</span>}
+        {label}
       </label>
-      <input id={`form-${id}`} name={id} required={!opsional} className={`${kelasInput} h-12 px-4`} {...props} />
+      <input id={`form-${id}`} name={id} required className={`${kelasInput} h-12 px-4`} {...props} />
     </div>
   );
 }
@@ -28,15 +28,12 @@ export default function FormulirKontak() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const isian = (nama: string) => String(data.get(nama) ?? "").trim();
-    const perusahaan = isian("perusahaan");
 
     const pesan = [
       `Halo ${site.namaPerusahaan}, ${formulir.pembuka}`,
       "",
       `${formulir.labelNama}: ${isian("nama")}`,
-      `${formulir.labelEmail}: ${isian("email")}`,
       `${formulir.labelWhatsapp}: ${isian("whatsapp")}`,
-      ...(perusahaan ? [`${formulir.labelPerusahaan}: ${perusahaan}`] : []),
       `${formulir.labelLayanan}: ${isian("layanan")}`,
       "",
       `${formulir.labelPesan}:`,
@@ -47,17 +44,9 @@ export default function FormulirKontak() {
   }
 
   return (
-      <form className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5" onSubmit={kirimKeWhatsapp}>
+      <form className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5" onSubmit={kirimKeWhatsapp}>
         <Isian id="nama" label={formulir.labelNama} type="text" autoComplete="name" />
-        <Isian id="email" label={formulir.labelEmail} type="email" autoComplete="email" />
         <Isian id="whatsapp" label={formulir.labelWhatsapp} type="tel" inputMode="tel" autoComplete="tel" />
-        <Isian
-          id="perusahaan"
-          label={formulir.labelPerusahaan}
-          opsional={formulir.opsional}
-          type="text"
-          autoComplete="organization"
-        />
         <div className="sm:col-span-2 min-w-0">
           <label className={kelasLabel} htmlFor="form-layanan">
             {formulir.labelLayanan}
@@ -81,7 +70,7 @@ export default function FormulirKontak() {
             id="form-pesan"
             name="pesan"
             required
-            rows={5}
+            rows={4}
             placeholder={formulir.placeholderPesan}
             className={`${kelasInput} block p-4 resize-y`}
           />
@@ -92,7 +81,7 @@ export default function FormulirKontak() {
             <PanahTabBaru />
             <span className="sr-only">{site.labelTabBaru}</span>
           </button>
-          <p className="mt-4 text-caption text-teks-3">{formulir.catatanPrivasi}</p>
+          <p className="mt-4 text-kecil text-teks-2">{formulir.catatanPrivasi}</p>
         </div>
       </form>
   );

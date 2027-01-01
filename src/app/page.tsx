@@ -4,7 +4,6 @@ import Tentang from "@/components/Tentang";
 import Layanan from "@/components/Layanan";
 import Portofolio from "@/components/Portofolio";
 import Teknologi from "@/components/Teknologi";
-import Keunggulan from "@/components/Keunggulan";
 import Proses from "@/components/Proses";
 import Harga from "@/components/Harga";
 import Faq from "@/components/Faq";
@@ -13,7 +12,7 @@ import Footer from "@/components/Footer";
 import { SkripMuncul } from "@/components/GerakanMasuk";
 import WaMengambang from "@/components/WaMengambang";
 
-/** Latar section bergantian putih dan abu; urutan nomor 01–08 ada di data/site.ts. */
+/** Latar section bergantian putih dan abu sangat muda. */
 export default function Home() {
   return (
     <>
@@ -26,13 +25,12 @@ export default function Home() {
       <Navbar />
       <main id="konten">
         <Hero />
-        <Tentang />
         <Layanan />
         <Portofolio />
-        <Teknologi />
-        <Keunggulan />
         <Proses />
         <Harga />
+        <Tentang />
+        <Teknologi />
         <Faq />
         <Kontak />
       </main>
