@@ -89,7 +89,7 @@ export const site = {
     // Judul ≤ 65 karakter & deskripsi ≤ 160 karakter agar tidak terpotong di hasil Google.
     title: "Software House Bekasi: Website, Aplikasi & ERP | Inti Aryatama",
     description:
-      "PT Inti Aryatama Mandiri, software house Bekasi untuk website, aplikasi mobile, ERP, dan sistem kasir bagi perusahaan dan UMKM. Konsultasi gratis via WhatsApp.",
+      "PT Inti Aryatama Mandiri, software house Bekasi untuk website, aplikasi mobile, dan sistem bisnis: ERP, CRM, HRM, SCM, POS, CMS. Konsultasi gratis via WhatsApp.",
     keywords: [
       "software house Bekasi",
       "jasa pembuatan website",
@@ -98,6 +98,12 @@ export const site = {
       "software custom",
       "ERP custom",
       "sistem ERP untuk UMKM",
+      "sistem bisnis custom",
+      "aplikasi CRM",
+      "aplikasi HRM",
+      "sistem SCM",
+      "aplikasi POS",
+      "CMS website",
       "sistem kasir",
       "sistem manajemen bisnis",
       "digitalisasi UMKM",
@@ -241,8 +247,9 @@ export const site = {
       },
       {
         ikon: "erp",
-        judul: "ERP Custom",
-        deskripsi: "Stok, penjualan, pembelian, keuangan, SDM, dan dashboard pemilik.",
+        judul: "Sistem Bisnis Custom (ERP)",
+        deskripsi:
+          "Satu sistem untuk mengelola seluruh operasional bisnis, bisa dipakai per modul sesuai kebutuhan, lalu dikembangkan bertahap.",
       },
       {
         ikon: "booking",
@@ -263,20 +270,49 @@ export const site = {
   },
 
   /**
-   * Bento layanan. `gabungan` adalah dua tile besar; layanan lain di `layanan.daftar`
-   * yang tidak disebut di `ikon`-nya tampil sebagai tile kecil.
+   * Bento layanan: dua tile besar. Layanan lain di `layanan.daftar` yang tidak
+   * disebut di `ikon`-nya tampil sebagai tile kecil.
    */
   layananUtama: {
     tombol: "Konsultasikan",
     sistem: {
-      ikon: ["erp", "software"] as IkonLayanan[],
-      judul: "ERP Custom & Software Custom",
-      deskripsi:
-        "Tidak perlu menyesuaikan bisnis dengan software. Kami membangun sistem yang mengikuti cara kerja tim Anda.",
-      catatan: "Biaya menyesuaikan jumlah modul dan kebutuhan. Bisa dimulai dari modul yang paling penting dulu.",
-      labelDiagram: "Modul ERP yang terhubung ke satu dashboard",
-      modul: ["Stok & Gudang", "Penjualan & Kasir", "Pembelian", "Keuangan", "SDM"],
-      pusat: { judul: "Dashboard Pemilik", deskripsi: "Omzet, stok, dan performa dalam satu layar" },
+      /** Judul dan deskripsinya diambil dari layanan dengan ikon ini di `layanan.daftar`. */
+      ikon: ["erp"] as IkonLayanan[],
+      catatan: "Biaya menyesuaikan jumlah modul dan kebutuhan.",
+      labelModul: "Modul yang tersedia",
+      /** Juga dipakai di data terstruktur untuk Google (layout.tsx). */
+      modul: [
+        {
+          singkatan: "ERP",
+          nama: "Enterprise Resource Planning",
+          deskripsi: "Stok, penjualan, pembelian, keuangan, dan dashboard pemilik dalam satu sistem.",
+        },
+        {
+          singkatan: "CRM",
+          nama: "Customer Relationship Management",
+          deskripsi: "Data pelanggan, riwayat transaksi, follow-up, dan promo.",
+        },
+        {
+          singkatan: "HRM",
+          nama: "Human Resource Management",
+          deskripsi: "Data karyawan, absensi, cuti, dan penggajian.",
+        },
+        {
+          singkatan: "SCM",
+          nama: "Supply Chain Management",
+          deskripsi: "Pemasok, pembelian, gudang, dan pengiriman barang.",
+        },
+        {
+          singkatan: "POS",
+          nama: "Point of Sale",
+          deskripsi: "Kasir toko/outlet, struk, dan laporan penjualan harian.",
+        },
+        {
+          singkatan: "CMS",
+          nama: "Content Management System",
+          deskripsi: "Kelola isi website, artikel, dan produk sendiri tanpa coding.",
+        },
+      ],
     },
     digital: {
       ikon: ["website", "mobile"] as IkonLayanan[],

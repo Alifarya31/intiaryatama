@@ -52,9 +52,9 @@ export default async function Image() {
               key={l.judul}
               style={{
                 display: "flex",
-                fontSize: 20,
+                fontSize: 18,
                 color: "#e9eff6",
-                padding: "8px 16px",
+                padding: "8px 14px",
                 borderRadius: 6,
                 border: "1px solid rgba(255,255,255,0.22)",
               }}

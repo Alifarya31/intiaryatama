@@ -59,7 +59,21 @@ const jsonLd = {
   areaServed: "ID",
   makesOffer: site.layanan.daftar.map((l) => ({
     "@type": "Offer",
-    itemOffered: { "@type": "Service", name: l.judul, description: l.deskripsi },
+    itemOffered: {
+      "@type": "Service",
+      name: l.judul,
+      description: l.deskripsi,
+      ...(site.layananUtama.sistem.ikon.includes(l.ikon) && {
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: site.layananUtama.sistem.labelModul,
+          itemListElement: site.layananUtama.sistem.modul.map((m) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `${m.singkatan} (${m.nama})`, description: m.deskripsi },
+          })),
+        },
+      }),
+    },
   })),
 };
 
