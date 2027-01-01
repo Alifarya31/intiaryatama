@@ -46,6 +46,11 @@ export default function FilterPortofolio({ kategori, labelSemua, labelFilter, ka
 
   const cocok = (k: Kartu) => aktif === labelSemua || k.kategori.includes(aktif);
 
+  // Kartu kecil terakhir yang sendirian di barisnya dilebarkan (2 kolom di tablet, 3 di desktop)
+  const kecil = kartu.filter((k) => cocok(k) && !k.lebar);
+  const terakhir = kecil.at(-1);
+  const kelasSisa = `${kecil.length % 2 === 1 ? "sendiri-md" : ""} ${kecil.length % 3 === 1 ? "sendiri-lg" : ""}`;
+
   return (
     <>
       <div ref={grup} role="group" aria-label={labelFilter} className="relative mb-10 flex flex-wrap gap-x-6 gap-y-1">
@@ -78,7 +83,7 @@ export default function FilterPortofolio({ kategori, labelSemua, labelFilter, ka
             key={k.id}
             hidden={!cocok(k)}
             data-muncul="bergantian"
-            className={`kartu-proyek ${k.lebar ? "col-span-full" : ""}`}
+            className={`kartu-proyek ${k.lebar ? "col-span-full" : ""} ${k === terakhir ? kelasSisa : ""}`}
             style={{ viewTransitionName: `proyek-${k.id}` }}
           >
             {k.isi}

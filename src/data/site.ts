@@ -380,6 +380,15 @@ export const site = {
         situs: "https://smutrans.co.id/",
       },
       {
+        nama: "BatasKotaNews",
+        kategori: ["Website"],
+        label: "Website · Portal Berita",
+        deskripsi:
+          "Portal berita lokal dengan kanal per kategori (ekonomi, olahraga, pendidikan, politik, dan lainnya), pencarian artikel, daftar artikel terbaru, serta mode gelap untuk kenyamanan membaca.",
+        gambar: "/portfolio/bataskota-news.png",
+        teknologi: ["Next.js"],
+      },
+      {
         nama: "Toko Arya",
         kategori: ["Kasir (POS)"],
         label: "Sistem Kasir (POS)",

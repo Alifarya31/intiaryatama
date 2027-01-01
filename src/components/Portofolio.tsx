@@ -102,9 +102,9 @@ function ProyekBesar({ proyek, balik }: { proyek: Proyek; balik: boolean }) {
 
 function KartuProyek({ proyek }: { proyek: Proyek }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-kartu border border-garis bg-putih">
+    <article className="kartu-kecil group flex h-full flex-col overflow-hidden rounded-kartu border border-garis bg-putih">
       <div className="relative aspect-[16/10] overflow-hidden">
-        <Gambar proyek={proyek} sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw" />
+        <Gambar proyek={proyek} sizes="auto, (min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw" />
       </div>
       <div className="flex grow flex-col p-6">
         <p className="text-caption font-semibold text-biru">{proyek.label}</p>

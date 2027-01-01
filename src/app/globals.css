@@ -209,6 +209,37 @@
 .ubin:hover .logo-merek {
   color: var(--merek);
 }
+/* ── Kartu proyek yang sendirian di baris terakhir: selebar grid, gambar di kiri ── */
+@media (48rem <= width < 64rem) {
+  .sendiri-md {
+    grid-column: 1 / -1;
+  }
+  .sendiri-md .kartu-kecil {
+    flex-direction: row;
+    > :first-child {
+      flex: 0 0 50%;
+    }
+  }
+}
+@media (width >= 64rem) {
+  .sendiri-lg {
+    grid-column: 1 / -1;
+  }
+  .sendiri-lg .kartu-kecil {
+    flex-direction: row;
+    > :first-child {
+      flex: 0 0 50%;
+    }
+    > :last-child {
+      justify-content: center;
+      padding: 3rem;
+    }
+    > :last-child > :last-child {
+      margin-top: 0;
+    }
+  }
+}
+
 /* ── Filter portofolio (View Transitions): hanya kartu yang bergerak ─────── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
