@@ -35,9 +35,8 @@ export type Paket = {
 
 export type Langkah = {
   judul: string;
+  /** Satu kalimat. */
   deskripsi: string;
-  /** Yang diterima klien di akhir langkah. */
-  hasil: string;
 };
 
 /** Kategori filter portofolio. Urutan di sini = urutan tombol filter. */
@@ -70,10 +69,9 @@ export type Proyek = {
 
 export type Faq = { tanya: string; jawab: string };
 
-/** Tiga fakta singkat di section Tentang Kami. Hanya isi yang bisa dibuktikan. */
+/** Dua fakta singkat di section Tentang Kami. Hanya isi yang bisa dibuktikan. */
 export const STATS = [
   { angka: "PT Resmi", label: "Berbadan hukum, memiliki NIB & terdaftar PKP" },
-  { angka: "2 Negara", label: "Klien di Indonesia dan Singapura" },
   { angka: "Web · Mobile · ERP · IoT", label: "Cakupan solusi yang sudah kami kerjakan" },
 ];
 
@@ -159,7 +157,7 @@ export const site = {
       "Dari UMKM hingga perusahaan, kami merancang website, aplikasi mobile, ERP, dan sistem kasir yang siap dipakai tim Anda sehari-hari.",
     tombolKedua: "Lihat Portofolio",
     /** Baris kecil di bawah tombol. */
-    tepercaya: ["PT resmi", "NIB & PKP", "Klien Indonesia & Singapura"],
+    tepercaya: ["PT resmi", "NIB & PKP", "Konsultasi gratis"],
     /** Kartu kecil di sekitar mockup, diambil dari fitur proyek di portofolio. */
     kartuFitur: [
       { ikon: "stok", judul: "Stok menipis", teks: "6 barang" },
@@ -448,7 +446,7 @@ export const site = {
       "Kami membantu pemilik usaha beralih ke sistem digital tanpa istilah teknis yang membingungkan, dengan proses yang jelas dari awal hingga siap pakai.",
     /** `tonjolkan` = tampil di blok navy. */
     poin: [
-      { teks: "Tim profesional dan berpengalaman, termasuk menangani klien dari Singapura" },
+      { teks: "Tim profesional dan berpengalaman" },
       { teks: "Perusahaan resmi berbadan hukum PT, memiliki NIB, dan terdaftar sebagai PKP (bisa menerbitkan faktur pajak)", tonjolkan: true },
       { teks: "Dibuat sesuai kebutuhan, bukan sekadar template" },
       { teks: "Harga transparan dan bisa disesuaikan dengan budget" },
@@ -536,46 +534,25 @@ export const site = {
   proses: {
     nomor: "06",
     badge: "Proses Kerja",
-    judul: "Alur pengerjaan yang jelas dari awal hingga siap pakai",
-    deskripsi:
-      "Anda tahu apa yang sedang dikerjakan di setiap tahap, tanpa istilah teknologi yang rumit.",
-    labelHasil: "Hasil:",
+    judul: "Dari obrolan pertama sampai sistem berjalan",
+    /** Ditulis di atas tiap judul: "Tahap 1", "Tahap 2", … */
+    labelTahap: "Tahap",
     langkah: [
       {
         judul: "Konsultasi",
-        deskripsi:
-          "Diskusi santai mengenai alur kerja bisnis Anda saat ini dan kendala yang ingin diselesaikan, tanpa biaya.",
-        hasil: "ruang lingkup & estimasi",
+        deskripsi: "Kami pelajari alur kerja dan kendala bisnis Anda, cukup lewat chat.",
       },
       {
-        judul: "Analisis Kebutuhan",
-        deskripsi:
-          "Kami petakan fitur, ruang lingkup, dan prioritas, lalu menyusun penawaran tertulis untuk disepakati.",
-        hasil: "penawaran tertulis",
+        judul: "Rancangan & penawaran",
+        deskripsi: "Ruang lingkup, desain tampilan, dan penawaran tertulis resmi.",
       },
       {
-        judul: "Desain UI/UX",
-        deskripsi:
-          "Rancangan tampilan dan alur aplikasi disajikan dalam bahasa sederhana untuk disetujui sebelum koding.",
-        hasil: "rancangan yang disetujui",
+        judul: "Pengembangan & uji",
+        deskripsi: "Progres bisa Anda pantau, lalu diuji bersama tim Anda.",
       },
       {
-        judul: "Pengembangan",
-        deskripsi:
-          "Sistem dibangun secara teliti mengikuti rancangan yang telah disetujui, dengan memperhatikan keamanan data.",
-        hasil: "sistem sesuai rancangan",
-      },
-      {
-        judul: "Pengujian",
-        deskripsi:
-          "Sistem diuji bersama Anda dan staf untuk memastikan semua fungsi berjalan sesuai kebutuhan nyata.",
-        hasil: "sistem teruji bersama tim Anda",
-      },
-      {
-        judul: "Peluncuran",
-        deskripsi:
-          "Sistem dipasang dan siap dipakai, disertai pelatihan penggunaan dan serah terima akses penuh.",
-        hasil: "sistem siap pakai & akses penuh",
+        judul: "Peluncuran & dukungan",
+        deskripsi: "Sistem siap dipakai, tim dilatih, dan kami tetap mendampingi.",
       },
     ] satisfies Langkah[],
   },

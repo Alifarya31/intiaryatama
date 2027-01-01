@@ -12,6 +12,8 @@
  * - data-muncul="huruf"        → sama, jeda 80ms dan naik 56px (huruf INTI)
  * - data-muncul="kartu"        → sama, jeda 80ms dan naik 28px (kartu model AI)
  * - data-muncul="garis"        → tanda label memanjang dari 0
+ * - data-muncul="garis-tahap"  → garis atas tahap Proses Kerja, jeda 100ms antar kolom
+ * - data-muncul="isi-tahap"    → teks tahap, menyusul 300ms setelah garis kolomnya
  */
 const EASING = "cubic-bezier(.2,.8,.2,1)";
 
@@ -26,15 +28,16 @@ k.firstElementChild.animate([{transform:"translateY(110%)"},{transform:"none"}],
 
 const skripMuncul = `(function(){try{
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var tahan=new Map(),dilihat=new WeakSet(),io=new IntersectionObserver(function(daftar){var n=0;daftar.forEach(function(e){
+var tahan=new Map(),dilihat=new WeakSet(),io=new IntersectionObserver(function(daftar){var n={};daftar.forEach(function(e){
 var x=e.target,a=tahan.get(x),bawah=!e.isIntersecting&&e.boundingClientRect.top>0;
 if(!dilihat.has(x)){dilihat.add(x);if(!bawah){io.unobserve(x);return}
-var m=x.dataset.muncul,garis=m==="garis";
+var m=x.dataset.muncul,garis=/^garis/.test(m);
 a=x.animate(garis?[{transform:"scaleX(0)"},{transform:"none"}]:[{opacity:0,transform:"translateY("+({huruf:56,kartu:28}[m]||16)+"px)"},{opacity:1,transform:"none"}],{duration:garis?800:600,easing:"${EASING}",fill:"backwards"});
 a.pause();tahan.set(x,a);return}
 if(!a||bawah)return;
 tahan.delete(x);io.unobserve(x);
-a.effect.updateTiming({delay:({bergantian:60,huruf:80,kartu:80}[x.dataset.muncul]||0)*n++});a.play()})},{rootMargin:"0px 0px -6% 0px"});
+var j=x.dataset.muncul,u=n[j]=(n[j]||0)+1;
+a.effect.updateTiming({delay:({"isi-tahap":300}[j]||0)+({bergantian:60,huruf:80,kartu:80,"garis-tahap":100,"isi-tahap":100}[j]||0)*(u-1)});a.play()})},{rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll("[data-muncul]").forEach(function(x){io.observe(x)});
 addEventListener("beforeprint",function(){tahan.forEach(function(a){a.cancel()});tahan.clear()});
 }catch(e){}})();`;

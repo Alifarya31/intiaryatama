@@ -274,12 +274,6 @@
   animation-timing-function: var(--ease-halus);
 }
 
-/* Titik & garis timeline yang menyala hanya tampil bila browser mendukung scroll-driven animation */
-.timeline-garis,
-.timeline-titik {
-  opacity: 0;
-}
-
 /*
  * ── Gerakan ────────────────────────────────────────────────────────────────
  * Semua animasi CSS ada di dalam blok ini, jadi otomatis mati saat
@@ -341,45 +335,6 @@
       animation: parallax linear both;
       animation-timeline: view();
     }
-
-    .timeline-garis {
-      opacity: 1;
-      transform-origin: top;
-      animation: garis-tegak linear both;
-    }
-    .timeline-titik {
-      animation: menyala linear both;
-    }
-    /* HP/tablet: tiap langkah mengisi garisnya saat melewati 65% tinggi layar */
-    .timeline > li {
-      view-timeline: --langkah block;
-      view-timeline-inset: auto 35%;
-    }
-    .timeline-garis {
-      animation-timeline: --langkah;
-      animation-range: entry 0% entry 100%;
-    }
-    .timeline-titik {
-      animation-timeline: --langkah;
-      animation-range: entry 0% entry 12%;
-    }
-    /* Desktop: satu timeline untuk semua, garis menyambung dari kiri ke kanan */
-    @media (width >= 64rem) {
-      .timeline {
-        view-timeline: --proses block;
-        view-timeline-inset: auto 20%;
-      }
-      .timeline-garis {
-        transform-origin: left;
-        animation-name: garis-datar;
-        animation-timeline: --proses;
-        animation-range: entry calc(var(--i) * 20%) entry calc(var(--i) * 20% + 20%);
-      }
-      .timeline-titik {
-        animation-timeline: --proses;
-        animation-range: entry calc(var(--i) * 20% - 4%) entry calc(var(--i) * 20%);
-      }
-    }
   }
 }
 
@@ -429,23 +384,5 @@
   }
   to {
     transform: translateY(calc(var(--jarak, 10px) * -1));
-  }
-}
-@keyframes garis-tegak {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes garis-datar {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes menyala {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }

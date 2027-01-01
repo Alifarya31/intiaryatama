@@ -18,11 +18,11 @@ export default function Tentang() {
               {tentang.judul}
             </h2>
             <p className="mt-4 text-isi text-teks-2 text-pretty">{tentang.paragraf}</p>
-            <dl className="mt-8 border-t border-garis divide-y divide-garis">
+            <dl className="mt-8 grid grid-cols-[2fr_3fr] gap-5 border-t border-garis pt-6">
               {STATS.map((s) => (
-                <div key={s.angka} className="flex flex-col-reverse gap-1 py-4">
+                <div key={s.angka} className="flex flex-col-reverse justify-end gap-1">
                   <dt className="text-kecil text-teks-2">{s.label}</dt>
-                  <dd className="text-h3 text-teks">{s.angka}</dd>
+                  <dd className="text-h3 text-teks text-balance">{s.angka.replaceAll(" ·", "\u00a0·")}</dd>
                 </div>
               ))}
             </dl>
