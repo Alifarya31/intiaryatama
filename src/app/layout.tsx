@@ -54,8 +54,8 @@ const jsonLd = {
   email: site.kontak.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.kontak.alamat,
     addressLocality: site.kontak.kota,
+    addressRegion: site.kontak.provinsi,
     addressCountry: "ID",
   },
   areaServed: "ID",

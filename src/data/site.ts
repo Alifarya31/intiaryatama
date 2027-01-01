@@ -6,15 +6,21 @@
  * tetapi sebaiknya dicek ulang oleh pemilik perusahaan sebelum tayang.
  */
 
-export type IkonLayanan = "website" | "mobile" | "software" | "sistem" | "erp" | "desain";
+export type IkonLayanan =
+  | "website"
+  | "mobile"
+  | "software"
+  | "sistem"
+  | "erp"
+  | "booking"
+  | "desain"
+  | "maintenance";
 
 export type Layanan = {
   ikon: IkonLayanan;
   judul: string;
+  /** Satu kalimat pendek. */
   deskripsi: string;
-  /** Manfaat yang dirasakan pelanggan (ditampilkan sebagai daftar centang). */
-  manfaat: string[];
-  tautan: { label: string; href: string };
   /** Section detail layanan (dipakai tautan footer). Kosong = "#layanan". */
   detail?: string;
 };
@@ -95,10 +101,13 @@ export const site = {
     whatsappNomor: "628131005647",
     // Nomor WhatsApp yang ditampilkan di halaman.
     whatsappTampil: "+62 813-1005-647",
-    email: "info@intiaryatama.co.id", // TODO: GANTI DENGAN DATA ASLI SEBELUM TAYANG
-    alamat: "Mahkota Indah Blok Gc 1 No 04", // TODO: GANTI DENGAN DATA ASLI SEBELUM TAYANG
-    kota: "Bekasi, Jawa Barat", // TODO: GANTI DENGAN DATA ASLI SEBELUM TAYANG
-    nib: "0000000000000", // TODO: GANTI DENGAN DATA ASLI SEBELUM TAYANG
+    email: "intiaryatama.mandiri@gmail.com",
+    // Alamat yang ditampilkan di halaman: cukup kota & provinsi, tanpa nama jalan.
+    alamat: "Bekasi, Jawa Barat",
+    // Dipakai di data terstruktur untuk Google (layout.tsx).
+    kota: "Bekasi",
+    provinsi: "Jawa Barat",
+    nib: "1309240065393",
     // Jam layanan, ditampilkan apa adanya di kartu WhatsApp (tanpa awalan).
     jamLayanan: "Pesan dibalas di hari yang sama, Senin – Sabtu",
     opsiPertemuan:
@@ -115,8 +124,11 @@ export const site = {
   },
 
   navigasi: [
+    // Urutan mengikuti urutan section di halaman.
+    { label: "Tentang Kami", href: "#tentang" },
     { label: "Layanan", href: "#layanan" },
     { label: "Portofolio", href: "#portofolio" },
+    { label: "Keunggulan", href: "#keunggulan" },
     { label: "Harga", href: "#harga" },
     { label: "Proses", href: "#proses" },
     { label: "FAQ", href: "#faq" },
@@ -178,86 +190,66 @@ export const site = {
     },
   ] as const,
 
+  tentang: {
+    badge: "Tentang Kami",
+    judul: "Visi & Misi",
+    labelVisi: "Visi",
+    visi: "Menjadi perusahaan teknologi informasi yang terkemuka dan terpercaya di Indonesia dalam menyediakan solusi digital untuk UMKM dan perusahaan.",
+    labelMisi: "Misi",
+    misi: [
+      "Menyediakan jasa pembuatan website, aplikasi, dan software yang berkualitas tinggi dan sesuai kebutuhan pelanggan.",
+      "Meningkatkan kepuasan pelanggan melalui pelayanan yang responsif dan profesional dalam setiap pengerjaan proyek.",
+      "Mengembangkan kemampuan dan pengetahuan tim untuk terus meningkatkan kualitas layanan.",
+      "Membantu UMKM Indonesia berkembang melalui teknologi yang tepat guna dan terjangkau.",
+    ],
+  },
+
   layanan: {
-    badge: "Layanan",
+    badge: "Jasa & Layanan",
     judul: "Layanan pengembangan yang menyesuaikan cara kerja bisnis Anda",
     deskripsi:
       "Dari kehadiran online pertama hingga sistem operasional internal, setiap solusi dirancang agar mudah dipakai tim Anda sehari-hari.",
-    labelManfaat: "Manfaat untuk Anda",
     daftar: [
       {
         ikon: "website",
-        judul: "Website Development",
-        deskripsi:
-          "Website profesional yang cepat, ramah Google (SEO), dan meyakinkan calon pelanggan untuk menghubungi Anda.",
-        manfaat: [
-          "Tampil kredibel di mata calon pelanggan",
-          "Cepat diakses & 100% mobile-friendly",
-          "Terhubung langsung ke WhatsApp & Google Maps",
-        ],
-        tautan: { label: "Lihat paket website", href: "#harga" },
+        judul: "Pembuatan Website",
+        deskripsi: "Company profile, toko online, katalog, dan landing page.",
       },
       {
         ikon: "mobile",
-        judul: "Mobile App Development",
-        deskripsi:
-          "Aplikasi Android & iOS untuk mempermudah pelanggan berbelanja, memesan jasa, dan memantau pesanan secara real-time.",
-        manfaat: [
-          "Katalog & pemesanan mandiri oleh pelanggan",
-          "Notifikasi promo & status pesanan instan",
-          "Pembayaran QRIS, Virtual Account, & E-Wallet",
-        ],
-        tautan: { label: "Konsultasi aplikasi", href: "#kontak" },
+        judul: "Aplikasi Mobile",
+        deskripsi: "Aplikasi untuk Android dan iOS.",
       },
       {
         ikon: "software",
-        judul: "Custom Software Development",
-        deskripsi:
-          "Software yang dibangun mengikuti SOP dan alur kerja bisnis Anda, bukan sebaliknya.",
-        manfaat: [
-          "Proses kerja otomatis, tidak lagi manual",
-          "Hak akses bertingkat dari staf hingga owner",
-          "Database khusus dengan backup otomatis",
-        ],
-        tautan: { label: "Diskusikan kebutuhan", href: "#kontak" },
+        judul: "Software Custom",
+        deskripsi: "Sistem yang dibuat khusus sesuai alur kerja bisnis.",
       },
       {
         ikon: "sistem",
-        judul: "Business Management System",
-        deskripsi:
-          "Sistem kasir, inventori, dan laporan keuangan terpadu agar data usaha tidak lagi tercecer di kertas.",
-        manfaat: [
-          "Kasir (POS) & stok gudang dalam satu sistem",
-          "Pantau banyak cabang dari mana saja",
-          "Laporan keuangan otomatis, rapi, siap cetak",
-        ],
-        tautan: { label: "Lihat paket sistem", href: "#harga" },
+        judul: "Sistem Kasir (POS) & Manajemen Bisnis",
+        deskripsi: "Penjualan, stok, dan laporan.",
       },
       {
         ikon: "erp",
         judul: "ERP Custom",
-        deskripsi:
-          "Sistem terintegrasi untuk mengelola stok, penjualan, pembelian, keuangan, dan karyawan dalam satu aplikasi, dibuat sesuai alur kerja bisnis Anda.",
-        manfaat: [
-          "Bisa diakses dari HP & laptop",
-          "Hak akses per jabatan & multi-cabang",
-          "Dikembangkan bertahap per modul",
-        ],
-        tautan: { label: "Lihat detail ERP", href: "#erp" },
+        deskripsi: "Stok, penjualan, pembelian, keuangan, SDM, dan dashboard pemilik.",
         detail: "#erp",
       },
       {
+        ikon: "booking",
+        judul: "Sistem Booking & Reservasi",
+        deskripsi: "Lapangan, klinik, salon, dan jasa lainnya.",
+      },
+      {
         ikon: "desain",
-        judul: "UI/UX Design",
-        // PERLU KONFIRMASI: apakah UI/UX Design juga ditawarkan sebagai layanan terpisah.
-        deskripsi:
-          "Rancangan tampilan dan alur penggunaan yang disusun bersama Anda sebelum pengembangan dimulai.",
-        manfaat: [
-          "Tampilan & alur disetujui sebelum koding",
-          "Mudah dipahami tim maupun pelanggan",
-          "Konsisten di desktop, tablet, dan ponsel",
-        ],
-        tautan: { label: "Konsultasi desain", href: "#kontak" },
+        judul: "Desain UI/UX",
+        deskripsi: "Tampilan aplikasi dan website yang mudah dipakai.",
+      },
+      {
+        ikon: "maintenance",
+        judul: "Maintenance & Dukungan Teknis",
+        deskripsi: "Perawatan, perbaikan, dan pengembangan lanjutan.",
       },
     ] satisfies Layanan[],
   },
@@ -321,38 +313,20 @@ export const site = {
   },
 
   kenapaKami: {
-    badge: "Kenapa Inti Aryatama",
+    badge: "Keunggulan Kami",
     judul: "Mitra pengembangan yang memahami bisnis, bukan hanya teknologi",
     deskripsi:
       "Kami membantu pemilik usaha beralih ke sistem digital tanpa istilah teknis yang membingungkan, dengan proses yang jelas dari awal hingga siap pakai.",
     tombol: "Diskusikan kebutuhan Anda",
     poin: [
-      {
-        ikon: "target",
-        judul: "Sesuai kebutuhan bisnis",
-        teks: "Solusi disusun dari alur kerja dan kendala nyata usaha Anda, bukan template seragam.",
-      },
-      {
-        ikon: "pengguna",
-        judul: "Desain yang mudah dipakai",
-        teks: "Tampilan dirancang agar staf dan pelanggan bisa langsung menggunakannya tanpa pelatihan panjang.",
-      },
-      {
-        ikon: "struktur",
-        judul: "Pengembangan terstruktur",
-        teks: "Setiap proyek melewati tahapan analisis, desain, pengembangan, dan pengujian yang jelas.",
-      },
-      {
-        ikon: "komunikasi",
-        judul: "Komunikasi & transparansi",
-        teks: "Anda dilibatkan di setiap tahap penting, dari persetujuan rancangan hingga pengujian bersama tim Anda.",
-      },
-      {
-        ikon: "dukungan",
-        judul: "Dukungan setelah serah terima",
-        teks: "Pelatihan penggunaan untuk tim Anda, serah terima akses penuh, dan perbaikan teknis selama masa dukungan paket.",
-      },
-    ] as const,
+      "Tim profesional dan berpengalaman, termasuk menangani klien dari Malaysia dan Singapura",
+      "Perusahaan resmi berbadan hukum PT, memiliki NIB, dan terdaftar sebagai PKP (bisa menerbitkan faktur pajak)",
+      "Dibuat sesuai kebutuhan, bukan sekadar template",
+      "Harga transparan dan bisa disesuaikan dengan budget",
+      "Konsultasi gratis lewat chat atau WhatsApp",
+      "Progres proyek bisa dipantau selama pengerjaan",
+      "Dukungan setelah proyek selesai",
+    ],
   },
 
   harga: {
@@ -362,6 +336,8 @@ export const site = {
       "Harga awal untuk paket website dan sistem. Harga akhir menyesuaikan fitur yang Anda pilih.",
     labelCocokUntuk: "Cocok untuk",
     labelMulai: "Mulai dari",
+    /** Keterangan kecil di bawah harga setiap paket. */
+    catatanPpn: "Harga belum termasuk PPN.",
     labelUnggulan: "Paket Unggulan",
     petunjukGeser: "Geser untuk membandingkan paket",
     paket: [
@@ -571,15 +547,8 @@ export const site = {
         layanan: "Layanan",
         cerita: "Cerita kebutuhan",
       },
-      layanan: [
-        "Pembuatan Website",
-        "Aplikasi Mobile Android / iOS",
-        "Software Custom",
-        "Sistem Manajemen Bisnis (Kasir, Stok, Laporan)",
-        "ERP Custom",
-        "Desain UI/UX",
-        "Masih Bingung / Ingin Konsultasi",
-      ],
+      /** Pilihan terakhir; pilihan lain diambil otomatis dari `layanan.daftar`. */
+      layananBelumTahu: "Masih Bingung / Ingin Konsultasi",
       tombol: "Kirim Permintaan Konsultasi",
       catatanPrivasi: "Data Anda hanya dipakai untuk menghubungi Anda kembali.",
     },
@@ -591,7 +560,9 @@ export const site = {
     judulNavigasi: "Navigasi",
     judulLayanan: "Layanan",
     judulKontak: "Kontak",
-    labelNib: "NIB:",
+    /** Baris legalitas: nama PT · NIB · status pajak. Jangan cantumkan nomor NPWP. */
+    labelNib: "NIB",
+    statusPajak: "Terdaftar sebagai Pengusaha Kena Pajak (PKP)",
     hakCipta: "Hak cipta dilindungi undang-undang.",
     tautanLegal: [
       // TODO: ganti "#" dengan halaman Syarat Layanan & Kebijakan Privasi bila sudah ada.

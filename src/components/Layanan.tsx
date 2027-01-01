@@ -1,12 +1,12 @@
 import {
-  ArrowRight,
   Blocks,
-  Check,
+  CalendarCheck,
   Code2,
   Globe,
   LayoutDashboard,
   PenTool,
   Smartphone,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { site, type IkonLayanan } from "@/data/site";
@@ -19,10 +19,12 @@ const ikonLayanan: Record<IkonLayanan, LucideIcon> = {
   software: Code2,
   sistem: LayoutDashboard,
   erp: Blocks,
+  booking: CalendarCheck,
   desain: PenTool,
+  maintenance: Wrench,
 };
 
-/** Enam kartu: 1 kolom (HP), 2 kolom (tablet), 3 kolom (desktop). */
+/** Delapan kartu: 1 kolom (HP), 2 kolom (tablet), 4 kolom (desktop). */
 export default function Layanan() {
   const { layanan } = site;
 
@@ -31,14 +33,14 @@ export default function Layanan() {
       <div className="kontainer">
         <SectionHeader id="judul-layanan" rata="split" badge={layanan.badge} judul={layanan.judul} deskripsi={layanan.deskripsi} />
 
-        <Stagger as="ul" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <Stagger as="ul" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           {layanan.daftar.map((item) => {
             const Ikon = ikonLayanan[item.ikon];
             return (
               <StaggerItem
                 as="li"
                 key={item.judul}
-                className="group relative flex flex-col rounded-kartu border border-garis bg-permukaan p-5 sm:p-7 shadow-kartu transition-[border-color,box-shadow,translate] duration-200 hover:border-garis-kuat hover:shadow-angkat motion-safe:hover:-translate-y-0.5"
+                className="rounded-kartu border border-garis bg-permukaan p-5 sm:p-6 shadow-kartu"
               >
                 {/* HP: ikon sebaris dengan judul agar kartu lebih ringkas */}
                 <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5">
@@ -48,28 +50,6 @@ export default function Layanan() {
                   <h3 className="text-h3 text-teks">{item.judul}</h3>
                 </div>
                 <p className="mt-3 sm:mt-2 text-kecil text-teks-2">{item.deskripsi}</p>
-
-                <p className="sr-only">{layanan.labelManfaat}:</p>
-                <ul className="mt-4 pt-4 sm:mt-5 sm:pt-5 border-t border-garis flex flex-col gap-2.5">
-                  {item.manfaat.map((m) => (
-                    <li key={m} className="flex items-start gap-2.5 text-kecil text-teks">
-                      <Check size={16} strokeWidth={2.5} aria-hidden className="mt-1 shrink-0 text-tautan" />
-                      <span>{m}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={item.tautan.href}
-                  className="mt-auto pt-5 sm:pt-6 inline-flex items-center gap-1.5 self-start text-kecil font-semibold text-tautan hover:underline underline-offset-4"
-                >
-                  {item.tautan.label}
-                  <ArrowRight
-                    size={16}
-                    aria-hidden
-                    className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
-                  />
-                </a>
               </StaggerItem>
             );
           })}

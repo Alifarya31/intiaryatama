@@ -62,23 +62,26 @@ export default function Footer() {
             </li>
             <li>
               <a href={`mailto:${kontak.email}`} className={`${kelasTautan} break-words`}>
-                {kontak.email}
+                {/* Bila tidak muat, email patah sebelum "@", bukan di tengah kata */}
+                {kontak.email.split("@")[0]}
+                <wbr />@{kontak.email.split("@")[1]}
               </a>
             </li>
-            <li className="text-kecil text-on-navy-2">
-              {kontak.alamat}
-              <br />
-              {kontak.kota}
-            </li>
+            <li className="text-kecil text-on-navy-2">{kontak.alamat}</li>
           </ul>
         </address>
       </div>
 
       <div className="kontainer">
         <div className="py-6 border-t border-on-navy/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-on-navy-3 text-center sm:text-left">
-          <p>
-            © <TahunBerjalan /> {site.namaPerusahaan}. {footer.hakCipta}
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-pretty">
+              {site.namaPerusahaan} · {footer.labelNib} {kontak.nib} · {footer.statusPajak}
+            </p>
+            <p>
+              © <TahunBerjalan /> {site.namaPerusahaan}. {footer.hakCipta}
+            </p>
+          </div>
           {tautanLegal.length > 0 && (
             <ul className="flex gap-5">
               {tautanLegal.map((item) => (

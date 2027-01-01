@@ -53,7 +53,8 @@ export default function Harga() {
                   <p className="mt-1 text-[1.75rem] xl:text-[1.625rem] leading-tight font-extrabold tracking-tight text-teks whitespace-nowrap">
                     {paket.harga}
                   </p>
-                  <p className="mt-1 text-sm text-teks-3">{paket.keterangan}</p>
+                  <p className="mt-1 text-xs text-teks-3">{harga.catatanPpn}</p>
+                  <p className="mt-2 text-sm text-teks-3">{paket.keterangan}</p>
                 </div>
 
                 <ul className="mt-6 pt-6 border-t border-garis flex flex-col gap-3 text-kecil text-teks">

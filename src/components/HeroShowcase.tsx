@@ -131,7 +131,7 @@ function Dashboard() {
           ))}
         </div>
 
-        <div className="flex-1 min-w-0 p-3.5 sm:p-4">
+        <div className="flex-1 min-w-0 p-3.5 sm:p-4 lg:max-[1100px]:px-3">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[10px] text-ui-teks-2 leading-none">Ringkasan</p>
@@ -145,20 +145,20 @@ function Dashboard() {
             </div>
           </div>
 
-          {/* Metrik */}
-          <div className="mt-3.5 grid grid-cols-3 gap-2">
+          {/* Metrik. Kelas lg:max-[1100px]: ruang lebih rapat di 1024–1099px agar label tidak terpotong */}
+          <div className="mt-3.5 grid grid-cols-3 gap-2 lg:max-[1100px]:gap-1.5">
             {kpi.map(({ label, nilai, ikon: Ikon }) => (
-              <div key={label} className="rounded-kecil bg-ui-panel p-2 sm:p-2.5 min-w-0">
-                <div className="flex items-center gap-1.5 text-ui-teks-2">
+              <div key={label} className="rounded-kecil bg-ui-panel p-2 sm:p-2.5 lg:max-[1100px]:px-1.5 min-w-0">
+                <div className="flex items-center gap-1.5 lg:max-[1100px]:gap-1 text-ui-teks-2">
                   <Ikon size={11} className="shrink-0" />
-                  <span className="text-[9px] sm:text-[10px] truncate">{label}</span>
+                  <span className="text-[9px] sm:text-[10px] lg:max-[1100px]:tracking-tight truncate">{label}</span>
                 </div>
                 <p className="mt-1.5 text-[13px] sm:text-[15px] font-bold leading-none">{nilai}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 lg:max-[1100px]:gap-1.5">
             {/* Grafik analitik */}
             <div className="rounded-kecil bg-ui-panel p-2.5">
               <div className="flex items-center justify-between">
@@ -183,14 +183,14 @@ function Dashboard() {
             </div>
 
             {/* Proyek berjalan: tiga jenis produk */}
-            <div className="rounded-kecil bg-ui-panel p-2.5">
+            <div className="rounded-kecil bg-ui-panel p-2.5 lg:max-[1100px]:px-2">
               <p className="text-[10px] font-semibold">Proyek Berjalan</p>
               <ul className="mt-2.5 flex flex-col gap-2.5">
                 {proyek.map(({ nama, ikon: Ikon, progres }) => (
                   <li key={nama}>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 lg:max-[1100px]:gap-1">
                       <Ikon size={10} className="text-aksen shrink-0" />
-                      <span className="text-[9px] truncate flex-1">{nama}</span>
+                      <span className="text-[9px] lg:max-[1100px]:tracking-tight truncate flex-1">{nama}</span>
                       <span className="text-[9px] text-ui-teks-2 tabular-nums">{progres}%</span>
                     </div>
                     <div className="mt-1 h-1 rounded-pil bg-white/8">

@@ -68,7 +68,7 @@ export default function Navbar() {
       if (e.key === "Escape") setMenuTerbuka(false);
     };
     // Menu mobile tidak relevan lagi bila layar melebar ke desktop
-    const mq = window.matchMedia("(min-width: 64rem)");
+    const mq = window.matchMedia("(min-width: 80rem)");
     const onMq = () => mq.matches && setMenuTerbuka(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
@@ -86,7 +86,7 @@ export default function Navbar() {
       <div
         aria-hidden
         onClick={tutupMenu}
-        className={`lg:hidden fixed inset-0 -z-10 bg-navy-gelap/30 transition-opacity duration-200 ${
+        className={`xl:hidden fixed inset-0 -z-10 bg-navy-gelap/30 transition-opacity duration-200 ${
           menuTerbuka ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -116,7 +116,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden lg:block">
+        <nav aria-label="Navigasi utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {site.navigasi.map((item) => {
               const isAktif = aktif === item.href;
@@ -125,14 +125,14 @@ export default function Navbar() {
                   <a
                     href={item.href}
                     aria-current={isAktif ? "location" : undefined}
-                    className={`relative inline-flex items-center h-10 px-3.5 rounded-tombol text-[0.9375rem] font-medium transition-colors duration-150 ${
+                    className={`relative inline-flex items-center h-10 px-2.5 whitespace-nowrap rounded-tombol text-[0.9375rem] font-medium transition-colors duration-150 ${
                       isAktif ? "text-teks" : "text-teks-2 hover:text-teks hover:bg-permukaan-2"
                     }`}
                   >
                     {item.label}
                     <span
                       aria-hidden
-                      className={`absolute left-3.5 right-3.5 -bottom-px h-0.5 rounded-pil bg-biru origin-center transition-transform duration-200 ${
+                      className={`absolute left-2.5 right-2.5 -bottom-px h-0.5 rounded-pil bg-biru origin-center transition-transform duration-200 ${
                         isAktif ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
@@ -153,7 +153,7 @@ export default function Navbar() {
           </div>
           <button
             type="button"
-            className="lg:hidden inline-flex items-center justify-center size-11 -mr-2 rounded-tombol text-teks hover:bg-permukaan-2 transition-colors duration-150"
+            className="xl:hidden inline-flex items-center justify-center size-11 -mr-2 rounded-tombol text-teks hover:bg-permukaan-2 transition-colors duration-150"
             aria-label={menuTerbuka ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuTerbuka}
             aria-controls="menu-mobile"
@@ -169,7 +169,7 @@ export default function Navbar() {
         id="menu-mobile"
         aria-label="Navigasi mobile"
         inert={!menuTerbuka}
-        className={`lg:hidden absolute inset-x-0 top-full border-b border-garis bg-permukaan shadow-angkat max-h-[calc(100dvh-4rem)] overflow-y-auto origin-top transition-[opacity,translate] duration-200 ease-out ${
+        className={`xl:hidden absolute inset-x-0 top-full border-b border-garis bg-permukaan shadow-angkat max-h-[calc(100dvh-4rem)] overflow-y-auto origin-top transition-[opacity,translate] duration-200 ease-out ${
           menuTerbuka ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >

@@ -95,14 +95,14 @@ export default function Kontak() {
             <div className={`${kelasKartu} flex-1 p-6 sm:p-8 divide-y divide-garis`}>
               <BarisInfo ikon={<Mail size={18} aria-hidden />} label={kontakSection.labelEmail}>
                 <a href={`mailto:${kontak.email}`} className="font-semibold hover:text-tautan break-words">
-                  {kontak.email}
+                  {/* Bila tidak muat, email patah sebelum "@", bukan di tengah kata */}
+                  {kontak.email.split("@")[0]}
+                  <wbr />@{kontak.email.split("@")[1]}
                 </a>
               </BarisInfo>
               <BarisInfo ikon={<Building2 size={18} aria-hidden />} label={kontakSection.labelKantor}>
                 <p className="font-semibold">{site.namaPerusahaan}</p>
-                <p className="text-teks-2">
-                  {kontak.alamat}, {kontak.kota}
-                </p>
+                <p className="text-teks-2">{kontak.alamat}</p>
               </BarisInfo>
               <BarisInfo ikon={<Video size={18} aria-hidden />} label={kontakSection.labelPertemuan}>
                 <p className="text-teks-2">{kontak.opsiPertemuan}</p>
@@ -156,7 +156,7 @@ export default function Kontak() {
                       <option value="" disabled>
                         {formulir.placeholderLayanan}
                       </option>
-                      {formulir.layanan.map((opsi) => (
+                      {[...site.layanan.daftar.map((l) => l.judul), formulir.layananBelumTahu].map((opsi) => (
                         <option key={opsi} value={opsi}>
                           {opsi}
                         </option>
