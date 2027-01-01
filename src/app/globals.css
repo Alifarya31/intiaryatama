@@ -2,78 +2,46 @@
 
 /*
  * ── Token desain ───────────────────────────────────────────────────────────
- * Clean corporate: navy sebagai warna identitas, biru untuk aksi, sky sebagai aksen.
- * Komponen hanya memakai token di bawah ini, jadi mode gelap cukup menimpa nilainya.
- *
- * Kontras (WCAG AA, terhadap #FFFFFF / #F8FAFC):
- *   teks #172033 15.9:1 · teks-2 #475569 7.6:1 · teks-3 #64748B 4.8:1
- *   tautan #2563EB 5.2:1 · putih di atas biru #2563EB 5.2:1
- * Terhadap navy #142B4A: putih 13.6:1 · on-navy-2 #BAC6D8 8.4:1 · on-navy-3 #93A3BC 5.5:1
+ * Warna diambil dari logo: navy #0b2340, biru #173f6e dan #2e72b4. Sisanya netral.
+ * Kontras teks terhadap putih / #F5F6F8 minimal 4.5:1 (WCAG AA).
  */
 @theme {
-  /* Identitas */
-  --color-navy: #142b4a;
-  --color-navy-gelap: #0e1f36;
-  --color-biru: #2563eb;
-  --color-biru-hover: #1d4ed8;
-  --color-aksen: #38bdf8;
+  --color-navy: #0b2340;
+  /* #2e72b4 pada logo, digelapkan sedikit agar teksnya lolos kontras di latar abu */
+  --color-biru: #2465a5;
+  --color-biru-hover: #173f6e;
+  /* Aksen di atas navy */
+  --color-biru-muda: #7db4e8;
 
-  /* Permukaan */
-  --color-latar: #f8fafc;
-  --color-permukaan: #ffffff;
-  --color-permukaan-2: #f1f5f9;
-  --color-biru-lembut: #eff6ff;
-  --color-garis: #e2e8f0;
-  --color-garis-kuat: #cbd5e1;
+  /* Permukaan: section bergantian putih dan abu */
+  --color-putih: #ffffff;
+  --color-abu: #f5f6f8;
+  --color-garis: #e2e5ea;
+  --color-garis-kuat: #868e9c;
 
-  /* Teks */
-  --color-teks: #172033;
-  --color-teks-2: #475569;
-  --color-teks-3: #64748b;
-  --color-tautan: #2563eb;
-  --color-on-biru: #ffffff;
+  --color-teks: #0b1220;
+  --color-teks-2: #464e5e;
+  --color-teks-3: #5f6777;
 
   /* Di atas navy */
   --color-on-navy: #ffffff;
-  --color-on-navy-2: #bac6d8;
-  --color-on-navy-3: #93a3bc;
+  --color-on-navy-2: #b6bdca;
+  --color-garis-navy: #264463;
 
-  /* WhatsApp */
-  --color-wa: #25d366;
-  --color-wa-hover: #1fbe5a;
-  --color-on-wa: #052e1c;
-  --color-sukses: #15803d;
+  --radius-kecil: 0.25rem;
+  --radius-kartu: 0.5rem;
 
-  /* Mockup UI di hero (selalu gelap, tidak ditimpa mode gelap) */
-  --color-ui-latar: #0f1d33;
-  --color-ui-panel: #16263f;
-  --color-ui-teks: #e6edf7;
-  --color-ui-teks-2: #8fa3bf;
-
-  /* Navbar */
-  --color-navbar: rgb(255 255 255 / 0.9);
-
-  /* Bayangan memakai token warna agar mode gelap bisa menimpanya */
-  --color-bayangan: rgb(15 23 42 / 0.05);
-  --color-bayangan-kuat: rgb(20 43 74 / 0.16);
-  --shadow-kartu: 0 1px 2px var(--color-bayangan), 0 4px 16px -6px var(--color-bayangan);
-  --shadow-angkat: 0 1px 2px var(--color-bayangan), 0 18px 40px -18px var(--color-bayangan-kuat);
-  --shadow-mockup: 0 2px 6px var(--color-bayangan), 0 40px 80px -32px var(--color-bayangan-kuat);
-
-  /* Radius — tiga ukuran saja agar konsisten */
-  --radius-kecil: 0.5rem;
-  --radius-tombol: 0.625rem;
-  --radius-kartu: 1rem;
-  --radius-pil: 9999px;
+  --ease-halus: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Tipografi (skala responsif lewat clamp) */
-  --text-display: clamp(2.125rem, 1.45rem + 2.9vw, 3.5rem);
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 800;
+  /* Ukuran di ≥1024px dijaga agar judul hero maksimal 4 baris */
+  --text-display: clamp(2rem, 0.5rem + 3.125vw, 3rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.032em;
+  --text-display--font-weight: 700;
 
   --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
-  --text-h2--line-height: 1.15;
+  --text-h2--line-height: 1.18;
   --text-h2--letter-spacing: -0.028em;
   --text-h2--font-weight: 700;
 
@@ -82,29 +50,14 @@
   --text-h3--letter-spacing: -0.012em;
   --text-h3--font-weight: 700;
 
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --text-lead--line-height: 1.65;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.7;
 
   --text-isi: 1rem;
-  --text-isi--line-height: 1.65;
+  --text-isi--line-height: 1.7;
 
   --text-kecil: 0.9375rem;
   --text-kecil--line-height: 1.6;
-
-  --text-label: 0.8125rem;
-  --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.01em;
-  --text-label--font-weight: 600;
-
-  --animate-denyut: denyut 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-
-  @keyframes denyut {
-    75%,
-    100% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
 }
 
 @theme inline {
@@ -114,7 +67,7 @@
 /* Lebar kontainer & jarak section yang sama di seluruh halaman */
 @utility kontainer {
   width: 100%;
-  max-width: 76rem;
+  max-width: 79rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 
@@ -124,7 +77,7 @@
 }
 
 @utility seksi {
-  padding-block: 4.5rem;
+  padding-block: 4rem;
 
   @media (width >= 48rem) {
     padding-block: 6rem;
@@ -136,22 +89,33 @@
 
 @layer base {
   html {
-    /* Jangkar section tidak tertutup navbar */
-    scroll-padding-top: 5rem;
-    interpolate-size: allow-keywords;
+    /* Tepi bawah kapsul navbar setelah mengecil: jarak atas (12/16px) + tinggi 56px */
+    --tinggi-navbar: 4.25rem;
+
+    @media (width >= 64rem) {
+      --tinggi-navbar: 4.5rem;
+    }
+  }
+  /* Section tujuan tautan dan elemen yang mendapat fokus tidak tertutup navbar mengambang */
+  :where(section[id], a, button, input, select, textarea, summary) {
+    scroll-margin-top: var(--tinggi-navbar);
   }
   body {
     margin: 0;
-    overscroll-behavior-y: none;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-aksen) 35%, transparent);
+    background: color-mix(in srgb, var(--color-biru) 22%, transparent);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-biru);
     outline-offset: 2px;
+  }
+
+  /* Di atas navy, garis fokus biru kurang terlihat */
+  .bg-navy :focus-visible {
+    outline-color: var(--color-on-navy);
   }
 
   input::placeholder,
@@ -165,93 +129,400 @@
   }
 }
 
-/*
- * ── Mode gelap ─────────────────────────────────────────────────────────────
- * Atribut data-theme di <html> dipasang skrip inline (layout.tsx) sebelum render
- * pertama: mengikuti prefers-color-scheme, atau pilihan di localStorage.
- * Kontras teks terendah (teks-3 di permukaan) ≥ 4.5:1.
- */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --color-navy: #10213b;
-  --color-navy-gelap: #0a1628;
-
-  --color-latar: #0b1220;
-  --color-permukaan: #111a2c;
-  --color-permukaan-2: #172238;
-  --color-biru-lembut: #15284a;
-  --color-garis: #223049;
-  --color-garis-kuat: #30405f;
-
-  --color-teks: #e7edf6;
-  --color-teks-2: #aab6c9;
-  --color-teks-3: #8b98ae;
-  --color-tautan: #7aa7ff;
-  --color-sukses: #4ade80;
-
-  --color-navbar: rgb(11 18 32 / 0.88);
-
-  --color-bayangan: rgb(0 0 0 / 0.25);
-  --color-bayangan-kuat: rgb(0 0 0 / 0.5);
-}
-
-/* ── FAQ: animasi buka-tutup <details> (progressive enhancement) ─────────── */
+/* ── Accordion <details>: animasi tinggi 0fr → 1fr tanpa JavaScript ──────── */
 .faq-item::details-content {
-  block-size: 0;
-  overflow-y: clip;
+  display: grid;
+  grid-template-rows: 0fr;
   transition:
-    block-size 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    content-visibility 0.28s allow-discrete;
+    grid-template-rows 0.4s var(--ease-halus),
+    content-visibility 0.4s allow-discrete;
 }
 .faq-item[open]::details-content {
-  block-size: auto;
+  grid-template-rows: 1fr;
+}
+.faq-item > :not(summary) {
+  min-height: 0;
+  overflow: hidden;
 }
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
 
-/* Animasi masuk hero: CSS murni, jalan tanpa menunggu JavaScript */
-@keyframes masuk {
+/* Label "Kunjungi situs": di perangkat ber-mouse muncul dari bawah saat hover/fokus */
+@media (hover: hover) {
+  .label-situs {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 0.4s var(--ease-halus),
+      transform 0.4s var(--ease-halus);
+  }
+  .kartu-proyek:hover .label-situs,
+  .label-situs:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Navbar kapsul ──────────────────────────────────────────────────────── */
+.kapsul {
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgb(11 35 64 / 0.08);
+  transition:
+    height 0.25s var(--ease-halus),
+    box-shadow 0.25s var(--ease-halus);
+}
+.kapsul-tegas {
+  box-shadow: 0 8px 30px rgb(11 35 64 / 0.14);
+}
+.menu-kartu {
+  box-shadow: 0 8px 30px rgb(11 35 64 / 0.14);
+}
+
+/* ── Pilar INTI: potongan miring seperti bilah logo ─────────────────────── */
+.lambang-logo {
+  aspect-ratio: 800 / 580;
+  background: white;
+  opacity: 0.05;
+  mask: url("/logo-inti-aryatama-icon.svg") center / contain no-repeat;
+}
+.pilar {
+  /* Tinggi sudut kiri & kanan atas; selisihnya membentuk kemiringan */
+  --kiri: 1.5rem;
+  --kanan: 0rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2.75rem 1.25rem 1.5rem;
+  color: white;
+  clip-path: polygon(0 var(--kiri), 100% var(--kanan), 100% 100%, 0 100%);
+  transition: color 0.4s var(--ease-halus);
+}
+.pilar:nth-child(even) {
+  --kiri: 0rem;
+  --kanan: 1.5rem;
+}
+.pilar:last-child {
+  margin-bottom: 1rem;
+}
+.pilar-latar,
+.pilar-sapuan {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* Gelap ke terang dari kiri ke kanan, sama seperti gradasi logo */
+.pilar-latar {
+  background: linear-gradient(to top right, #173f6e, #1c4a7f);
+}
+.pilar:nth-child(2) .pilar-latar {
+  background: linear-gradient(to top right, #1c4a7f, #205590);
+}
+.pilar:nth-child(3) .pilar-latar {
+  background: linear-gradient(to top right, #205590, #2560a0);
+}
+.pilar:nth-child(4) .pilar-latar {
+  background: linear-gradient(to top right, #2560a0, #2e72b4);
+}
+.pilar-sapuan {
+  background: white;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-halus);
+}
+.pilar-huruf {
+  flex: none;
+  width: 4.5rem;
+  font-size: 5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+  transition: translate 0.5s var(--ease-halus);
+}
+@media (hover: hover) {
+  .pilar:hover {
+    color: var(--color-biru-hover);
+  }
+  .pilar:hover .pilar-sapuan {
+    transform: none;
+  }
+  .pilar:hover .pilar-huruf {
+    translate: 0 -0.5rem;
+  }
+}
+@media (width >= 48rem) {
+  .pilar,
+  .pilar:last-child {
+    --kiri: 3rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 20rem;
+    margin-bottom: 0;
+    padding: 5rem 1.75rem 2rem;
+  }
+  .pilar:nth-child(even) {
+    --kiri: 0rem;
+    --kanan: 3rem;
+  }
+  .pilar-huruf {
+    width: auto;
+    font-size: 8rem;
+    line-height: 0.85;
+  }
+}
+/* Desktop: empat pilar jadi satu puncak, dua naik lalu dua turun */
+@media (width >= 64rem) {
+  .pilar,
+  .pilar:last-child {
+    min-height: 30rem;
+    padding: 9.5rem 1.5rem 2.5rem;
+  }
+  .pilar:nth-child(1) {
+    --kiri: 7rem;
+    --kanan: 3.75rem;
+  }
+  .pilar:nth-child(2) {
+    --kiri: 3.25rem;
+    --kanan: 0rem;
+  }
+  .pilar:nth-child(3) {
+    --kiri: 0rem;
+    --kanan: 3.25rem;
+  }
+  .pilar:nth-child(4) {
+    --kiri: 3.75rem;
+    --kanan: 7rem;
+  }
+  .pilar-huruf {
+    font-size: 10rem;
+  }
+  /* Ruang untuk nama + 4 baris, agar nama nilai sejajar di semua pilar */
+  .pilar [data-teks] {
+    min-height: 9.25rem;
+  }
+}
+
+/* ── Teknologi Kami: tab lewat radio, tanpa JavaScript ──────────────────── */
+.panel-teknologi {
+  grid-area: 1 / 1;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease-out,
+    display 0.2s allow-discrete;
+}
+.tab-teknologi:has([value="ai"]:checked) [data-panel="ai"],
+.tab-teknologi:has([value="alat"]:checked) [data-panel="alat"] {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+.tab-teknologi:has([value="alat"]:checked) .tab-indikator {
+  transform: translateX(100%);
+}
+.logo-merek {
+  color: #6b7280;
+  transition: color 0.25s var(--ease-halus);
+}
+.ubin:hover .logo-merek {
+  color: var(--merek);
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* ── Filter portofolio (View Transitions): hanya kartu yang bergerak ─────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-halus);
+}
+
+/* Animasi berulang di dalamnya dijeda browser selama berada di luar layar */
+.jeda-luar-layar {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1.5rem;
+}
+
+/* Pola grid CTA: garis tipis di latar navy */
+.pola-grid {
+  opacity: 0.06;
+  background-image:
+    linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Titik & garis timeline yang menyala hanya tampil bila browser mendukung scroll-driven animation */
+.timeline-garis,
+.timeline-titik {
+  opacity: 0;
+}
+
+/*
+ * ── Gerakan ────────────────────────────────────────────────────────────────
+ * Semua animasi CSS ada di dalam blok ini, jadi otomatis mati saat
+ * prefers-reduced-motion aktif. Hanya transform & opacity yang dianimasikan.
+ * Animasi masuk saat scroll ada di components/GerakanMasuk.tsx.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-teks {
+    animation: pudar-masuk 0.7s var(--ease-halus) var(--tunda, 380ms) backwards;
+  }
+  /* Tanpa opacity: gambar laptop adalah elemen LCP, harus tergambar sejak awal */
+  .hero-mockup {
+    animation: mockup-masuk 0.8s var(--ease-halus) var(--tunda, 80ms) backwards;
+  }
+  /* Gambar 1440×1840 di layar 16:10 → sisa yang bisa digulir = 1 − 900/1840 */
+  .layar-bergulir {
+    animation: gulir-layar 12s ease-in-out 1.5s infinite;
+  }
+  .marquee-jalur {
+    animation: marquee 80s linear infinite;
+  }
+  .marquee-balik {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-jalur,
+  .mockup:hover .layar-bergulir {
+    animation-play-state: paused;
+  }
+  .pola-grid {
+    animation: geser-grid 24s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+
+    .timeline-garis {
+      opacity: 1;
+      transform-origin: top;
+      animation: garis-tegak linear both;
+    }
+    .timeline-titik {
+      animation: menyala linear both;
+    }
+    /* HP/tablet: tiap langkah mengisi garisnya saat melewati 65% tinggi layar */
+    .timeline > li {
+      view-timeline: --langkah block;
+      view-timeline-inset: auto 35%;
+    }
+    .timeline-garis {
+      animation-timeline: --langkah;
+      animation-range: entry 0% entry 100%;
+    }
+    .timeline-titik {
+      animation-timeline: --langkah;
+      animation-range: entry 0% entry 12%;
+    }
+    /* Desktop: satu timeline untuk semua, garis menyambung dari kiri ke kanan */
+    @media (width >= 64rem) {
+      .timeline {
+        view-timeline: --proses block;
+        view-timeline-inset: auto 20%;
+      }
+      .timeline-garis {
+        transform-origin: left;
+        animation-name: garis-datar;
+        animation-timeline: --proses;
+        animation-range: entry calc(var(--i) * 20%) entry calc(var(--i) * 20% + 20%);
+      }
+      .timeline-titik {
+        animation-timeline: --proses;
+        animation-range: entry calc(var(--i) * 20% - 4%) entry calc(var(--i) * 20%);
+      }
+    }
+  }
+}
+
+/* Gerak dikurangi: transisi instan, marquee hiasan disembunyikan */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::details-content {
+    transition-duration: 0.01ms !important;
+  }
+  .marquee {
+    display: none;
+  }
+}
+
+@keyframes pudar-masuk {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
 }
-
-@utility animasi-masuk {
-  animation: masuk 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--tunda, 0ms);
-}
-
-/* Kartu ponsel di hero yang mengambang pelan */
-@keyframes mengambang {
+@keyframes mockup-masuk {
   from {
+    transform: translateY(40px) scale(0.96);
+  }
+}
+@keyframes gulir-layar {
+  0%,
+  8% {
     transform: translateY(0);
   }
+  48%,
+  58% {
+    transform: translateY(-51%);
+  }
+  98%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes marquee {
   to {
-    transform: translateY(-8px);
+    transform: translateX(-50%);
   }
 }
-
-@utility animasi-mengambang {
-  animation: mengambang 4s ease-in-out infinite alternate;
+@keyframes geser-grid {
+  to {
+    transform: translate(48px, 48px);
+  }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
+@keyframes parallax {
+  from {
+    transform: translateY(var(--jarak, 10px));
   }
-  .animasi-mengambang,
-  .animasi-masuk {
-    animation: none;
+  to {
+    transform: translateY(calc(var(--jarak, 10px) * -1));
   }
-  .faq-item::details-content {
-    transition: none;
+}
+@keyframes garis-tegak {
+  from {
+    transform: scaleY(0);
   }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+}
+@keyframes garis-datar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes menyala {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

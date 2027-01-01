@@ -1,70 +1,75 @@
 import type { ComponentProps, ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { site } from "@/data/site";
 import IkonWhatsApp from "./IkonWhatsApp";
 
-export type VarianTombol = "utama" | "sekunder" | "terang" | "garis-terang" | "wa";
-export type UkuranTombol = "md" | "lg";
+export type VarianTombol = "utama" | "sekunder" | "terang";
 
 const dasar =
-  "group inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap rounded-tombol transition-[background-color,border-color,color,box-shadow,translate] duration-200 ease-out motion-safe:active:translate-y-px focus-visible:outline-offset-3";
+  "group/tombol relative inline-flex items-center justify-center gap-2.5 font-semibold whitespace-nowrap transition-[background-color,border-color,scale] duration-200 ease-halus active:scale-[.97]";
 
 const varian: Record<VarianTombol, string> = {
-  utama: "bg-biru text-on-biru shadow-kartu hover:bg-biru-hover hover:shadow-angkat",
-  sekunder: "bg-permukaan text-teks border border-garis-kuat hover:border-teks-3 hover:bg-permukaan-2",
-  terang: "bg-white text-[#142b4a] hover:bg-white/90",
-  "garis-terang": "text-on-navy border border-on-navy/30 hover:bg-on-navy/10 hover:border-on-navy/50",
-  wa: "bg-wa text-on-wa hover:bg-wa-hover shadow-kartu",
+  utama: "bg-biru text-white hover:bg-biru-hover",
+  sekunder: "bg-putih text-teks border border-garis-kuat hover:border-teks hover:bg-abu",
+  /** Untuk latar navy. */
+  terang: "bg-white text-navy hover:bg-abu",
 };
 
-const ukuran: Record<UkuranTombol, string> = {
-  md: "h-11 px-5 text-[0.9375rem]",
-  lg: "h-13 px-6 text-base",
+const bentukKelas = {
+  kotak: "h-12 px-6 text-base rounded-kecil",
+  /** Kapsul, untuk navbar mengambang. */
+  pil: "h-11 px-5 text-kecil rounded-full",
 };
 
 /** Kelas tombol, dipakai juga oleh <button> di formulir. */
-export function kelasTombol(v: VarianTombol = "utama", u: UkuranTombol = "md", tambahan = "") {
-  return `${dasar} ${varian[v]} ${ukuran[u]} ${tambahan}`;
+export function kelasTombol(v: VarianTombol = "utama", tambahan = "", bentuk: keyof typeof bentukKelas = "kotak") {
+  return `${dasar} ${bentukKelas[bentuk]} ${varian[v]} ${tambahan}`;
+}
+
+/** Panah ↗ untuk tautan tab baru; bergeser 4px saat tombol di-hover. */
+export function PanahTabBaru() {
+  return (
+    <ArrowUpRight
+      size={17}
+      strokeWidth={1.75}
+      aria-hidden
+      className="-ml-1 shrink-0 transition-transform duration-400 ease-halus group-hover/tombol:translate-x-1"
+    />
+  );
 }
 
 type Props = Omit<ComponentProps<"a">, "className"> & {
   varian?: VarianTombol;
-  ukuran?: UkuranTombol;
+  bentuk?: keyof typeof bentukKelas;
   className?: string;
   children: ReactNode;
-  /** Ikon di kiri: "wa" menampilkan logo WhatsApp. */
-  ikonKiri?: "wa";
-  /** Panah di kanan yang bergeser saat hover. */
-  panah?: boolean;
-  /** Tautan eksternal: buka di tab baru dengan rel yang aman. */
-  eksternal?: boolean;
+  /** Tautan WhatsApp: tampilkan logo, buka di tab baru, dan beri tanda ↗. */
+  wa?: boolean;
 };
 
 /** Tombol berbentuk tautan. Semua CTA di halaman memakai komponen ini. */
-export default function Tombol({
-  varian: v = "utama",
-  ukuran: u = "md",
-  className = "",
-  children,
-  ikonKiri,
-  panah = false,
-  eksternal = false,
-  ...props
-}: Props) {
+export default function Tombol({ varian: v = "utama", bentuk, className, children, wa = false, ...props }: Props) {
+  if (wa) {
+    return (
+      <a {...props} target="_blank" rel="noopener noreferrer" className={kelasTombol(v, className, bentuk)}>
+        <IkonWhatsApp size={18} />
+        <span>
+          {children} <span className="sr-only">{site.labelTabBaru}</span>
+        </span>
+        <PanahTabBaru />
+      </a>
+    );
+  }
   return (
-    <a
-      {...props}
-      {...(eksternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={kelasTombol(v, u, className)}
-    >
-      {ikonKiri === "wa" && <IkonWhatsApp size={u === "lg" ? 20 : 18} />}
-      <span>{children}</span>
-      {panah && (
-        <ArrowRight
-          size={u === "lg" ? 18 : 16}
-          aria-hidden
-          className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5"
-        />
-      )}
+    <a {...props} className={kelasTombol(v, className, bentuk)}>
+      <span className="transition-transform duration-400 ease-halus group-hover/tombol:-translate-x-1.5">{children}</span>
+      {/* Panah → muncul saat hover; absolut agar lebar tombol tidak berubah */}
+      <ArrowRight
+        size={17}
+        strokeWidth={1.75}
+        aria-hidden
+        className="absolute right-3 -translate-x-1 opacity-0 transition-[opacity,translate] duration-400 ease-halus group-hover/tombol:translate-x-0 group-hover/tombol:opacity-100"
+      />
     </a>
   );
 }

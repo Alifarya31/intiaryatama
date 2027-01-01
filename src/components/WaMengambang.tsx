@@ -43,15 +43,14 @@ export default function WaMengambang() {
       href={waLink(site.pesanWa.umum)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${site.tombolNavbar} via WhatsApp`}
+      aria-label={`${site.tombolKonsultasi} via WhatsApp ${site.labelTabBaru}`}
       tabIndex={tampil ? undefined : -1}
       aria-hidden={tampil ? undefined : true}
-      className={`sm:hidden fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex items-center gap-2 h-13 pl-4 pr-5 rounded-pil bg-wa text-on-wa font-semibold shadow-angkat transition-[opacity,translate] duration-200 ease-out ${
-        tampil ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+      className={`sm:hidden fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid place-items-center size-13 rounded-full bg-biru text-white ring-2 ring-white transition-opacity duration-200 ease-out ${
+        tampil ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      <IkonWhatsApp size={22} />
-      <span>{site.tombolNavbar}</span>
+      <IkonWhatsApp size={24} />
     </a>
   );
 }
