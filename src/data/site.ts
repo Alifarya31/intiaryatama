@@ -381,8 +381,9 @@ export const site = {
         kategori: ["Website"],
         label: "Website",
         deskripsi:
-          "Website pemesanan perjalanan untuk penyewaan Hiace dan Elf di Bekasi. Menampilkan peta rute Jawa, paket destinasi, daftar armada, dan pemesanan lewat WhatsApp.",
+          "Website penyewaan Hiace Commuter dan Elf Long dengan driver di Bekasi. Menampilkan informasi armada, daftar harga per rute, cek ketersediaan, dan pemesanan lewat WhatsApp.",
         gambar: "/portfolio/smu-trans.jpg",
+        situs: "https://smutrans.co.id/",
       },
       {
         nama: "Toko Arya",
