@@ -1,63 +1,67 @@
 @import "tailwindcss";
 
 /*
- * ── Token desain ───────────────────────────────────────────────────────────
- * Warna diambil dari logo: navy #0b2340, biru #173f6e dan #2e72b4. Sisanya netral.
- * Kontras teks terhadap putih / #F5F6F8 minimal 4.5:1 (WCAG AA).
+ * ── Design system ──────────────────────────────────────────────────────────
+ * Semua warna, ukuran huruf, radius, dan bayangan berasal dari sini.
+ * Spasi memakai skala 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px.
+ * Kontras teks terhadap latarnya minimal 4.5:1 (WCAG AA).
  */
 @theme {
-  --color-navy: #0b2340;
-  /* #2e72b4 pada logo, digelapkan sedikit agar teksnya lolos kontras di latar abu */
-  --color-biru: #2465a5;
-  --color-biru-hover: #173f6e;
-  /* Aksen di atas navy */
-  --color-biru-muda: #7db4e8;
-
-  /* Permukaan: section bergantian putih dan abu */
+  /* Warna. Turunan hanya boleh berupa campuran/opasitas dari warna ini. */
+  --color-navy: #0b1220;
+  /* Biru gradasi logo (#0b2340 → #2e72b4), digelapkan agar teks putih tetap ≥ 4.5:1 */
+  --color-biru: #1f5fa3;
+  --color-biru-hover: color-mix(in srgb, #1f5fa3 75%, #0b2340);
+  --color-tint: #e9eff6;
   --color-putih: #ffffff;
   --color-abu: #f5f6f8;
-  --color-garis: #e2e5ea;
-  --color-garis-kuat: #868e9c;
-
-  --color-teks: #0b1220;
-  --color-teks-2: #464e5e;
-  --color-teks-3: #5f6777;
+  --color-garis: #e5e7eb;
+  /* Batas isian formulir: kontras minimal 3:1 */
+  --color-garis-kuat: color-mix(in srgb, #475569 65%, white);
+  --color-teks: #0f172a;
+  --color-teks-2: #475569;
+  --color-teks-3: #475569;
 
   /* Di atas navy */
   --color-on-navy: #ffffff;
-  --color-on-navy-2: #b6bdca;
-  --color-garis-navy: #264463;
+  --color-on-navy-2: rgb(233 239 246 / 0.76);
+  --color-garis-navy: rgb(255 255 255 / 0.16);
 
-  --radius-kecil: 0.25rem;
-  --radius-kartu: 0.5rem;
+  --radius-kartu: 0.75rem;
+  --shadow-halus: 0 8px 30px rgb(11 18 32 / 0.08);
 
   --ease-halus: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Tipografi (skala responsif lewat clamp) */
-  /* Ukuran di ≥1024px dijaga agar judul hero maksimal 4 baris */
-  --text-display: clamp(2rem, 0.5rem + 3.125vw, 3rem);
-  --text-display--line-height: 1.12;
-  --text-display--letter-spacing: -0.032em;
+  /* Tipografi. Ukuran display & h2 berganti per lebar layar di `html` bawah. */
+  --text-display: var(--ukuran-display);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
 
-  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
-  --text-h2--line-height: 1.18;
-  --text-h2--letter-spacing: -0.028em;
+  --text-h2: var(--ukuran-h2);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
   --text-h2--font-weight: 700;
 
-  --text-h3: 1.1875rem;
-  --text-h3--line-height: 1.4;
-  --text-h3--letter-spacing: -0.012em;
+  /* Angka urut besar: 01, 02, … */
+  --text-angka: 2.5rem;
+  --text-angka--line-height: 1;
+  --text-angka--letter-spacing: -0.02em;
+  --text-angka--font-weight: 700;
+
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.02em;
   --text-h3--font-weight: 700;
 
-  --text-lead: 1.125rem;
-  --text-lead--line-height: 1.7;
-
-  --text-isi: 1rem;
-  --text-isi--line-height: 1.7;
+  --text-isi: 1.0625rem;
+  --text-isi--line-height: 1.6;
 
   --text-kecil: 0.9375rem;
   --text-kecil--line-height: 1.6;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
 }
 
 @theme inline {
@@ -67,7 +71,7 @@
 /* Lebar kontainer & jarak section yang sama di seluruh halaman */
 @utility kontainer {
   width: 100%;
-  max-width: 79rem;
+  max-width: 79rem; /* isi 1200px + padding 2 × 32px */
   margin-inline: auto;
   padding-inline: 1.25rem;
 
@@ -77,11 +81,8 @@
 }
 
 @utility seksi {
-  padding-block: 4rem;
+  padding-block: 4.5rem;
 
-  @media (width >= 48rem) {
-    padding-block: 6rem;
-  }
   @media (width >= 64rem) {
     padding-block: 7rem;
   }
@@ -92,8 +93,21 @@
     /* Tepi bawah kapsul navbar setelah mengecil: jarak atas (12/16px) + tinggi 56px */
     --tinggi-navbar: 4.25rem;
 
+    --ukuran-display: 2.25rem;
+    --ukuran-h2: 2rem;
+
+    @media (width >= 48rem) {
+      --ukuran-display: 3.5rem;
+      --ukuran-h2: 2.75rem;
+    }
+
     @media (width >= 64rem) {
       --tinggi-navbar: 4.5rem;
+      /* Kolom teks hero menyempit; 44px menjaga judul tetap 4 baris */
+      --ukuran-display: 2.75rem;
+    }
+    @media (width >= 80rem) {
+      --ukuran-display: 3.5rem;
     }
   }
   /* Section tujuan tautan dan elemen yang mendapat fokus tidak tertutup navbar mengambang */
@@ -148,195 +162,53 @@
   display: none;
 }
 
-/* Label "Kunjungi situs": di perangkat ber-mouse muncul dari bawah saat hover/fokus */
-@media (hover: hover) {
-  .label-situs {
-    opacity: 0;
-    transform: translateY(0.75rem);
-    transition:
-      opacity 0.4s var(--ease-halus),
-      transform 0.4s var(--ease-halus);
+/* ── Motif logo ──────────────────────────────────────────────────────────── */
+/* Blok navy dengan sudut kanan bawah terpotong 15° (tan 15° ≈ 0.268) */
+.potong-miring {
+  --potong: 8rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--potong)), calc(100% - var(--potong) * 0.268) 100%, 0 100%);
+
+  @media (width >= 64rem) {
+    --potong: 14rem;
   }
-  .kartu-proyek:hover .label-situs,
-  .label-situs:focus-visible {
-    opacity: 1;
-    transform: none;
-  }
+}
+.grid-titik {
+  background-image: radial-gradient(var(--color-garis) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+/* Huruf INTI: garis luar, terisi saat di-hover */
+.huruf-nilai p:first-child {
+  /* Isi navy menutupi garis tumpang tindih di dalam bentuk huruf */
+  color: var(--color-navy);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgb(233 239 246 / 0.55);
+  transition: color 0.4s var(--ease-halus);
+}
+.huruf-nilai:hover p:first-child {
+  color: var(--color-tint);
 }
 
 /* ── Navbar kapsul ──────────────────────────────────────────────────────── */
 .kapsul {
   background: rgb(255 255 255 / 0.85);
   backdrop-filter: blur(10px);
-  box-shadow: 0 8px 30px rgb(11 35 64 / 0.08);
-  transition:
-    height 0.25s var(--ease-halus),
-    box-shadow 0.25s var(--ease-halus);
-}
-.kapsul-tegas {
-  box-shadow: 0 8px 30px rgb(11 35 64 / 0.14);
+  box-shadow: var(--shadow-halus);
+  transition: height 0.25s var(--ease-halus);
 }
 .menu-kartu {
-  box-shadow: 0 8px 30px rgb(11 35 64 / 0.14);
+  box-shadow: var(--shadow-halus);
 }
 
-/* ── Pilar INTI: potongan miring seperti bilah logo ─────────────────────── */
-.lambang-logo {
-  aspect-ratio: 800 / 580;
-  background: white;
-  opacity: 0.05;
-  mask: url("/logo-inti-aryatama-icon.svg") center / contain no-repeat;
-}
-.pilar {
-  /* Tinggi sudut kiri & kanan atas; selisihnya membentuk kemiringan */
-  --kiri: 1.5rem;
-  --kanan: 0rem;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 2.75rem 1.25rem 1.5rem;
-  color: white;
-  clip-path: polygon(0 var(--kiri), 100% var(--kanan), 100% 100%, 0 100%);
-  transition: color 0.4s var(--ease-halus);
-}
-.pilar:nth-child(even) {
-  --kiri: 0rem;
-  --kanan: 1.5rem;
-}
-.pilar:last-child {
-  margin-bottom: 1rem;
-}
-.pilar-latar,
-.pilar-sapuan {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-/* Gelap ke terang dari kiri ke kanan, sama seperti gradasi logo */
-.pilar-latar {
-  background: linear-gradient(to top right, #173f6e, #1c4a7f);
-}
-.pilar:nth-child(2) .pilar-latar {
-  background: linear-gradient(to top right, #1c4a7f, #205590);
-}
-.pilar:nth-child(3) .pilar-latar {
-  background: linear-gradient(to top right, #205590, #2560a0);
-}
-.pilar:nth-child(4) .pilar-latar {
-  background: linear-gradient(to top right, #2560a0, #2e72b4);
-}
-.pilar-sapuan {
-  background: white;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.5s var(--ease-halus);
-}
-.pilar-huruf {
-  flex: none;
-  width: 4.5rem;
-  font-size: 5rem;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  text-align: center;
-  transition: translate 0.5s var(--ease-halus);
-}
-@media (hover: hover) {
-  .pilar:hover {
-    color: var(--color-biru-hover);
-  }
-  .pilar:hover .pilar-sapuan {
-    transform: none;
-  }
-  .pilar:hover .pilar-huruf {
-    translate: 0 -0.5rem;
-  }
-}
-@media (width >= 48rem) {
-  .pilar,
-  .pilar:last-child {
-    --kiri: 3rem;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    min-height: 20rem;
-    margin-bottom: 0;
-    padding: 5rem 1.75rem 2rem;
-  }
-  .pilar:nth-child(even) {
-    --kiri: 0rem;
-    --kanan: 3rem;
-  }
-  .pilar-huruf {
-    width: auto;
-    font-size: 8rem;
-    line-height: 0.85;
-  }
-}
-/* Desktop: empat pilar jadi satu puncak, dua naik lalu dua turun */
-@media (width >= 64rem) {
-  .pilar,
-  .pilar:last-child {
-    min-height: 30rem;
-    padding: 9.5rem 1.5rem 2.5rem;
-  }
-  .pilar:nth-child(1) {
-    --kiri: 7rem;
-    --kanan: 3.75rem;
-  }
-  .pilar:nth-child(2) {
-    --kiri: 3.25rem;
-    --kanan: 0rem;
-  }
-  .pilar:nth-child(3) {
-    --kiri: 0rem;
-    --kanan: 3.25rem;
-  }
-  .pilar:nth-child(4) {
-    --kiri: 3.75rem;
-    --kanan: 7rem;
-  }
-  .pilar-huruf {
-    font-size: 10rem;
-  }
-  /* Ruang untuk nama + 4 baris, agar nama nilai sejajar di semua pilar */
-  .pilar [data-teks] {
-    min-height: 9.25rem;
-  }
-}
-
-/* ── Teknologi Kami: tab lewat radio, tanpa JavaScript ──────────────────── */
-.panel-teknologi {
-  grid-area: 1 / 1;
-  display: none;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease-out,
-    display 0.2s allow-discrete;
-}
-.tab-teknologi:has([value="ai"]:checked) [data-panel="ai"],
-.tab-teknologi:has([value="alat"]:checked) [data-panel="alat"] {
-  display: block;
-  opacity: 1;
-  pointer-events: auto;
-}
-.tab-teknologi:has([value="alat"]:checked) .tab-indikator {
-  transform: translateX(100%);
-}
+/* ── Teknologi ──────────────────────────────────────────────────────────── */
 .logo-merek {
-  color: #6b7280;
+  color: var(--color-teks-2);
   transition: color 0.25s var(--ease-halus);
 }
 .ubin:hover .logo-merek {
   color: var(--merek);
 }
-.marquee {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-}
-
 /* ── Filter portofolio (View Transitions): hanya kartu yang bergerak ─────── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -347,20 +219,6 @@
 ::view-transition-new(*) {
   animation-duration: 0.45s;
   animation-timing-function: var(--ease-halus);
-}
-
-/* Animasi berulang di dalamnya dijeda browser selama berada di luar layar */
-.jeda-luar-layar {
-  content-visibility: auto;
-  contain-intrinsic-height: auto 1.5rem;
-}
-
-/* Pola grid CTA: garis tipis di latar navy */
-.pola-grid {
-  opacity: 0.06;
-  background-image:
-    linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* Titik & garis timeline yang menyala hanya tampil bila browser mendukung scroll-driven animation */
@@ -391,18 +249,8 @@
   .layar-bergulir {
     animation: gulir-layar 12s ease-in-out 1.5s infinite;
   }
-  .marquee-jalur {
-    animation: marquee 80s linear infinite;
-  }
-  .marquee-balik {
-    animation-direction: reverse;
-  }
-  .marquee:hover .marquee-jalur,
   .mockup:hover .layar-bergulir {
     animation-play-state: paused;
-  }
-  .pola-grid {
-    animation: geser-grid 24s linear infinite;
   }
 
   @supports (animation-timeline: view()) {
@@ -452,16 +300,13 @@
   }
 }
 
-/* Gerak dikurangi: transisi instan, marquee hiasan disembunyikan */
+/* Gerak dikurangi: transisi instan */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after,
   ::details-content {
     transition-duration: 0.01ms !important;
-  }
-  .marquee {
-    display: none;
   }
 }
 
@@ -488,16 +333,6 @@
   98%,
   100% {
     transform: translateY(0);
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes geser-grid {
-  to {
-    transform: translate(48px, 48px);
   }
 }
 @keyframes parallax {

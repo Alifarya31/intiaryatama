@@ -16,6 +16,7 @@ import {
   siPostgresql,
   siQwen,
   siReact,
+  siSupabase,
   siVuedotjs,
   siZdotai,
   type SimpleIcon,
@@ -47,4 +48,8 @@ export const ikonTeknologi: Record<string, SimpleIcon | undefined> = {
   MongoDB: siMongodb,
   MySQL: siMysql,
   PostgreSQL: siPostgresql,
+  Supabase: siSupabase,
 };
+
+/** id simbol di sprite /ikon-teknologi.svg, contoh "Next.js" → "next-js". */
+export const idIkon = (nama: string) => nama.toLowerCase().replace(/[^a-z0-9]+/g, "-");

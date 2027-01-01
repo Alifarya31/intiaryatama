@@ -1,79 +1,83 @@
-import { site } from "@/data/site";
-import SectionHeader from "./SectionHeader";
+import { STATS, site } from "@/data/site";
+import { LabelSection } from "./SectionHeader";
 
-/** Visi di kiri, misi bernomor di kanan (bertumpuk di HP), lalu nilai perusahaan. */
+const nomorUrut = (i: number) => String(i + 1).padStart(2, "0");
+
+/** Ringkasan & fakta di kiri, visi sebagai kutipan besar di kanan, lalu misi dan pita nilai INTI. */
 export default function Tentang() {
   const { tentang } = site;
 
   return (
-    <section id="tentang" aria-labelledby="judul-tentang" className="seksi bg-abu">
+    <section id="tentang" aria-labelledby="judul-tentang" className="bg-abu pt-18 lg:pt-28">
       <div className="kontainer">
-        <SectionHeader id="judul-tentang" nomor={tentang.nomor} badge={tentang.badge} judul={tentang.judul} />
+        <LabelSection nomor={tentang.nomor}>{tentang.badge}</LabelSection>
 
-        <div data-muncul className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <div>
-            <h3 className="text-h3 text-teks">{tentang.labelVisi}</h3>
-            <p className="mt-4 text-[1.25rem] md:text-[1.5rem] leading-normal font-medium tracking-tight text-teks text-pretty">
-              {tentang.visi}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-h3 text-teks">{tentang.labelMisi}</h3>
-            <ol className="mt-4 border-t border-garis divide-y divide-garis">
-              {tentang.misi.map((misi, i) => (
-                <li key={misi} className="flex gap-5 py-5">
-                  <span aria-hidden className="w-4 shrink-0 font-semibold text-biru tabular-nums">
-                    {i + 1}
-                  </span>
-                  <p className="text-teks-2 text-pretty">{misi}</p>
-                </li>
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+          <div data-muncul className="lg:col-span-4">
+            <h2 id="judul-tentang" className="text-h3 text-teks text-balance">
+              {tentang.judul}
+            </h2>
+            <p className="mt-4 text-isi text-teks-2 text-pretty">{tentang.paragraf}</p>
+            <dl className="mt-8 border-t border-garis divide-y divide-garis">
+              {STATS.map((s) => (
+                <div key={s.angka} className="flex flex-col-reverse gap-1 py-4">
+                  <dt className="text-kecil text-teks-2">{s.label}</dt>
+                  <dd className="text-h3 text-teks">{s.angka}</dd>
+                </div>
               ))}
-            </ol>
+            </dl>
           </div>
+
+          <figure data-muncul className="lg:col-span-7 lg:col-start-6">
+            <figcaption className="text-kecil font-semibold text-biru">{tentang.labelVisi}</figcaption>
+            <blockquote className="mt-4 text-h2 text-teks text-pretty">{tentang.visi}</blockquote>
+          </figure>
         </div>
 
-        <NilaiKami />
+        <div className="mt-16 lg:mt-24 pb-18 lg:pb-28">
+          <h3 className="text-kecil font-semibold text-biru">{tentang.labelMisi}</h3>
+          <ol className="mt-4 grid grid-cols-1 md:grid-cols-2 md:gap-x-8">
+            {tentang.misi.map((misi, i) => (
+              <li key={misi} data-muncul="bergantian" className="flex gap-6 border-t border-garis py-6">
+                <span aria-hidden className="w-14 shrink-0 text-angka text-biru/35">
+                  {nomorUrut(i)}
+                </span>
+                <p className="pt-1 text-isi text-teks-2 text-pretty">{misi}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+
+      <NilaiKami />
     </section>
   );
 }
 
-/**
- * Empat pilar miring yang bersama-sama membentuk puncak, meniru bilah pada logo.
- * Bentuk, warna, dan gerak hover ada di globals.css (.pilar).
- */
+/** Pita navy penuh: huruf INTI garis luar, terisi saat kolomnya di-hover. */
 function NilaiKami() {
   const { judulNilai, nilai } = site.tentang;
 
   return (
-    <div className="relative isolate mt-16 md:mt-20 overflow-hidden rounded-2xl bg-navy px-4 pt-10 md:px-10 md:pt-14 lg:px-14">
-      <div aria-hidden className="parallax [--jarak:24px] absolute -right-16 -top-10 -z-10 w-[34rem] max-w-none">
-        <div className="lambang-logo" />
+    <div className="bg-putih">
+      <div className="potong-miring bg-navy py-16 lg:py-24 text-on-navy">
+        <div className="kontainer">
+          <h3 data-muncul className="text-h2">
+            {judulNilai} {nilai.map((n) => n.huruf).join("")}
+          </h3>
+          <ul className="mt-8 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-8 gap-y-12">
+            {nilai.map((n) => (
+              <li key={n.nama} className="huruf-nilai">
+                <p aria-hidden data-muncul="huruf" className="text-[7.5rem] lg:text-[12.5rem] leading-[0.85] font-extrabold">
+                  {n.huruf}
+                </p>
+                <h4 className="mt-6 text-h3">{n.nama}</h4>
+                <p className="mt-2 text-kecil text-on-navy-2 text-pretty">{n.deskripsi}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <h3
-        data-muncul
-        className="text-[1.875rem] md:text-[2.5rem] lg:text-[3rem] leading-tight font-bold tracking-tight text-on-navy"
-      >
-        {judulNilai} <span className="text-biru-muda">{nilai.map((n) => n.huruf).join("")}</span>
-      </h3>
-
-      <ul className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
-        {nilai.map((n) => (
-          <li key={n.nama} data-muncul="pilar" className="pilar">
-            <div data-pilar aria-hidden className="pilar-latar" />
-            <div aria-hidden className="pilar-sapuan" />
-            <p data-huruf aria-hidden className="pilar-huruf">
-              {n.huruf}
-            </p>
-            <div data-teks>
-              <h4 className="text-[1.375rem] leading-snug font-bold tracking-tight">{n.nama}</h4>
-              <p className="mt-1.5 text-pretty">{n.deskripsi}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { site, waLink } from "@/data/site";
 import { PanahTabBaru, kelasTombol } from "./Tombol";
 
 const kelasInput =
-  "w-full min-w-0 rounded-kecil border border-garis-kuat bg-putih text-base text-teks transition-colors duration-150 hover:border-teks-2 focus:border-biru";
+  "w-full min-w-0 rounded-kartu border border-garis-kuat bg-putih text-isi text-teks transition-colors duration-150 hover:border-teks-2 focus:border-biru";
 const kelasLabel = "block mb-2 text-kecil font-semibold text-teks";
 
 function Isian({ id, label, opsional, ...props }: ComponentProps<"input"> & { id: string; label: string; opsional?: string }) {
@@ -92,7 +92,7 @@ export default function FormulirKontak() {
             <PanahTabBaru />
             <span className="sr-only">{site.labelTabBaru}</span>
           </button>
-          <p className="mt-4 text-sm text-teks-3">{formulir.catatanPrivasi}</p>
+          <p className="mt-4 text-caption text-teks-3">{formulir.catatanPrivasi}</p>
         </div>
       </form>
   );

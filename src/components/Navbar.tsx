@@ -85,8 +85,8 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
     >
       <div className="relative mx-auto max-w-[75rem]">
         <div
-          className={`kapsul pointer-events-auto flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 rounded-full border border-[#e5e7eb] pl-5 pr-2.5 ${
-            sudahScroll ? "h-14 kapsul-tegas" : "h-16"
+          className={`kapsul pointer-events-auto flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 rounded-full border border-garis pl-5 pr-2.5 ${
+            sudahScroll ? "h-14" : "h-16"
           }`}
         >
           <a href={`${dasar}#beranda`} className="flex items-center gap-3 justify-self-start" onClick={tutupMenu}>
@@ -98,8 +98,8 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
               className="h-8 w-11 shrink-0"
             />
             <span aria-hidden className="flex flex-col whitespace-nowrap text-teks">
-              <span className="text-base leading-tight font-bold tracking-tight">{site.namaPendek}</span>
-              <span className="text-xs leading-tight font-medium text-teks-2">{site.namaLanjutan}</span>
+              <span className="text-isi leading-tight font-bold tracking-tight">{site.namaPendek}</span>
+              <span className="text-caption leading-tight font-medium text-teks-2">{site.namaLanjutan}</span>
             </span>
           </a>
 
@@ -113,7 +113,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
                       href={`${dasar}${item.href}`}
                       aria-current={isAktif ? "location" : undefined}
                       className={`inline-flex items-center h-10 rounded-full px-3.5 text-kecil font-medium transition-colors duration-250 hover:text-biru ${
-                        isAktif ? "bg-[#eef0f4] text-biru" : "text-teks"
+                        isAktif ? "bg-tint text-biru" : "text-teks"
                       }`}
                     >
                       {item.label}
@@ -124,7 +124,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
             </ul>
           </nav>
 
-          <Tombol href={waLink(site.pesanWa.umum)} wa bentuk="pil" className="max-lg:hidden justify-self-end">
+          <Tombol href={waLink(site.pesanWa.umum)} wa bentuk="kecil" className="max-lg:hidden justify-self-end">
             {site.tombolKonsultasi}
           </Tombol>
 
@@ -144,7 +144,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
           id="menu-mobile"
           aria-label="Navigasi mobile"
           hidden={!menuTerbuka}
-          className="menu-kartu pointer-events-auto lg:hidden absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-[#e5e7eb] bg-putih p-3"
+          className="menu-kartu pointer-events-auto lg:hidden absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-garis bg-putih p-3"
         >
           <ul>
             {site.navigasi.map((item) => (
@@ -154,7 +154,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
                   onClick={tutupMenu}
                   aria-current={aktif === item.href ? "location" : undefined}
                   className={`flex items-center h-12 rounded-full px-4 font-medium ${
-                    aktif === item.href ? "bg-[#eef0f4] text-biru" : "text-teks"
+                    aktif === item.href ? "bg-tint text-biru" : "text-teks"
                   }`}
                 >
                   {item.label}
@@ -162,7 +162,7 @@ export default function Navbar({ dasar = "" }: { dasar?: "" | "/" }) {
               </li>
             ))}
           </ul>
-          <Tombol href={waLink(site.pesanWa.umum)} wa bentuk="pil" onClick={tutupMenu} className="mt-3 w-full">
+          <Tombol href={waLink(site.pesanWa.umum)} wa bentuk="kecil" onClick={tutupMenu} className="mt-3 w-full">
             {site.tombolKonsultasi}
           </Tombol>
         </nav>

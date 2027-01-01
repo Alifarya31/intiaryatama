@@ -23,24 +23,22 @@ export type Layanan = {
 };
 
 export type Paket = {
-  /** Jenis layanan, contoh "Website". */
-  jenis: string;
-  /** Ditampilkan sebagai "Cocok untuk: ..." di bawah nama paket. */
+  /** Satu baris di bawah harga: untuk siapa paket ini. */
   cocokUntuk: string;
   nama: string;
   /** Tulis angka saja, contoh "Rp2.500.000". Kata "mulai dari" ditambahkan otomatis. */
   harga: string;
-  keterangan: string;
   fitur: string[];
+  /** Paket yang ditonjolkan (latar navy). Cukup satu. */
+  unggulan?: boolean;
 };
 
 export type Langkah = {
-  ikon: "konsultasi" | "analisis" | "desain" | "development" | "testing" | "deployment";
   judul: string;
   deskripsi: string;
+  /** Yang diterima klien di akhir langkah. */
+  hasil: string;
 };
-
-export type ModulErp = { judul: string; deskripsi: string };
 
 /** Kategori filter portofolio. Urutan di sini = urutan tombol filter. */
 export const KATEGORI_PROYEK = ["Website", "Aplikasi Mobile", "Web App & ERP", "Kasir (POS)", "IoT"] as const;
@@ -55,22 +53,35 @@ export type Proyek = {
   deskripsi: string;
   /** Path gambar di /public/portfolio (rasio 16:10). */
   gambar: string;
+  /**
+   * Ukuran tampil: "unggulan" = blok penuh, "besar" = zig-zag gambar & teks,
+   * kosong = kartu di grid 3 kolom.
+   */
+  tampilan?: "unggulan" | "besar";
+  /** Poin "Solusi yang kami kembangkan" (proyek unggulan). */
+  solusi?: string[];
+  /** Chip teknologi. Isi hanya yang benar-benar dipakai di proyek itu. */
+  teknologi?: string[];
+  /** Jenis klien, tanpa nama (bila nama klien tidak boleh ditampilkan). */
+  klien?: string;
   /** Hanya untuk situs klien yang live dan boleh dibuka publik. */
   situs?: string;
 };
 
 export type Faq = { tanya: string; jawab: string };
 
-/** Strip bukti di bawah hero. Hanya isi dengan fakta yang bisa dibuktikan. */
+/** Tiga fakta singkat di section Tentang Kami. Hanya isi yang bisa dibuktikan. */
 export const STATS = [
+  { angka: "PT Resmi", label: "Berbadan hukum, memiliki NIB & terdaftar PKP" },
   { angka: "2 Negara", label: "Klien di Indonesia dan Singapura" },
   { angka: "Web · Mobile · ERP · IoT", label: "Cakupan solusi yang sudah kami kerjakan" },
-  { angka: "PT Resmi", label: "Berbadan hukum, memiliki NIB & terdaftar PKP" },
 ];
 
 export const site = {
   namaPerusahaan: "PT Inti Aryatama Mandiri",
   namaPendek: "Inti Aryatama",
+  /** Akun media sosial: { label, href }. Kosong = tidak ada yang tampil di footer. */
+  socials: [] as { label: string; href: string }[],
   /** Ditulis kecil di bawah namaPendek pada logo navbar. */
   namaLanjutan: "Mandiri",
   tagline: "Pengembangan Software & Solusi Digital Bisnis",
@@ -108,7 +119,6 @@ export const site = {
     kota: "Bekasi",
     provinsi: "Jawa Barat",
     nib: "1309240065393",
-    janjiBalas: "Kami balas maksimal 1x24 jam kerja",
     opsiPertemuan:
       "Tersedia pertemuan tatap muka di kantor Anda (area Jabodetabek) atau konsultasi virtual via Google Meet / Zoom.",
   },
@@ -116,7 +126,9 @@ export const site = {
   /** Pesan awal yang terisi otomatis saat tombol WhatsApp diklik. */
   pesanWa: {
     umum: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi gratis tentang kebutuhan digital usaha saya.",
-    erp: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi tentang ERP Custom untuk usaha saya.",
+    /** {layanan} dan {paket} diganti otomatis dengan nama yang diklik. */
+    layanan: "Halo PT Inti Aryatama Mandiri, saya ingin konsultasi tentang layanan {layanan}.",
+    paket: "Halo PT Inti Aryatama Mandiri, saya tertarik dengan paket {paket}. Mohon info lebih lanjut.",
     penawaran: "Halo PT Inti Aryatama Mandiri, saya ingin meminta penawaran harga untuk kebutuhan usaha saya.",
   },
 
@@ -146,10 +158,19 @@ export const site = {
   hero: {
     /** Label kecil di atas judul. */
     label: "SOFTWARE HOUSE · BEKASI",
-    judul: "Website, aplikasi, dan sistem bisnis yang dibangun sesuai cara kerja perusahaan Anda.",
+    judul: "Website, aplikasi, dan sistem bisnis yang dibangun",
+    /** Lanjutan judul yang berwarna aksen. */
+    judulAksen: "sesuai cara kerja perusahaan Anda.",
     deskripsi:
       "Dari UMKM hingga perusahaan, kami merancang website, aplikasi mobile, ERP, dan sistem kasir yang siap dipakai tim Anda sehari-hari.",
     tombolKedua: "Lihat Portofolio",
+    /** Baris kecil di bawah tombol. */
+    tepercaya: ["PT resmi", "NIB & PKP", "Klien Indonesia & Singapura"],
+    /** Kartu kecil di sekitar mockup, diambil dari fitur proyek di portofolio. */
+    kartuFitur: [
+      { ikon: "stok", judul: "Stok menipis", teks: "6 barang" },
+      { ikon: "sertifikat", judul: "Sertifikat terbit", teks: "#0124" },
+    ] as { ikon: "stok" | "sertifikat"; judul: string; teks: string }[],
     /** Screenshot asli proyek klien di dalam frame laptop dan HP. */
     mockup: {
       /** Screenshot panjang (1440×1840): bergulir pelan di layar laptop. */
@@ -161,7 +182,9 @@ export const site = {
   tentang: {
     nomor: "01",
     badge: "Tentang Kami",
-    judul: "Visi & Misi",
+    judul: "Software house untuk UMKM dan perusahaan",
+    paragraf:
+      "PT Inti Aryatama Mandiri adalah software house di Bekasi yang mengembangkan website, aplikasi mobile, software custom, dan sistem manajemen bisnis. Setiap solusi kami rancang sesuai cara kerja tim Anda.",
     labelVisi: "Visi",
     visi: "Menjadi perusahaan teknologi informasi yang terkemuka dan terpercaya di Indonesia dalam menyediakan solusi digital untuk UMKM dan perusahaan.",
     labelMisi: "Misi",
@@ -247,22 +270,29 @@ export const site = {
     ] satisfies Layanan[],
   },
 
-  /** Blok ringkas ERP Custom di bawah kartu layanan. */
-  erp: {
-    judul: "ERP Custom sesuai alur bisnis Anda",
-    deskripsi:
-      "Tidak perlu menyesuaikan bisnis dengan software. Kami membangun sistem yang mengikuti cara kerja tim Anda.",
-    biaya: "Biaya menyesuaikan jumlah modul dan kebutuhan. Bisa dimulai dari modul yang paling penting dulu.",
-    tombol: "Konsultasi ERP",
-    judulModul: "Modul yang tersedia",
-    modul: [
-      { judul: "Stok & Gudang", deskripsi: "Stok real-time, mutasi barang, stok minimum" },
-      { judul: "Penjualan & Kasir", deskripsi: "Order, invoice, POS, retur" },
-      { judul: "Pembelian", deskripsi: "PO ke supplier, penerimaan barang, hutang" },
-      { judul: "Keuangan", deskripsi: "Kas & bank, piutang, laporan laba rugi sederhana" },
-      { judul: "SDM", deskripsi: "Data karyawan, absensi, penggajian" },
-      { judul: "Dashboard Pemilik", deskripsi: "Omzet, stok, dan performa dalam satu layar" },
-    ] satisfies ModulErp[],
+  /**
+   * Bento layanan. `gabungan` adalah dua tile besar; layanan lain di `layanan.daftar`
+   * yang tidak disebut di `ikon`-nya tampil sebagai tile kecil.
+   */
+  layananUtama: {
+    tombol: "Konsultasikan",
+    sistem: {
+      ikon: ["erp", "software"] as IkonLayanan[],
+      judul: "ERP Custom & Software Custom",
+      deskripsi:
+        "Tidak perlu menyesuaikan bisnis dengan software. Kami membangun sistem yang mengikuti cara kerja tim Anda.",
+      catatan: "Biaya menyesuaikan jumlah modul dan kebutuhan. Bisa dimulai dari modul yang paling penting dulu.",
+      labelDiagram: "Modul ERP yang terhubung ke satu dashboard",
+      modul: ["Stok & Gudang", "Penjualan & Kasir", "Pembelian", "Keuangan", "SDM"],
+      pusat: { judul: "Dashboard Pemilik", deskripsi: "Omzet, stok, dan performa dalam satu layar" },
+    },
+    digital: {
+      ikon: ["website", "mobile"] as IkonLayanan[],
+      judul: "Website & Aplikasi Mobile",
+      deskripsi: "Company profile, toko online, katalog, dan landing page, serta aplikasi untuk Android dan iOS.",
+      gambarWeb: { src: "/portfolio/fixinguru.jpg", alt: "Website FixinGuru" },
+      gambarHp: { src: "/portfolio/smu-app-hp.jpg", alt: "Aplikasi SMU App" },
+    },
   },
 
   portofolio: {
@@ -273,6 +303,8 @@ export const site = {
     labelSemua: "Semua",
     labelFilter: "Filter kategori proyek",
     labelSitus: "Kunjungi situs",
+    labelKlien: "Klien:",
+    labelSolusi: "Solusi yang kami kembangkan",
     proyek: [
       {
         nama: "SMR Konsultan",
@@ -281,7 +313,23 @@ export const site = {
         deskripsi:
           "Website perusahaan plus sistem ERP dengan banyak modul dan hak akses berbeda untuk PIC, klien, finance, support, dan administrator.",
         gambar: "/portfolio/smr-konsultan.jpg",
+        tampilan: "unggulan",
+        solusi: [
+          "Website perusahaan",
+          "Sistem ERP dengan banyak modul",
+          "Hak akses berbeda untuk PIC, klien, finance, support, dan administrator",
+        ],
         situs: "https://www.smrkonsultan.com/",
+      },
+      {
+        nama: "Daares Course",
+        kategori: ["Web App & ERP"],
+        label: "Web App · Platform E-Learning",
+        deskripsi:
+          "Platform belajar agama Islam online dengan materi bertahap, kuis berbatas waktu, ujian akhir, dan sertifikat PDF bernomor. Dilengkapi pembayaran QRIS serta dashboard terpisah untuk siswa, pengajar, dan admin.",
+        gambar: "/portfolio/daares-course.png",
+        tampilan: "besar",
+        teknologi: ["Next.js", "Go", "PostgreSQL"],
       },
       {
         nama: "SMU App",
@@ -290,6 +338,26 @@ export const site = {
         deskripsi:
           "Aplikasi manajemen armada dan perjalanan untuk admin dan pengemudi SMUtrans. Dilengkapi pelacakan kendaraan langsung di peta, foto bukti muat dan antar, serta surat jalan PDF bertanda tangan digital.",
         gambar: "/portfolio/smu-app.jpg",
+        tampilan: "besar",
+        teknologi: ["Flutter", "Supabase", "PostgreSQL"],
+      },
+      {
+        nama: "UMKMify",
+        kategori: ["Web App & ERP"],
+        label: "Web App · Website Builder",
+        deskripsi:
+          "Pembuat website untuk UMKM: pemilik usaha cukup memilih template, mengisi formulir, dan langsung punya website mobile-friendly dengan pemesanan WhatsApp, Google Maps, dan jam buka. Tersedia 24 template, editor dengan pratinjau langsung, pembayaran QRIS, dan panel admin.",
+        gambar: "/portfolio/umkmify.png",
+        teknologi: ["Next.js", "TypeScript", "Supabase"],
+      },
+      {
+        nama: "Learning Management System Kampus",
+        kategori: ["Web App & ERP"],
+        label: "Web App · LMS Perguruan Tinggi",
+        klien: "Perguruan tinggi swasta",
+        deskripsi:
+          "Sistem pembelajaran daring untuk perguruan tinggi: mahasiswa mengakses materi, tugas, kuis, nilai, dan jadwal kuliah di satu portal, sementara dosen mengelola kelas dan memantau progres mahasiswa.",
+        gambar: "/portfolio/lms-kampus.png",
       },
       {
         nama: "FixinGuru",
@@ -333,56 +401,53 @@ export const site = {
     judul: "Ketahui apa yang kami gunakan",
     deskripsi:
       "Bahasa pemrograman, framework, pustaka, metode, alat, serta agen dan model AI yang kami pakai.",
-    labelTab: "Pilih kelompok teknologi",
     /** Logo dipetakan dari `nama` di components/ikonTeknologi.ts; tanpa logo = inisial. */
-    ai: {
-      judul: "Agen & Model AI",
-      daftar: [
-        { nama: "Claude", model: ["Fable 5.2", "Opus 5.5"] },
-        { nama: "Gemini", model: ["4 Carbon", "4 Neon"] },
-        { nama: "ChatGPT", model: ["6.2 Astra", "6.2 Sol"] },
-        { nama: "GLM", model: ["5.2", "5.1"] },
-        { nama: "Qwen", model: ["4-Max", "3.8-Max"] },
-        { nama: "Ollama", model: ["LLM lokal"] },
-      ],
-    },
-    alat: {
-      judul: "Bahasa, Framework & Alat",
-      daftar: [
-        "Flutter",
-        "Android",
-        "Kotlin",
-        "Figma",
-        "React",
-        "Go",
-        "Firebase",
-        "Node.js",
-        "Laravel",
-        "Vue",
-        "Next.js",
-        "MongoDB",
-        "MySQL",
-        "PostgreSQL",
-        "SQL Server",
-      ],
-    },
+    kelompok: [
+      { judul: "Frontend", daftar: [{ nama: "React" }, { nama: "Next.js" }, { nama: "Vue" }] },
+      { judul: "Backend", daftar: [{ nama: "Node.js" }, { nama: "Go" }, { nama: "Laravel" }] },
+      { judul: "Mobile", daftar: [{ nama: "Flutter" }, { nama: "Kotlin" }, { nama: "Android" }] },
+      {
+        judul: "Database & Cloud",
+        daftar: [
+          { nama: "PostgreSQL" },
+          { nama: "MySQL" },
+          { nama: "SQL Server" },
+          { nama: "MongoDB" },
+          { nama: "Firebase" },
+          { nama: "Supabase" },
+        ],
+      },
+      { judul: "Desain & Tools", daftar: [{ nama: "Figma" }] },
+      {
+        judul: "Agen & Model AI",
+        daftar: [
+          { nama: "Claude", model: "Fable 5.2 · Opus 5.5" },
+          { nama: "Gemini", model: "4 Carbon · 4 Neon" },
+          { nama: "ChatGPT", model: "6.2 Astra · 6.2 Sol" },
+          { nama: "GLM", model: "5.2 · 5.1" },
+          { nama: "Qwen", model: "4-Max · 3.8-Max" },
+          { nama: "Ollama", model: "LLM lokal" },
+        ],
+      },
+    ] as { judul: string; daftar: { nama: string; model?: string }[] }[],
   },
 
   keunggulan: {
     nomor: "05",
     badge: "Keunggulan",
-    judul: "Mitra pengembangan yang memahami bisnis, bukan hanya teknologi",
+    judul: "Kenapa perusahaan memilih kami",
     deskripsi:
       "Kami membantu pemilik usaha beralih ke sistem digital tanpa istilah teknis yang membingungkan, dengan proses yang jelas dari awal hingga siap pakai.",
+    /** `tonjolkan` = tampil di blok navy. */
     poin: [
-      "Tim profesional dan berpengalaman, termasuk menangani klien dari Singapura",
-      "Perusahaan resmi berbadan hukum PT, memiliki NIB, dan terdaftar sebagai PKP (bisa menerbitkan faktur pajak)",
-      "Dibuat sesuai kebutuhan, bukan sekadar template",
-      "Harga transparan dan bisa disesuaikan dengan budget",
-      "Konsultasi gratis lewat chat atau WhatsApp",
-      "Progres proyek bisa dipantau selama pengerjaan",
-      "Dukungan setelah proyek selesai",
-    ],
+      { teks: "Tim profesional dan berpengalaman, termasuk menangani klien dari Singapura" },
+      { teks: "Perusahaan resmi berbadan hukum PT, memiliki NIB, dan terdaftar sebagai PKP (bisa menerbitkan faktur pajak)", tonjolkan: true },
+      { teks: "Dibuat sesuai kebutuhan, bukan sekadar template" },
+      { teks: "Harga transparan dan bisa disesuaikan dengan budget" },
+      { teks: "Konsultasi gratis lewat chat atau WhatsApp" },
+      { teks: "Progres proyek bisa dipantau selama pengerjaan" },
+      { teks: "Dukungan setelah proyek selesai" },
+    ] as { teks: string; tonjolkan?: boolean }[],
   },
 
   harga: {
@@ -391,20 +456,15 @@ export const site = {
     judul: "Paket harga jelas, tanpa biaya tersembunyi",
     deskripsi:
       "Harga awal untuk paket website dan sistem. Harga akhir menyesuaikan fitur yang Anda pilih.",
-    jenisUtama: "Website",
-    hargaUtama: "Rp1.500.000",
-    keteranganUtama: "Harga lain disesuaikan kebutuhan, belum termasuk PPN.",
-    tombol: "Minta Penawaran",
-    labelRincian: "Lihat rincian paket",
+    tombol: "Pilih paket ini",
+    labelUnggulan: "Direkomendasikan",
     labelCocokUntuk: "Cocok untuk",
     labelMulai: "Mulai dari",
     paket: [
       {
-        jenis: "Website",
         cocokUntuk: "Pemula / Usaha Baru",
         nama: "Mulai Usaha",
         harga: "Rp1.500.000",
-        keterangan: "Biaya pengerjaan awal",
         fitur: [
           "1 Halaman Landing Page Cepat",
           "Desain Responsif Mobile Penuh",
@@ -414,11 +474,10 @@ export const site = {
         ],
       },
       {
-        jenis: "Website",
         cocokUntuk: "Perusahaan & Manufaktur",
         nama: "Profil Usaha",
+        unggulan: true,
         harga: "Rp3.500.000",
-        keterangan: "Situs korporat lengkap",
         fitur: [
           "Hingga 5 Halaman Konten Lengkap",
           "Termasuk Domain & Hosting 1 Tahun",
@@ -429,11 +488,9 @@ export const site = {
         ],
       },
       {
-        jenis: "Website",
         cocokUntuk: "Retail, F&B, dan Grosir",
         nama: "Toko Online",
         harga: "Rp7.500.000",
-        keterangan: "Solusi transaksi mandiri",
         fitur: [
           "Katalog Produk Tanpa Batas",
           "Termasuk Domain & Hosting 1 Tahun",
@@ -445,11 +502,9 @@ export const site = {
         ],
       },
       {
-        jenis: "Software Custom",
         cocokUntuk: "Berkembang & Multi-Cabang",
         nama: "Sistem Usaha (Custom)",
         harga: "Rp12.000.000",
-        keterangan: "Sesuai SOP bisnis Anda",
         fitur: [
           "Sistem Kasir & Inventori Gudang Terpadu",
           "Laporan Neraca Laba Rugi Otomatis",
@@ -459,11 +514,13 @@ export const site = {
         ],
       },
     ] satisfies Paket[],
-    /** Baris terakhir rincian: aplikasi mobile tidak punya paket tetap. */
-    aplikasiMobile: {
-      judul: "Aplikasi Mobile (Android & iOS)",
-      teks: "Harga aplikasi mobile menyesuaikan fitur yang dibutuhkan, jadi kami hitung setelah mendengar kebutuhan Anda. Konsultasinya gratis.",
+    /** Baris lebar penuh di bawah kartu paket. */
+    khusus: {
+      judul: "Aplikasi Mobile, ERP & Software Custom — harga sesuai kebutuhan",
+      teks: "Harganya menyesuaikan fitur yang dibutuhkan, jadi kami hitung setelah mendengar kebutuhan Anda. Konsultasinya gratis.",
+      tombol: "Minta penawaran",
     },
+    catatanPpn: "Harga belum termasuk PPN.",
     catatan:
       "Harga yang tercantum adalah harga awal. Fitur di luar paket dihitung terpisah dan dicantumkan dalam penawaran tertulis sebelum pengerjaan dimulai.",
   },
@@ -474,49 +531,45 @@ export const site = {
     judul: "Alur pengerjaan yang jelas dari awal hingga siap pakai",
     deskripsi:
       "Anda tahu apa yang sedang dikerjakan di setiap tahap, tanpa istilah teknologi yang rumit.",
+    labelHasil: "Hasil:",
     langkah: [
       {
-        ikon: "konsultasi",
         judul: "Konsultasi",
         deskripsi:
           "Diskusi santai mengenai alur kerja bisnis Anda saat ini dan kendala yang ingin diselesaikan, tanpa biaya.",
+        hasil: "ruang lingkup & estimasi",
       },
       {
-        ikon: "analisis",
         judul: "Analisis Kebutuhan",
         deskripsi:
           "Kami petakan fitur, ruang lingkup, dan prioritas, lalu menyusun penawaran tertulis untuk disepakati.",
+        hasil: "penawaran tertulis",
       },
       {
-        ikon: "desain",
         judul: "Desain UI/UX",
         deskripsi:
           "Rancangan tampilan dan alur aplikasi disajikan dalam bahasa sederhana untuk disetujui sebelum koding.",
+        hasil: "rancangan yang disetujui",
       },
       {
-        ikon: "development",
         judul: "Pengembangan",
         deskripsi:
           "Sistem dibangun secara teliti mengikuti rancangan yang telah disetujui, dengan memperhatikan keamanan data.",
+        hasil: "sistem sesuai rancangan",
       },
       {
-        ikon: "testing",
         judul: "Pengujian",
         deskripsi:
           "Sistem diuji bersama Anda dan staf untuk memastikan semua fungsi berjalan sesuai kebutuhan nyata.",
+        hasil: "sistem teruji bersama tim Anda",
       },
       {
-        ikon: "deployment",
         judul: "Peluncuran",
         deskripsi:
           "Sistem dipasang dan siap dipakai, disertai pelatihan penggunaan dan serah terima akses penuh.",
+        hasil: "sistem siap pakai & akses penuh",
       },
     ] satisfies Langkah[],
-  },
-
-  ctaBanner: {
-    judul: "Siap membawa bisnis Anda ke tahap berikutnya?",
-    tombol: "Chat via WhatsApp",
   },
 
   faq: {
@@ -556,9 +609,14 @@ export const site = {
   kontakSection: {
     nomor: "08",
     badge: "Kontak",
-    judul: "Konsultasikan rencana digital usaha Anda",
-    deskripsi:
-      "Ceritakan kebutuhan usaha Anda. Konsultasinya gratis dan tanpa kewajiban.",
+    judul: "Ceritakan kebutuhan bisnis Anda",
+    poin: [
+      "Konsultasi gratis, tanpa kewajiban",
+      "Balasan maksimal 1x24 jam kerja",
+      "Penawaran tertulis resmi sebelum pengerjaan dimulai",
+    ],
+    tombolWhatsapp: "Chat via WhatsApp",
+    tombolEmail: "Kirim email",
     labelWhatsapp: "WhatsApp",
     labelEmail: "Email",
     labelKantor: "Kantor",
@@ -587,10 +645,10 @@ export const site = {
   footer: {
     deskripsi:
       "Pengembangan software untuk UMKM dan perusahaan di Indonesia: website, aplikasi mobile, software custom, dan sistem manajemen bisnis yang dirancang sesuai cara kerja usaha Anda.",
-    judulNavigasi: "Menu",
+    judulLayanan: "Layanan",
+    judulNavigasi: "Perusahaan",
+    keAtas: "Kembali ke atas",
     judulKontak: "Kontak",
-    /** Contoh: { label: "Instagram", href: "https://instagram.com/..." }. Kosong = tidak ditampilkan. */
-    mediaSosial: [] as { label: string; href: string }[],
     /** Baris legalitas: nama PT · NIB · status pajak. Jangan cantumkan nomor NPWP. */
     labelNib: "NIB",
     statusPajak: "Terdaftar sebagai Pengusaha Kena Pajak (PKP)",

@@ -25,11 +25,11 @@ export default function Faq() {
           {faq.daftar.map((item, i) => (
             <details key={item.tanya} name="faq" className="faq-item group" open={i === 0}>
               <summary className="flex items-center justify-between gap-6 list-none py-5 text-teks hover:text-biru">
-                <h3 className="text-[1.0625rem] font-semibold">{item.tanya}</h3>
+                <h3 className="text-isi font-semibold">{item.tanya}</h3>
                 <Plus size={20} strokeWidth={1.5} aria-hidden className="shrink-0 transition-[rotate] duration-200 group-open:rotate-45" />
               </summary>
               <div>
-                <p className="pb-6 pr-10 max-w-2xl text-teks-2">{item.jawab}</p>
+                <p className="pb-6 pr-10 text-isi max-w-2xl text-teks-2">{item.jawab}</p>
               </div>
             </details>
           ))}

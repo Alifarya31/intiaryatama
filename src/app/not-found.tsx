@@ -16,7 +16,7 @@ export default function NotFound() {
       <main className="bg-abu pt-16 md:pt-20">
         <div className="kontainer seksi min-h-[60vh]">
           <h1 className="text-h2 text-teks">{halaman404.judul}</h1>
-          <p className="mt-4 max-w-xl text-lead text-teks-2">{halaman404.deskripsi}</p>
+          <p className="mt-4 max-w-xl text-isi text-teks-2">{halaman404.deskripsi}</p>
           <Tombol href="/" className="mt-8">
             {halaman404.tombol}
           </Tombol>

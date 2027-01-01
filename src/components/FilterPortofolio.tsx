@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-type Kartu = { id: string; kategori: readonly string[]; isi: ReactNode };
+type Kartu = { id: string; kategori: readonly string[]; /** Selebar grid. */ lebar?: boolean; isi: ReactNode };
 type Props = { kategori: readonly string[]; labelSemua: string; labelFilter: string; kartu: Kartu[] };
 
 /** Tombol filter + grid. Isi kartu dirender di server dan hanya ditampilkan/disembunyikan di sini. */
@@ -48,7 +48,7 @@ export default function FilterPortofolio({ kategori, labelSemua, labelFilter, ka
 
   return (
     <>
-      <div ref={grup} role="group" aria-label={labelFilter} className="relative mb-8 flex flex-wrap gap-x-6 gap-y-1">
+      <div ref={grup} role="group" aria-label={labelFilter} className="relative mb-10 flex flex-wrap gap-x-6 gap-y-1">
         {[labelSemua, ...kategori].map((nama) => (
           <button
             key={nama}
@@ -78,7 +78,7 @@ export default function FilterPortofolio({ kategori, labelSemua, labelFilter, ka
             key={k.id}
             hidden={!cocok(k)}
             data-muncul="bergantian"
-            className="kartu-proyek"
+            className={`kartu-proyek ${k.lebar ? "col-span-full" : ""}`}
             style={{ viewTransitionName: `proyek-${k.id}` }}
           >
             {k.isi}

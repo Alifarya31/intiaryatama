@@ -26,7 +26,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px 80px",
-          background: "#0b2340",
+          background: "#0b1220",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -36,12 +36,14 @@ export default async function Image() {
           <img src={logo} alt="" width={154} height={150} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 32, fontWeight: 700 }}>{site.namaPerusahaan}</div>
-            <div style={{ fontSize: 22, color: "#bac6d8" }}>{site.tagline}</div>
+            <div style={{ fontSize: 22, color: "rgba(233,239,246,0.76)" }}>{site.tagline}</div>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 980 }}>
-          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.15, letterSpacing: -2 }}>{hero.judul}</div>
+          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.15, letterSpacing: -2 }}>
+            {`${hero.judul} ${hero.judulAksen}`}
+          </div>
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
@@ -51,7 +53,7 @@ export default async function Image() {
               style={{
                 display: "flex",
                 fontSize: 20,
-                color: "#e6edf7",
+                color: "#e9eff6",
                 padding: "8px 16px",
                 borderRadius: 6,
                 border: "1px solid rgba(255,255,255,0.22)",

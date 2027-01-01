@@ -1,9 +1,9 @@
-import { Plus } from "lucide-react";
-import { site, waLink } from "@/data/site";
+import { Check } from "lucide-react";
+import { site, waLink, type Paket } from "@/data/site";
 import SectionHeader from "./SectionHeader";
 import Tombol from "./Tombol";
 
-/** Harga awal yang ringkas; rincian paket dibuka lewat <details> (tanpa JavaScript). */
+/** Empat kartu paket berdampingan, satu ditonjolkan, lalu baris penuh untuk pekerjaan khusus. */
 export default function Harga() {
   const { harga } = site;
 
@@ -18,65 +18,76 @@ export default function Harga() {
           deskripsi={harga.deskripsi}
         />
 
-        <div data-muncul className="rounded-kartu border border-garis">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-7 p-6 md:p-10">
-            <div>
-              <p className="font-semibold text-teks">{harga.jenisUtama}</p>
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-teks">
-                <span className="text-teks-2">{harga.labelMulai}</span>
-                <span className="text-[2.25rem] md:text-[3rem] leading-tight font-bold tracking-tight whitespace-nowrap">
-                  {harga.hargaUtama}
-                </span>
-              </p>
-              <p className="mt-2 text-teks-2">{harga.keteranganUtama}</p>
-            </div>
-            <Tombol href={waLink(site.pesanWa.penawaran)} wa className="w-full md:w-auto">
-              {harga.tombol}
-            </Tombol>
-          </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5">
+          {harga.paket.map((p) => (
+            <KartuPaket key={p.nama} paket={p} />
+          ))}
+        </ul>
 
-          <details className="faq-item group border-t border-garis">
-            <summary className="flex items-center justify-between gap-6 list-none px-6 md:px-10 py-5 font-semibold text-teks hover:text-biru">
-              {harga.labelRincian}
-              <Plus size={20} strokeWidth={1.5} aria-hidden className="shrink-0 transition-[rotate] duration-200 group-open:rotate-45" />
-            </summary>
-            <div>
-              <div className="px-6 md:px-10 pb-8">
-                <ul className="border-t border-garis divide-y divide-garis">
-                  {harga.paket.map((paket) => (
-                    <li key={paket.nama} className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_auto] gap-x-8 gap-y-4 py-6">
-                      <div>
-                        <p className="text-sm text-teks-3">{paket.jenis}</p>
-                        <h3 className="mt-0.5 text-h3 text-teks">{paket.nama}</h3>
-                        <p className="mt-1 text-kecil text-teks-2">
-                          {harga.labelCocokUntuk}: {paket.cocokUntuk}
-                        </p>
-                      </div>
-                      <ul className="list-disc pl-5 marker:text-teks-3 text-kecil text-teks-2 space-y-1">
-                        {paket.fitur.map((fitur) => (
-                          <li key={fitur}>{fitur}</li>
-                        ))}
-                      </ul>
-                      <div className="md:w-40 md:text-right">
-                        <p className="text-sm text-teks-3">{harga.labelMulai}</p>
-                        <p className="mt-0.5 text-h3 text-teks whitespace-nowrap">{paket.harga}</p>
-                        <p className="mt-1 text-sm text-teks-3">{paket.keterangan}</p>
-                      </div>
-                    </li>
-                  ))}
-                  <li className="py-6">
-                    <h3 className="text-h3 text-teks">{harga.aplikasiMobile.judul}</h3>
-                    <p className="mt-1 max-w-3xl text-kecil text-teks-2">{harga.aplikasiMobile.teks}</p>
-                  </li>
-                </ul>
-                <div className="border-t border-garis pt-5">
-                  <p className="max-w-3xl text-sm text-teks-3">{harga.catatan}</p>
-                </div>
-              </div>
-            </div>
-          </details>
+        <div
+          data-muncul
+          className="mt-4 xl:mt-9 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 rounded-kartu border border-garis bg-putih p-6 md:p-8"
+        >
+          <div className="max-w-2xl">
+            <h3 className="text-h3 text-teks text-balance">{harga.khusus.judul}</h3>
+            <p className="mt-2 text-kecil text-teks-2">{harga.khusus.teks}</p>
+          </div>
+          <Tombol href={waLink(site.pesanWa.penawaran)} wa className="w-full sm:w-auto sm:self-start lg:self-center">
+            {harga.khusus.tombol}
+          </Tombol>
         </div>
+
+        <p className="mt-6 max-w-3xl text-kecil text-teks-2">
+          <strong className="font-semibold text-teks">{harga.catatanPpn}</strong> {harga.catatan}
+        </p>
       </div>
     </section>
+  );
+}
+
+function KartuPaket({ paket }: { paket: Paket }) {
+  const { harga } = site;
+  const u = paket.unggulan;
+  const halus = u ? "text-on-navy-2" : "text-teks-2";
+
+  return (
+    <li
+      data-muncul="bergantian"
+      className={`relative flex flex-col rounded-kartu border p-6 ${
+        u ? "border-navy bg-navy text-on-navy shadow-halus xl:-my-5 xl:py-11" : "border-garis bg-putih text-teks"
+      }`}
+    >
+      {u && (
+        <p className="absolute right-4 top-4 rounded-full bg-tint px-3 py-1 text-caption font-semibold text-teks">
+          {harga.labelUnggulan}
+        </p>
+      )}
+      <h3 className={`text-caption font-semibold uppercase tracking-[0.08em] ${u ? "pr-28 text-tint" : "text-biru"}`}>
+        {paket.nama}
+      </h3>
+      <p className={`mt-6 text-kecil ${halus}`}>{harga.labelMulai}</p>
+      <p className="text-[2rem] leading-[1.15] font-bold tracking-[-0.02em] whitespace-nowrap">{paket.harga}</p>
+      <p className={`mt-2 text-kecil ${halus}`}>
+        {harga.labelCocokUntuk}: {paket.cocokUntuk}
+      </p>
+      <ul className={`mt-6 mb-8 space-y-3 border-t pt-6 text-kecil ${u ? "border-garis-navy" : "border-garis"}`}>
+        {paket.fitur.map((f) => (
+          <li key={f} className="flex gap-3">
+            <Check size={18} strokeWidth={2} aria-hidden className={`mt-0.5 shrink-0 ${u ? "text-tint" : "text-biru"}`} />
+            {f}
+          </li>
+        ))}
+      </ul>
+      <Tombol
+        href={waLink(site.pesanWa.paket.replace("{paket}", paket.nama))}
+        wa
+        bentuk="kecil"
+        varian={u ? "terang" : "sekunder"}
+        className="mt-auto w-full"
+      >
+        {harga.tombol}
+        <span className="sr-only"> {paket.nama}</span>
+      </Tombol>
+    </li>
   );
 }
