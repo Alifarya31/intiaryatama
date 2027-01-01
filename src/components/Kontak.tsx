@@ -1,12 +1,9 @@
-import dynamic from "next/dynamic";
 import { Check, Mail } from "lucide-react";
 import { site, waLink } from "@/data/site";
+import FormulirKontak from "./FormulirKontak";
 import { LabelSection } from "./SectionHeader";
 import SlantAccent from "./SlantAccent";
 import Tombol from "./Tombol";
-
-// Dipisah ke berkas JS sendiri; HTML-nya tetap dirender di server
-const FormulirKontak = dynamic(() => import("./FormulirKontak"));
 
 const kelasTautan = "font-semibold text-on-navy underline-offset-4 hover:underline";
 
