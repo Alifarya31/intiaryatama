@@ -1,14 +1,17 @@
 import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import SectionHeader from "./SectionHeader";
-import { idIkon, ikonTeknologi } from "./ikonTeknologi";
+import { idIkon, ikonTeknologi, simbolIkon } from "./ikonTeknologi";
 
-/** Matriks: kategori di kolom kiri, logo di kanan. Tiap baris muncul bergantian. */
+/** Kartu model AI, lalu marquee teknologi dua baris. Gerakan & hover ada di globals.css. */
 export default function Teknologi() {
   const { teknologi } = site;
+  const { ai, alat } = teknologi;
 
   return (
-    <section id="teknologi" aria-labelledby="judul-teknologi" className="seksi bg-putih">
+    <section id="teknologi" aria-labelledby="judul-teknologi" className="seksi overflow-hidden bg-putih">
+      <svg aria-hidden className="hidden" dangerouslySetInnerHTML={{ __html: simbolIkon }} />
+
       <div className="kontainer">
         <SectionHeader
           id="judul-teknologi"
@@ -18,62 +21,80 @@ export default function Teknologi() {
           deskripsi={teknologi.deskripsi}
           className="mb-12"
         />
-        <dl className="border-b border-garis">
-          {teknologi.kelompok.map((k) => (
-            <div
-              key={k.judul}
-              data-muncul="bergantian"
-              className="grid grid-cols-1 lg:grid-cols-[12.5rem_1fr] gap-4 lg:gap-8 border-t border-garis py-6"
+        <h3 className="text-h3 text-teks">{ai.judul}</h3>
+        <ul className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {ai.daftar.map(({ nama, model }) => (
+            <li
+              key={nama}
+              data-muncul="kartu"
+              style={warnaMerek(nama)}
+              className="bermerek rounded-[14px] border bg-putih p-[22px]"
             >
-              <dt className="text-kecil font-semibold text-teks lg:pt-4">{k.judul}</dt>
-              <dd>
-                <ul
-                  className={`grid gap-3 md:grid-cols-3 xl:grid-cols-4 ${
-                    k.daftar.some((d) => d.model) ? "grid-cols-1" : "grid-cols-2"
-                  }`}
-                >
-                  {k.daftar.map((d) => (
-                    <li
-                      key={d.nama}
-                      style={{ "--merek": warnaMerek(d.nama) } as CSSProperties}
-                      className="ubin flex h-14 items-center gap-3 rounded-kartu border border-garis bg-putih px-3.5 transition-colors duration-250 ease-halus hover:border-biru"
-                    >
-                      <Logo nama={d.nama} />
-                      <span className="min-w-0 leading-tight">
-                        <span className="block text-kecil leading-tight font-semibold text-teks">{d.nama}</span>
-                        {d.model && <span className="block text-caption leading-tight text-teks-2">{d.model}</span>}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+              <div className="flex items-center gap-3">
+                <Logo nama={nama} className="size-7" />
+                <p className="text-xl font-semibold text-teks">{nama}</p>
+              </div>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {model.map((m) => (
+                  <li key={m} className="rounded-full bg-[#f1f5f9] px-2.5 py-1 font-mono text-[11px] leading-4 text-teks-2">
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </dl>
+        </ul>
+        <h3 className="mt-16 text-h3 text-teks">{alat.judul}</h3>
+      </div>
+
+      <div className="marquee mt-5">
+        <BarisMarquee daftar={alat.daftar} />
+        {/* Isinya sama dengan baris pertama, jadi cukup dibacakan sekali */}
+        <BarisMarquee daftar={alat.daftar.toReversed()} balik />
       </div>
     </section>
   );
 }
 
-/** Warna asli brand untuk hover; tanpa ikon memakai warna aksen situs. */
-function warnaMerek(nama: string) {
-  const ikon = ikonTeknologi[nama];
-  return ikon ? `#${ikon.hex}` : "var(--color-biru)";
+/** Isi digandakan supaya putarannya menyambung tanpa jeda. */
+function BarisMarquee({ daftar, balik = false }: { daftar: string[]; balik?: boolean }) {
+  return (
+    <div aria-hidden={balik || undefined} className={`marquee-baris ${balik ? "marquee-balik" : ""}`}>
+      {[false, true].map((salinan) => (
+        <ul key={String(salinan)} aria-hidden={salinan || undefined}>
+          {daftar.map((nama) => (
+            <li
+              key={nama}
+              style={warnaMerek(nama)}
+              className="bermerek flex shrink-0 items-center gap-2.5 rounded-full border bg-putih px-5 py-3 text-base whitespace-nowrap text-teks"
+            >
+              <Logo nama={nama} className="size-5" />
+              {nama}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
 }
 
-function Logo({ nama }: { nama: string }) {
-  const kelas = "logo-merek size-7 shrink-0";
+/** Warna asli brand untuk hover; tanpa logo memakai warna aksen situs. */
+function warnaMerek(nama: string) {
   const ikon = ikonTeknologi[nama];
-  if (!ikon) {
+  return { "--merek": ikon ? `#${ikon.hex}` : "var(--color-biru)" } as CSSProperties;
+}
+
+function Logo({ nama, className }: { nama: string; className: string }) {
+  if (!ikonTeknologi[nama]) {
     return (
-      <span aria-hidden className={`${kelas} grid place-items-center rounded-md border-2 border-current text-[0.6875rem] font-bold`}>
-        {nama.replace(/[^A-Z]/g, "").slice(0, 2)}
+      <span aria-hidden className={`logo-merek ${className} grid shrink-0 place-items-center rounded-sm border border-current text-[8px] leading-none font-bold`}>
+        {nama.slice(0, 3)}
       </span>
     );
   }
   return (
-    <svg aria-hidden className={`${kelas} fill-current`}>
-      <use href={`/ikon-teknologi.svg#${idIkon(nama)}`} />
+    <svg aria-hidden className={`logo-merek ${className} shrink-0 fill-current`}>
+      <use href={`#${idIkon(nama)}`} />
     </svg>
   );
 }

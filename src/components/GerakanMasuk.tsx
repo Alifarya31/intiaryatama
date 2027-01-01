@@ -10,6 +10,7 @@
  * - data-muncul                → fade + naik 16px, sekali
  * - data-muncul="bergantian"   → sama, dengan jeda 60ms antar kartu yang muncul bersamaan
  * - data-muncul="huruf"        → sama, jeda 80ms dan naik 56px (huruf INTI)
+ * - data-muncul="kartu"        → sama, jeda 80ms dan naik 28px (kartu model AI)
  * - data-muncul="garis"        → tanda label memanjang dari 0
  */
 const EASING = "cubic-bezier(.2,.8,.2,1)";
@@ -29,11 +30,11 @@ var tahan=new Map(),dilihat=new WeakSet(),io=new IntersectionObserver(function(d
 var x=e.target,a=tahan.get(x),bawah=!e.isIntersecting&&e.boundingClientRect.top>0;
 if(!dilihat.has(x)){dilihat.add(x);if(!bawah){io.unobserve(x);return}
 var m=x.dataset.muncul,garis=m==="garis";
-a=x.animate(garis?[{transform:"scaleX(0)"},{transform:"none"}]:[{opacity:0,transform:"translateY("+(m==="huruf"?56:16)+"px)"},{opacity:1,transform:"none"}],{duration:garis?800:600,easing:"${EASING}",fill:"backwards"});
+a=x.animate(garis?[{transform:"scaleX(0)"},{transform:"none"}]:[{opacity:0,transform:"translateY("+({huruf:56,kartu:28}[m]||16)+"px)"},{opacity:1,transform:"none"}],{duration:garis?800:600,easing:"${EASING}",fill:"backwards"});
 a.pause();tahan.set(x,a);return}
 if(!a||bawah)return;
 tahan.delete(x);io.unobserve(x);
-a.effect.updateTiming({delay:({bergantian:60,huruf:80}[x.dataset.muncul]||0)*n++});a.play()})},{rootMargin:"0px 0px -6% 0px"});
+a.effect.updateTiming({delay:({bergantian:60,huruf:80,kartu:80}[x.dataset.muncul]||0)*n++});a.play()})},{rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll("[data-muncul]").forEach(function(x){io.observe(x)});
 addEventListener("beforeprint",function(){tahan.forEach(function(a){a.cancel()});tahan.clear()});
 }catch(e){}})();`;

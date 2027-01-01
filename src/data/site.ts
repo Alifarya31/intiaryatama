@@ -401,39 +401,43 @@ export const site = {
 
   teknologi: {
     nomor: "04",
-    badge: "Teknologi Kami",
+    badge: "Teknologi kami",
     judul: "Ketahui apa yang kami gunakan",
     deskripsi:
       "Bahasa pemrograman, framework, pustaka, metode, alat, serta agen dan model AI yang kami pakai.",
-    /** Logo dipetakan dari `nama` di components/ikonTeknologi.ts; tanpa logo = inisial. */
-    kelompok: [
-      { judul: "Frontend", daftar: [{ nama: "React" }, { nama: "Next.js" }, { nama: "Vue" }] },
-      { judul: "Backend", daftar: [{ nama: "Node.js" }, { nama: "Go" }, { nama: "Laravel" }] },
-      { judul: "Mobile", daftar: [{ nama: "Flutter" }, { nama: "Kotlin" }, { nama: "Android" }] },
-      {
-        judul: "Database & Cloud",
-        daftar: [
-          { nama: "PostgreSQL" },
-          { nama: "MySQL" },
-          { nama: "SQL Server" },
-          { nama: "MongoDB" },
-          { nama: "Firebase" },
-          { nama: "Supabase" },
-        ],
-      },
-      { judul: "Desain & Tools", daftar: [{ nama: "Figma" }, { nama: "Sanity" }] },
-      {
-        judul: "Agen & Model AI",
-        daftar: [
-          { nama: "Claude", model: "Fable 5.2 · Opus 5.5" },
-          { nama: "Gemini", model: "4 Carbon · 4 Neon" },
-          { nama: "ChatGPT", model: "6.2 Astra · 6.2 Sol" },
-          { nama: "GLM", model: "5.2 · 5.1" },
-          { nama: "Qwen", model: "4-Max · 3.8-Max" },
-          { nama: "Ollama", model: "LLM lokal" },
-        ],
-      },
-    ] as { judul: string; daftar: { nama: string; model?: string }[] }[],
+    /** Logo dipetakan dari nama di components/ikonTeknologi.ts; tanpa logo = kotak inisial. */
+    ai: {
+      judul: "Agen & model AI",
+      daftar: [
+        { nama: "Claude", model: ["Fable 5.2", "Opus 5.5"] },
+        { nama: "Gemini", model: ["4 Carbon", "4 Neon"] },
+        { nama: "ChatGPT", model: ["6.2 Astra", "6.2 Sol"] },
+        { nama: "GLM", model: ["5.2", "5.1"] },
+        { nama: "Qwen", model: ["4-Max", "3.8-Max"] },
+        { nama: "Ollama", model: ["LLM lokal"] },
+      ],
+    },
+    /** Urutan baris pertama; baris kedua otomatis kebalikannya. */
+    alat: {
+      judul: "Bahasa, framework & alat",
+      daftar: [
+        "Flutter",
+        "Android",
+        "Kotlin",
+        "Figma",
+        "React",
+        "Go",
+        "Firebase",
+        "Node.js",
+        "Laravel",
+        "Vue",
+        "Next.js",
+        "MongoDB",
+        "MySQL",
+        "PostgreSQL",
+        "SQL Server",
+      ],
+    },
   },
 
   keunggulan: {

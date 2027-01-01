@@ -202,13 +202,38 @@
 }
 
 /* ── Teknologi ──────────────────────────────────────────────────────────── */
+.bermerek {
+  border-color: #e2e8f0;
+  transition:
+    border-color 0.25s var(--ease-halus),
+    translate 0.25s var(--ease-halus);
+}
 .logo-merek {
-  color: var(--color-teks-2);
+  color: #64748b;
   transition: color 0.25s var(--ease-halus);
 }
-.ubin:hover .logo-merek {
-  color: var(--merek);
+.bermerek:hover {
+  border-color: var(--merek);
+  .logo-merek {
+    color: var(--merek);
+  }
 }
+
+/* Dasarnya grid chip rata tengah (prefers-reduced-motion); berjalan hanya di blok Gerakan */
+.marquee {
+  padding-inline: 1.25rem;
+}
+.marquee-baris ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.marquee-balik,
+.marquee-baris ul + ul {
+  display: none;
+}
+
 /* ── Kartu proyek yang sendirian di baris terakhir: selebar grid, gambar di kiri ── */
 @media (48rem <= width < 64rem) {
   .sendiri-md {
@@ -284,6 +309,41 @@
     animation-play-state: paused;
   }
 
+  .bermerek:hover {
+    translate: 0 -2px;
+  }
+  .marquee {
+    padding-inline: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .marquee-baris {
+    display: flex;
+    width: max-content;
+    /* Ruang untuk chip yang naik 2px saat di-hover */
+    padding-block: 0.375rem;
+    animation: marquee 45s linear infinite;
+  }
+  .marquee-balik {
+    animation-duration: 55s;
+    animation-direction: reverse;
+  }
+  /* Minimal selebar layar, supaya tidak ada celah kosong di monitor sangat lebar */
+  .marquee-baris ul,
+  .marquee-baris ul + ul {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 0;
+    min-width: 100vw;
+  }
+  .marquee-baris li {
+    margin-inline: 0.375rem;
+  }
+  .marquee:hover .marquee-baris {
+    animation-play-state: paused;
+  }
+
   @supports (animation-timeline: view()) {
     .parallax {
       animation: parallax linear both;
@@ -341,6 +401,11 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @keyframes pudar-masuk {
   from {
     opacity: 0;
