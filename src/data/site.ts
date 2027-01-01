@@ -9,7 +9,6 @@ export type IkonLayanan =
   | "website"
   | "mobile"
   | "software"
-  | "sistem"
   | "booking"
   | "desain"
   | "maintenance";
@@ -246,11 +245,6 @@ export const site = {
         ikon: "software",
         judul: "Software Custom",
         deskripsi: "Sistem yang dibuat khusus sesuai alur kerja bisnis.",
-      },
-      {
-        ikon: "sistem",
-        judul: "Sistem Kasir (POS) & Manajemen Bisnis",
-        deskripsi: "Penjualan, stok, dan laporan.",
       },
       {
         ikon: "booking",

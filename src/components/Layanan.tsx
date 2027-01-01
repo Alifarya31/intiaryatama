@@ -6,7 +6,6 @@ import {
   Globe,
   IdCard,
   Layers,
-  LayoutDashboard,
   LayoutTemplate,
   PenTool,
   ReceiptText,
@@ -25,7 +24,6 @@ const ikonLayanan: Record<IkonLayanan, LucideIcon> = {
   website: Globe,
   mobile: Smartphone,
   software: Code2,
-  sistem: LayoutDashboard,
   booking: CalendarCheck,
   desain: PenTool,
   maintenance: Wrench,
@@ -45,7 +43,6 @@ const kelasJudulBesar = "text-[2rem] leading-[1.15] font-bold tracking-[-0.02em]
 /** Latar tile kecil, bergantian supaya grid tidak seragam. */
 const latarKecil = [
   "border-navy bg-navy text-on-navy",
-  "border-abu bg-abu text-teks",
   "border-garis bg-putih text-teks",
   "border-abu bg-abu text-teks",
 ];
@@ -69,12 +66,18 @@ export default function Layanan() {
         <SistemEnterprise />
 
         <ul className="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-flow-dense gap-4 lg:gap-6">
+          {/* Desktop: dua tile bertumpuk di samping tile digital, sisanya dua tile setengah lebar */}
           {kecil.slice(0, 1).map((l) => (
-            <TileKecil key={l.judul} layanan={l} latar={latarKecil[0]} />
+            <TileKecil key={l.judul} layanan={l} latar={latarKecil[0]} lebar="lg:col-span-4" />
           ))}
           <TileDigital />
           {kecil.slice(1).map((l, i) => (
-            <TileKecil key={l.judul} layanan={l} latar={latarKecil[(i + 1) % 4]} />
+            <TileKecil
+              key={l.judul}
+              layanan={l}
+              latar={latarKecil[(i + 1) % latarKecil.length]}
+              lebar={i === 0 ? "lg:col-span-4" : "lg:col-span-6"}
+            />
           ))}
         </ul>
       </div>
@@ -107,11 +110,11 @@ function TautanKonsultasi({ layanan, gelap }: { layanan: string; gelap?: boolean
   );
 }
 
-function TileKecil({ layanan, latar }: { layanan: DataLayanan; latar: string }) {
+function TileKecil({ layanan, latar, lebar }: { layanan: DataLayanan; latar: string; lebar: string }) {
   const Ikon = ikonLayanan[layanan.ikon];
   const gelap = latar.includes("bg-navy");
   return (
-    <li data-muncul="bergantian" className={`${dasarTile} ${latar} flex flex-col md:last:even:col-span-2 lg:col-span-4 lg:last:even:col-span-4`}>
+    <li data-muncul="bergantian" className={`${dasarTile} ${latar} ${lebar} flex flex-col`}>
       <Ikon size={24} strokeWidth={1.5} aria-hidden className={gelap ? "text-tint" : "text-biru"} />
       <h3 className="mt-6 text-h3 text-balance">{layanan.judul}</h3>
       <p className={`mt-2 mb-4 text-kecil ${gelap ? "text-on-navy-2" : "text-teks-2"}`}>{layanan.deskripsi}</p>
