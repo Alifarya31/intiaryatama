@@ -384,9 +384,9 @@ export const site = {
         kategori: ["Website"],
         label: "Website · Portal Berita",
         deskripsi:
-          "Portal berita lokal dengan kanal per kategori (ekonomi, olahraga, pendidikan, politik, dan lainnya), pencarian artikel, daftar artikel terbaru, serta mode gelap untuk kenyamanan membaca.",
+          "Portal berita lokal berbasis headless CMS (Sanity): redaksi menulis dan mengelola artikel dari dashboard, lalu tampil otomatis di kanal per kategori, lengkap dengan pencarian, daftar artikel terbaru, dan mode gelap.",
         gambar: "/portfolio/bataskota-news.png",
-        teknologi: ["Next.js"],
+        teknologi: ["Next.js", "Sanity CMS"],
       },
       {
         nama: "Toko Arya",
@@ -421,7 +421,7 @@ export const site = {
           { nama: "Supabase" },
         ],
       },
-      { judul: "Desain & Tools", daftar: [{ nama: "Figma" }] },
+      { judul: "Desain & Tools", daftar: [{ nama: "Figma" }, { nama: "Sanity" }] },
       {
         judul: "Agen & Model AI",
         daftar: [
