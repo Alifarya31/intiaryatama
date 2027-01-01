@@ -220,9 +220,6 @@
 }
 
 /* Dasarnya grid chip rata tengah (prefers-reduced-motion); berjalan hanya di blok Gerakan */
-.marquee {
-  padding-inline: 1.25rem;
-}
 .marquee-baris ul {
   display: flex;
   flex-wrap: wrap;
@@ -313,9 +310,9 @@
     translate: 0 -2px;
   }
   .marquee {
-    padding-inline: 0;
+    width: 100%;
     overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
   .marquee-baris {
     display: flex;
@@ -328,17 +325,12 @@
     animation-duration: 55s;
     animation-direction: reverse;
   }
-  /* Minimal selebar layar, supaya tidak ada celah kosong di monitor sangat lebar */
   .marquee-baris ul,
   .marquee-baris ul + ul {
     display: flex;
     flex-wrap: nowrap;
-    justify-content: space-around;
-    gap: 0;
-    min-width: 100vw;
-  }
-  .marquee-baris li {
-    margin-inline: 0.375rem;
+    /* Jarak di ujung = jarak antar chip, supaya kedua salinan menyambung */
+    padding-right: 0.75rem;
   }
   .marquee:hover .marquee-baris {
     animation-play-state: paused;

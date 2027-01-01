@@ -45,12 +45,11 @@ export default function Teknologi() {
           ))}
         </ul>
         <h3 className="mt-16 text-h3 text-teks">{alat.judul}</h3>
-      </div>
-
-      <div className="marquee mt-5">
-        <BarisMarquee daftar={alat.daftar} />
-        {/* Isinya sama dengan baris pertama, jadi cukup dibacakan sekali */}
-        <BarisMarquee daftar={alat.daftar.toReversed()} balik />
+        <div className="marquee mt-5">
+          <BarisMarquee daftar={alat.daftar} />
+          {/* Isinya sama dengan baris pertama, jadi cukup dibacakan sekali */}
+          <BarisMarquee daftar={alat.daftar.toReversed()} balik />
+        </div>
       </div>
     </section>
   );
@@ -66,7 +65,7 @@ function BarisMarquee({ daftar, balik = false }: { daftar: string[]; balik?: boo
             <li
               key={nama}
               style={warnaMerek(nama)}
-              className="bermerek flex shrink-0 items-center gap-2.5 rounded-full border bg-putih px-5 py-3 text-base whitespace-nowrap text-teks"
+              className="bermerek flex h-12 shrink-0 items-center gap-2.5 rounded-full border bg-putih px-5 text-base whitespace-nowrap text-teks"
             >
               <Logo nama={nama} className="size-5" />
               {nama}
