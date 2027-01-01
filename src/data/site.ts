@@ -139,12 +139,6 @@ export const site = {
     { label: "Proses", href: "#proses" },
     { label: "Kontak", href: "#kontak" },
   ],
-  /** Tautan tambahan yang hanya muncul di footer. */
-  navigasiFooterTambahan: [
-    { label: "Keunggulan", href: "#keunggulan" },
-    { label: "Harga", href: "#harga" },
-    { label: "FAQ", href: "#faq" },
-  ],
   tombolKonsultasi: "Konsultasi Gratis",
   /** Dibacakan pembaca layar pada tautan yang membuka tab baru. */
   labelTabBaru: "(buka di tab baru)",
@@ -645,15 +639,24 @@ export const site = {
 
   footer: {
     deskripsi:
-      "Pengembangan software untuk UMKM dan perusahaan di Indonesia: website, aplikasi mobile, software custom, dan sistem manajemen bisnis yang dirancang sesuai cara kerja usaha Anda.",
+      "Software house di Bekasi yang membangun website, aplikasi, dan sistem bisnis sesuai kebutuhan operasional perusahaan Anda.",
     judulLayanan: "Layanan",
+    /** Ringkasan layanan; semuanya menuju #layanan. Daftar lengkap ada di `layanan.daftar`. */
+    layanan: ["Pembuatan Website", "Aplikasi Mobile", "Software Custom", "ERP & Sistem Bisnis"],
     judulNavigasi: "Perusahaan",
+    navigasi: [
+      { label: "Tentang Kami", href: "#tentang" },
+      { label: "Portofolio", href: "#portofolio" },
+      { label: "Proses Kerja", href: "#proses" },
+      { label: "Kontak", href: "#kontak" },
+    ],
     keAtas: "Kembali ke atas",
     judulKontak: "Kontak",
+    /** Nomor sama dengan `kontak.whatsappNomor`, ditulis dalam format lokal. */
+    whatsappTampil: "0813-1005-647",
     /** Baris legalitas: nama PT · NIB · status pajak. Jangan cantumkan nomor NPWP. */
     labelNib: "NIB",
-    statusPajak: "Terdaftar sebagai Pengusaha Kena Pajak (PKP)",
-    hakCipta: "Hak cipta dilindungi undang-undang.",
+    statusPajak: "Terdaftar sebagai PKP",
   },
 };
 
