@@ -71,6 +71,14 @@ export default function FormulirKontak() {
                 {judul}
               </option>
             ))}
+            <optgroup label={layanan.enterprise.judul}>
+              {layanan.enterprise.daftar.map(({ singkatan, nama }) => (
+                // Nama kelompok ikut terkirim supaya jelas di pesan WhatsApp
+                <option key={singkatan} value={`${layanan.enterprise.judul} - ${singkatan} (${nama})`}>
+                  {`${singkatan} - ${nama}`}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
         <div className="sm:col-span-2 min-w-0">

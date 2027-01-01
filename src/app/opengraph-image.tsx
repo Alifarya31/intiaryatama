@@ -47,9 +47,9 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          {layanan.daftar.map((l) => (
+          {[...layanan.daftar.map((l) => l.judul), layanan.enterprise.judul].map((judul) => (
             <div
-              key={l.judul}
+              key={judul}
               style={{
                 display: "flex",
                 fontSize: 18,
@@ -59,7 +59,7 @@ export default async function Image() {
                 border: "1px solid rgba(255,255,255,0.22)",
               }}
             >
-              {l.judul}
+              {judul}
             </div>
           ))}
         </div>

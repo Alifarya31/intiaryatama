@@ -10,7 +10,6 @@ export type IkonLayanan =
   | "mobile"
   | "software"
   | "sistem"
-  | "erp"
   | "booking"
   | "desain"
   | "maintenance";
@@ -19,6 +18,14 @@ export type Layanan = {
   ikon: IkonLayanan;
   judul: string;
   /** Satu kalimat pendek. */
+  deskripsi: string;
+};
+
+/** Kartu di kelompok Enterprise & Business Systems. Ikonnya dipilih di Layanan.tsx. */
+export type SistemBisnis = {
+  singkatan: "ERP" | "CRM" | "HRM" | "SCM" | "POS" | "CMS";
+  nama: string;
+  /** Satu sampai dua kalimat. */
   deskripsi: string;
 };
 
@@ -246,12 +253,6 @@ export const site = {
         deskripsi: "Penjualan, stok, dan laporan.",
       },
       {
-        ikon: "erp",
-        judul: "Sistem Bisnis Custom (ERP)",
-        deskripsi:
-          "Satu sistem untuk mengelola seluruh operasional bisnis, bisa dipakai per modul sesuai kebutuhan, lalu dikembangkan bertahap.",
-      },
-      {
         ikon: "booking",
         judul: "Sistem Booking & Reservasi",
         deskripsi: "Lapangan, klinik, salon, dan jasa lainnya.",
@@ -267,53 +268,56 @@ export const site = {
         deskripsi: "Perawatan, perbaikan, dan pengembangan lanjutan.",
       },
     ] satisfies Layanan[],
-  },
-
-  /**
-   * Bento layanan: dua tile besar. Layanan lain di `layanan.daftar` yang tidak
-   * disebut di `ikon`-nya tampil sebagai tile kecil.
-   */
-  layananUtama: {
-    tombol: "Konsultasikan",
-    sistem: {
-      /** Judul dan deskripsinya diambil dari layanan dengan ikon ini di `layanan.daftar`. */
-      ikon: ["erp"] as IkonLayanan[],
-      catatan: "Biaya menyesuaikan jumlah modul dan kebutuhan.",
-      labelModul: "Modul yang tersedia",
-      /** Juga dipakai di data terstruktur untuk Google (layout.tsx). */
-      modul: [
+    /**
+     * Enam layanan setara, tampil sebagai kartu di atas bento. Judul kelompok dan isinya
+     * juga dipakai di formulir, pesan WhatsApp, dan data terstruktur untuk Google.
+     */
+    enterprise: {
+      judul: "Enterprise & Business Systems",
+      deskripsi:
+        "Sistem bisnis yang dibuat sesuai alur kerja perusahaan Anda. Bisa dimulai dari satu sistem, lalu dikembangkan dan diintegrasikan bertahap.",
+      tombol: "Konsultasikan kebutuhan sistem Anda",
+      daftar: [
         {
           singkatan: "ERP",
           nama: "Enterprise Resource Planning",
-          deskripsi: "Stok, penjualan, pembelian, keuangan, dan dashboard pemilik dalam satu sistem.",
+          deskripsi: "Mengelola stok, penjualan, pembelian, dan keuangan dalam satu sistem, lengkap dengan dashboard pemilik.",
         },
         {
           singkatan: "CRM",
           nama: "Customer Relationship Management",
-          deskripsi: "Data pelanggan, riwayat transaksi, follow-up, dan promo.",
+          deskripsi: "Menyimpan data pelanggan, riwayat transaksi, follow-up penjualan, dan kampanye promo.",
         },
         {
           singkatan: "HRM",
           nama: "Human Resource Management",
-          deskripsi: "Data karyawan, absensi, cuti, dan penggajian.",
+          deskripsi: "Mengelola data karyawan, absensi, cuti, dan penggajian secara rapi.",
         },
         {
           singkatan: "SCM",
           nama: "Supply Chain Management",
-          deskripsi: "Pemasok, pembelian, gudang, dan pengiriman barang.",
+          deskripsi: "Memantau pemasok, pembelian, gudang, dan pengiriman barang dari hulu ke hilir.",
         },
         {
           singkatan: "POS",
           nama: "Point of Sale",
-          deskripsi: "Kasir toko/outlet, struk, dan laporan penjualan harian.",
+          deskripsi: "Aplikasi kasir untuk toko dan outlet, dengan struk dan laporan penjualan harian.",
         },
         {
           singkatan: "CMS",
           nama: "Content Management System",
-          deskripsi: "Kelola isi website, artikel, dan produk sendiri tanpa coding.",
+          deskripsi: "Kelola isi website, artikel, dan katalog produk sendiri tanpa coding.",
         },
-      ],
+      ] satisfies SistemBisnis[],
     },
+  },
+
+  /**
+   * Bento layanan: satu tile besar. Layanan lain di `layanan.daftar` yang tidak
+   * disebut di `ikon`-nya tampil sebagai tile kecil.
+   */
+  layananUtama: {
+    tombol: "Konsultasikan",
     digital: {
       ikon: ["website", "mobile"] as IkonLayanan[],
       judul: "Website & Aplikasi Mobile",

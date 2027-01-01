@@ -57,24 +57,21 @@ const jsonLd = {
     addressCountry: "ID",
   },
   areaServed: "ID",
-  makesOffer: site.layanan.daftar.map((l) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: l.judul,
-      description: l.deskripsi,
-      ...(site.layananUtama.sistem.ikon.includes(l.ikon) && {
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: site.layananUtama.sistem.labelModul,
-          itemListElement: site.layananUtama.sistem.modul.map((m) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: `${m.singkatan} (${m.nama})`, description: m.deskripsi },
-          })),
-        },
-      }),
-    },
-  })),
+  makesOffer: [
+    ...site.layanan.daftar.map((l) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: l.judul, description: l.deskripsi },
+    })),
+    ...site.layanan.enterprise.daftar.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: `${s.singkatan} (${s.nama})`,
+        description: s.deskripsi,
+        category: site.layanan.enterprise.judul,
+      },
+    })),
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

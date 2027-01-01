@@ -1,29 +1,43 @@
 import Image from "next/image";
 import {
   ArrowUpRight,
-  Blocks,
   CalendarCheck,
   Code2,
   Globe,
+  IdCard,
+  Layers,
   LayoutDashboard,
+  LayoutTemplate,
   PenTool,
+  ReceiptText,
   Smartphone,
+  Truck,
+  Users,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { site, waLink, type IkonLayanan, type Layanan as DataLayanan } from "@/data/site";
+import { site, waLink, type IkonLayanan, type Layanan as DataLayanan, type SistemBisnis } from "@/data/site";
 import BingkaiBrowser from "./BingkaiBrowser";
 import SectionHeader from "./SectionHeader";
+import Tombol from "./Tombol";
 
 const ikonLayanan: Record<IkonLayanan, LucideIcon> = {
   website: Globe,
   mobile: Smartphone,
   software: Code2,
   sistem: LayoutDashboard,
-  erp: Blocks,
   booking: CalendarCheck,
   desain: PenTool,
   maintenance: Wrench,
+};
+
+const ikonSistem: Record<SistemBisnis["singkatan"], LucideIcon> = {
+  ERP: Layers,
+  CRM: Users,
+  HRM: IdCard,
+  SCM: Truck,
+  POS: ReceiptText,
+  CMS: LayoutTemplate,
 };
 
 const dasarTile = "group/tile relative overflow-hidden rounded-kartu border p-6 lg:p-8";
@@ -36,11 +50,10 @@ const latarKecil = [
   "border-abu bg-abu text-teks",
 ];
 
-/** Bento: sistem bisnis selebar grid, lalu tile digital dengan layanan lain di sekitarnya. */
+/** Enam kartu sistem bisnis, lalu bento: tile digital dengan layanan lain di sekitarnya. */
 export default function Layanan() {
   const { layanan, layananUtama } = site;
-  const digabung = [...layananUtama.sistem.ikon, ...layananUtama.digital.ikon];
-  const kecil = layanan.daftar.filter((l) => !digabung.includes(l.ikon));
+  const kecil = layanan.daftar.filter((l) => !layananUtama.digital.ikon.includes(l.ikon));
 
   return (
     <section id="layanan" aria-labelledby="judul-layanan" className="seksi bg-putih">
@@ -53,8 +66,9 @@ export default function Layanan() {
           deskripsi={layanan.deskripsi}
         />
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-flow-dense gap-4 lg:gap-6">
-          <TileSistem />
+        <SistemEnterprise />
+
+        <ul className="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-flow-dense gap-4 lg:gap-6">
           {kecil.slice(0, 1).map((l) => (
             <TileKecil key={l.judul} layanan={l} latar={latarKecil[0]} />
           ))}
@@ -97,7 +111,7 @@ function TileKecil({ layanan, latar }: { layanan: DataLayanan; latar: string }) 
   const Ikon = ikonLayanan[layanan.ikon];
   const gelap = latar.includes("bg-navy");
   return (
-    <li data-muncul="bergantian" className={`${dasarTile} ${latar} flex flex-col md:last:odd:col-span-2 lg:col-span-4 lg:last:odd:col-span-4`}>
+    <li data-muncul="bergantian" className={`${dasarTile} ${latar} flex flex-col md:last:even:col-span-2 lg:col-span-4 lg:last:even:col-span-4`}>
       <Ikon size={24} strokeWidth={1.5} aria-hidden className={gelap ? "text-tint" : "text-biru"} />
       <h3 className="mt-6 text-h3 text-balance">{layanan.judul}</h3>
       <p className={`mt-2 mb-4 text-kecil ${gelap ? "text-on-navy-2" : "text-teks-2"}`}>{layanan.deskripsi}</p>
@@ -108,36 +122,42 @@ function TileKecil({ layanan, latar }: { layanan: DataLayanan; latar: string }) 
   );
 }
 
-/** Selebar grid: judul & ajakan di atas, daftar modul di bawahnya. */
-function TileSistem() {
-  const { sistem } = site.layananUtama;
-  const utama = site.layanan.daftar.find((l) => sistem.ikon.includes(l.ikon))!;
+/** Kelompok layanan setara: judul, enam kartu, lalu satu ajakan konsultasi. */
+function SistemEnterprise() {
+  const { enterprise } = site.layanan;
   return (
-    <li data-muncul="bergantian" className={`${dasarTile} md:col-span-2 lg:col-span-12 border-garis bg-putih`}>
-      <Blocks size={28} strokeWidth={1.5} aria-hidden className="text-biru" />
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-4 lg:items-end">
-        <div className="lg:col-span-8">
-          <h3 className={kelasJudulBesar}>{utama.judul}</h3>
-          <p className="mt-4 text-isi text-teks-2 text-pretty">{utama.deskripsi}</p>
-        </div>
-        <div className="lg:col-span-4 lg:text-right">
-          <p className="text-kecil text-teks-2 text-pretty">{sistem.catatan}</p>
-          <TautanKonsultasi layanan={utama.judul} />
-        </div>
+    <div>
+      <div data-muncul className="max-w-3xl">
+        <h3 className={kelasJudulBesar}>{enterprise.judul}</h3>
+        <p className="mt-4 max-w-2xl text-isi text-teks-2 text-pretty">{enterprise.deskripsi}</p>
       </div>
 
-      <ul aria-label={sistem.labelModul} className="mt-6 lg:mt-8 grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4">
-        {sistem.modul.map((m) => (
-          <li key={m.singkatan} className="rounded-kartu border border-garis bg-abu p-4">
-            <p className="flex flex-wrap items-baseline gap-x-2.5">
-              <strong className="text-isi font-bold text-biru">{m.singkatan}</strong>
-              <span className="text-caption font-medium text-teks">{m.nama}</span>
-            </p>
-            <p className="mt-1 text-caption text-teks-2 text-pretty">{m.deskripsi}</p>
-          </li>
-        ))}
+      <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+        {enterprise.daftar.map((s) => {
+          const Ikon = ikonSistem[s.singkatan];
+          return (
+            <li key={s.singkatan} data-muncul="bergantian" className={`${dasarTile} border-garis bg-putih`}>
+              <Ikon size={24} strokeWidth={1.5} aria-hidden className="text-biru" />
+              <h4 className="mt-6">
+                <span className="block text-h3 text-teks">{s.singkatan}</span>{" "}
+                <span className="mt-1 block text-kecil font-semibold text-biru">{s.nama}</span>
+              </h4>
+              <p className="mt-3 text-kecil text-teks-2 text-pretty">{s.deskripsi}</p>
+            </li>
+          );
+        })}
       </ul>
-    </li>
+
+      <div data-muncul className="mt-8">
+        <Tombol
+          href={waLink(site.pesanWa.layanan.replace("{layanan}", enterprise.judul))}
+          wa
+          className="w-full sm:w-auto max-sm:h-auto max-sm:py-3 max-sm:text-center max-sm:text-balance max-sm:whitespace-normal"
+        >
+          {enterprise.tombol}
+        </Tombol>
+      </div>
+    </div>
   );
 }
 
