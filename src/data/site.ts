@@ -83,7 +83,7 @@ export const site = {
   /** Ditulis kecil di bawah namaPendek pada logo navbar. */
   namaLanjutan: "Mandiri",
   tagline: "Pengembangan Software & Solusi Digital Bisnis",
-  url: "https://intiaryatama.vercel.app",
+  url: "https://www.intiaryatama.co.id",
 
   seo: {
     // Judul ≤ 65 karakter & deskripsi ≤ 160 karakter agar tidak terpotong di hasil Google.
@@ -110,7 +110,7 @@ export const site = {
     whatsappNomor: "628131005647",
     // Nomor WhatsApp yang ditampilkan di halaman.
     whatsappTampil: "+62 813-1005-647",
-    email: "intiaryatama.mandiri@gmail.com",
+    email: "halo@intiaryatama.co.id",
     // Alamat yang ditampilkan di halaman: cukup kota & provinsi, tanpa nama jalan.
     alamat: "Bekasi, Jawa Barat",
     // Dipakai di data terstruktur untuk Google (layout.tsx).
